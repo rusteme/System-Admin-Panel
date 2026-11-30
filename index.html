@@ -1,4 +1,4 @@
-﻿<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="RUSTEME Unified SysAdmin Portal (rusteme.local.net) — Желі, IPAM, Мониторинг, Регламенттер және Cisco IOS басқару орталығы."><link rel="icon" type="image/svg+xml" href="favicon.svg"><title>RUSTEME · IT басқару орталығы</title><style>
+<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="RUSTEME Unified SysAdmin Portal (rusteme.local.net) — Желі, IPAM, Мониторинг, Регламенттер және Cisco IOS басқару орталығы."><link rel="icon" type="image/svg+xml" href="favicon.svg"><title>RUSTEME · IT басқару орталығы</title><style>
 * {
   box-sizing:border-box
 }
@@ -185,7 +185,7 @@ h3 {
   position:relative
 }
 .stat b {
-  font-size:clamp(20px,1.9vw,28px);
+  font-size:34px;
   letter-spacing:-.05em;
   display:block
 }
@@ -471,8 +471,16 @@ select{max-width:100%}#iosIssues button{display:block;text-align:left;margin:6px
 .gsearch-res.open{display:block}
 .gsearch-item{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 11px;font-size:13px;background:transparent}
 .gsearch-item:hover{background:var(--tint);outline:none}
+
+.pdf-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px}
+@media(max-width:1050px){.pdf-layout{grid-template-columns:1fr}}
+.pdf-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin-bottom:8px}
+.pdf-item.on{border-color:var(--accent);background:var(--tint)}
+.pdf-item b{display:block;font-size:14px}
+.pdf-item small{display:block;color:var(--mut);font-size:12px}
+#pdfFrame{width:100%;height:70vh;min-height:460px;border:1px solid var(--line);border-radius:10px;background:#fff}
 </style></head><body><aside><div class="brand"><span class="mark">R/</span>RUSTEME</div><div class="sub">Unified SysAdmin Portal</div><div class="ey">Жұмыс кеңістігі</div><nav></nav><div class="foot"><b>IT бөлімі</b><br><small>rusteme.local.net</small></div></aside><main><header><span>IT бөлімі &nbsp;/&nbsp; <b id="crumb"></b></span><div class="gsearch-wrap"><input id="gsearch" placeholder="Іздеу (Ctrl+K): IP, VLAN, PC, Cisco..." aria-label="Жылдам іздеу"><div id="gsearchRes" class="gsearch-res"></div></div><label>Тақырып <select id="theme"><option value="">NOC Dark Ops</option><option value="light">Enterprise Clean</option><option value="term">Cyber Terminal</option></select></label></header><div id="view"></div></main><script>
-const $=id=>document.getElementById(id), pages=['Шолу','Active Directory','Топология (2D)','Желі және IPAM','Регламенттер','Диагностика','Командалар','Аудит және Рөлдер','Cisco баптаулары','Жоба жоспары'],icons=['◫','◈','❖','⌘','▤','⌁','›_','⛨','⚙','▦'];
+const $=id=>document.getElementById(id), pages=['Шолу','Active Directory','Топология (2D)','Желі және IPAM','Регламенттер','PDF Справочник','Диагностика','Командалар','Аудит және Рөлдер','Cisco баптаулары','Жоба жоспары'],icons=['◫','◈','❖','⌘','▤','📕','⌁','›_','⛨','⚙','▦'];
 
 const db={read(k,d){try{return JSON.parse(localStorage.getItem('rusteme.'+k))??d}catch{return d}},write(k,v){try{localStorage.setItem('rusteme.'+k,JSON.stringify(v))}catch{}}};
 
@@ -480,7 +488,7 @@ const servers=[['DC1',11,'AD / DNS',21,43],['DC2',12,'AD / DNS',16,40],['FILE',2
 
 const logs=[['08:54','DENY','CORE-SW','ACL басқару желісіне SSH сұрауын бұғаттады.'],['08:42','OK','DC2','DC1 және DC2 репликациясы аяқталды.'],['08:30','WARN','CCTV','Камералар байланысын қайта тексеру жоспарланған.'],['08:15','OK','UPD01','Ring 0 сынақ тобы жаңартылды.']];
 
-const titles=['Инфрақұрылымға шолу','Active Directory (rusteme.local.net)','Интерактивті 2D Топология және Құрылғылар','Желі және IPAM','Операциялық регламенттер','Диагностика және инциденттер','Командалар қоймасы','Көп админдік Аудит және Қауіпсіздік','Cisco құрылғыларын баптау','Жобаны іске асыру жоспары'],desc=['RUSTEME Unified SysAdmin Portal · DC1/DC2 (rusteme.local.net), 14 VLAN, 8 физикалық сервер порты + WEB VM (9 қызмет).','Домен контроллерлері, 8 бөлімдік OU құрылымы, AD топтары және PowerShell аккаунт генераторы.','Коммутаторлар, бөлімдер және қосылған соңғы құрылғылардың (PC, IP Phone, Printer, AP, CCTV) орналасу картасы.','CORE-SW порттары, VLAN тізілімі және IPv4 есептеулері.','Кезекші инженерге арналған AD, WSUS және қалпына келтіру тәртібі.','Оқу консолі, ақау белгілері және оқиғаға әрекет ету парағы.','Күйді тексеруге арналған команданы таңдап, көшіріңіз.','Бірнеше сис-админнің өзгеріс тарихы, AD RBAC рөлдері және шабуылдан қорғаныс мәртебесі.','Құрылғы мен тақырыпты таңдаңыз. IOS конфигурациясын өзгертіп, PDF үлгісімен салыстырыңыз.','Бөлімнің ішкі сайты мен әкімші панеліне арналған техникалық және өндірістік жол картасы.'];
+const titles=['Инфрақұрылымға шолу','Active Directory (rusteme.local.net)','Интерактивті 2D Топология және Құрылғылар','Желі және IPAM','Операциялық регламенттер','PDF Справочник Қоймасы','Диагностика және инциденттер','Командалар қоймасы','Көп админдік Аудит және Қауіпсіздік','Cisco құрылғыларын баптау','Жобаны іске асыру жоспары'],desc=['RUSTEME Unified SysAdmin Portal · DC1/DC2 (rusteme.local.net), 14 VLAN, 8 физикалық сервер порты + WEB VM (9 қызмет).','Домен контроллерлері, 8 бөлімдік OU құрылымы, AD топтары және PowerShell аккаунт генераторы.','Коммутаторлар, бөлімдер және қосылған соңғы құрылғылардың (PC, IP Phone, Printer, AP, CCTV) орналасу картасы.','CORE-SW порттары, VLAN тізілімі және IPv4 есептеулері.','Кезекші инженерге арналған AD, WSUS және қалпына келтіру тәртібі.','Жүйелік администратордың дайын PDF нұсқаулықтары және өз PDF файлдарыңызды сақтау қоймасы.','Оқу консолі, ақау белгілері және оқиғаға әрекет ету парағы.','Күйді тексеруге арналған команданы таңдап, көшіріңіз.','Бірнеше сис-админнің өзгеріс тарихы, AD RBAC рөлдері және шабуылдан қорғаныс мәртебесі.','Құрылғы мен тақырыпты таңдаңыз. IOS конфигурациясын өзгертіп, PDF үлгісімен салыстырыңыз.','Бөлімнің ішкі сайты мен әкімші панеліне арналған техникалық және өндірістік жол картасы.'];
 
 const box=(s)=>'<section class="box">'+s+'</section>', table=(h,rows)=>'<div class="scroll"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 
@@ -511,7 +519,7 @@ const dr=['MAIN-RTR / Firewall · VLAN, ACL және маршрутизация'
 function regs(){return '<div class="grid">'+box('<h2>Active Directory</h2>'+checks('ad',ad))+box('<h2>WSUS жаңарту сақиналары</h2>'+table(['Сақина','Мерзім','Қабылдау шарты'],[['0 · IT','T+1','GPO, VPN және принтер сынағы'],['1 · Пилот','T+4','10–15 ПК. Екі пайдаланушы ақау хабарласа, тоқтату'],['2 · Барлығы','T+8–10','14 күнде ≥95% сәйкестік'],['3 · Сервер','T+10–14','Backup тексеріліп, DC2, DC1, қалған VM ретімен']])+'<small>T — Patch Tuesday күні.</small>')+'</div>'+box('<h2>Резервтік көшіру және қалпына келтіру</h2><p>3 көшірме, 2 тасығыш түрі, 1 сыртқы көшірме, 1 өзгермейтін көшірме. Мақсат — тексерілген қалпына келтіруде 0 қате. Ай сайын оқшау желіде қалпына келтіру сынағы өткізіледі.</p><ol>'+dr.map(x=>'<li>'+x+'</li>').join('')+'</ol>')}
 const commands=[['Cisco IOS','Порт күйі','show interfaces status'],['Cisco IOS','ACL санағыштары','show access-lists'],['PowerShell AD','Домен контроллерлері','Get-ADDomainController -Filter *'],['PowerShell AD','Репликация жиынтығы','repadmin /replsummary'],['WSUS / DR','Көшірме нұсқалары','wbadmin get versions'],['WSUS / DR','WSUS қызметі','Get-Service WsusService']];
 
-function vault(){return box('<div class="row"><h2>Әкімші командалары</h2><button onclick="location.hash=8">Cisco баптауларын ашу</button></div><div class="tools"><label>Санат <select id="category">'+['Барлығы','Cisco IOS','PowerShell AD','WSUS / DR'].map(x=>'<option>'+x+'</option>').join('')+'</select></label><button id="newCmd">Команда қосу</button><button id="resetCmd" type="button">Бастапқы күй</button></div><form id="snippet" hidden><label>Атауы <input id="cmdTitle" required></label> <label>Санат <select id="cmdGroup"><option>Cisco IOS</option><option>PowerShell AD</option><option>WSUS / DR</option></select></label><label for="cmdText">Команда немесе скрипт</label><textarea id="cmdText" required spellcheck="false"></textarea><div class="tools"><button class="primary">Сақтау</button><button type="button" id="cancelCmd">Бас тарту</button></div></form><div id="cmdlist"></div><p role="status" id="copied"></p>')}
+function vault(){return box('<div class="row"><h2>Әкімші командалары</h2><button onclick="location.hash=9">Cisco баптауларын ашу</button></div><div class="tools"><label>Санат <select id="category">'+['Барлығы','Cisco IOS','PowerShell AD','WSUS / DR'].map(x=>'<option>'+x+'</option>').join('')+'</select></label><button id="newCmd">Команда қосу</button><button id="resetCmd" type="button">Бастапқы күй</button></div><form id="snippet" hidden><label>Атауы <input id="cmdTitle" required></label> <label>Санат <select id="cmdGroup"><option>Cisco IOS</option><option>PowerShell AD</option><option>WSUS / DR</option></select></label><label for="cmdText">Команда немесе скрипт</label><textarea id="cmdText" required spellcheck="false"></textarea><div class="tools"><button class="primary">Сақтау</button><button type="button" id="cancelCmd">Бас тарту</button></div></form><div id="cmdlist"></div><p role="status" id="copied"></p>')}
 function openVault() {
   const stored = db.read('commands.v1',[]);
   const items = Array.isArray(stored) && stored.length && stored.every(r=>Array.isArray(r)&&r.length===3&&r.every(v=>typeof v==='string')) ? stored : commands.map(row=>row.slice());
@@ -731,20 +739,20 @@ const defaultDevices=[
 ];
 const swVlanMap={'SW-01-IT':10,'SW-02-HR':20,'SW-03-FINANCE':30,'SW-04-ENGINEERING':40,'SW-05-ADMIN':50,'SW-06-MANAGERS':60,'SW-07-FACTORY':70,'SW-08-LOGISTICS':80,'SW-CCTV-01':200,'SW-CCTV-02':200};
 const topoNodes=[
-  {id:'ISP-RTR',x:120,y:24,w:125,h:40,sub:'203.0.113.1',col:'var(--mut)'},
-  {id:'MAIN-RTR',x:300,y:24,w:135,h:40,sub:'NAT · ACL · DHCP',col:'var(--blue)'},
-  {id:'CORE-SW',x:490,y:24,w:145,h:40,sub:'10.10.250.2 · L2/L3',col:'var(--accent)'},
-  {id:'VLAN110-SRV',x:695,y:24,w:165,h:40,sub:'9 Сервер (DC1..WEB)',col:'var(--accent)'},
-  {id:'SW-01-IT',x:20,y:115,w:112,h:42,sub:'VLAN 10 · IT',col:'var(--blue)'},
-  {id:'SW-02-HR',x:140,y:115,w:112,h:42,sub:'VLAN 20 · HR',col:'var(--blue)'},
-  {id:'SW-03-FINANCE',x:260,y:115,w:112,h:42,sub:'VLAN 30 · Fin',col:'var(--blue)'},
-  {id:'SW-04-ENGINEERING',x:380,y:115,w:112,h:42,sub:'VLAN 40 · Eng',col:'var(--blue)'},
-  {id:'SW-05-ADMIN',x:500,y:115,w:112,h:42,sub:'VLAN 50 · Adm',col:'var(--blue)'},
-  {id:'SW-06-MANAGERS',x:620,y:115,w:112,h:42,sub:'VLAN 60 · Mgr',col:'var(--blue)'},
-  {id:'SW-07-FACTORY',x:740,y:115,w:112,h:42,sub:'VLAN 70 · Fac',col:'var(--blue)'},
-  {id:'SW-08-LOGISTICS',x:860,y:115,w:112,h:42,sub:'VLAN 80 · Log',col:'var(--blue)'},
-  {id:'SW-CCTV-01',x:260,y:310,w:165,h:40,sub:'VLAN 200 · Cam 1–16',col:'var(--warn)'},
-  {id:'SW-CCTV-02',x:555,y:310,w:165,h:40,sub:'VLAN 200 · Cam 17–32',col:'var(--warn)'}
+  {id:'ISP-RTR',x:110,y:44,w:110,h:40,sub:'203.0.113.1',col:'var(--mut)'},
+  {id:'MAIN-RTR',x:275,y:44,w:120,h:40,sub:'NAT · ACL · DHCP',col:'var(--blue)'},
+  {id:'CORE-SW',x:450,y:44,w:130,h:40,sub:'10.10.250.2 · L2/L3',col:'var(--accent)'},
+  {id:'VLAN110-SRV',x:635,y:44,w:145,h:40,sub:'9 Сервер (DC1..WEB)',col:'var(--accent)'},
+  {id:'SW-01-IT',x:30,y:145,w:92,h:42,sub:'VLAN 10 · IT',col:'var(--blue)'},
+  {id:'SW-02-HR',x:132,y:145,w:92,h:42,sub:'VLAN 20 · HR',col:'var(--blue)'},
+  {id:'SW-03-FINANCE',x:234,y:145,w:92,h:42,sub:'VLAN 30 · Fin',col:'var(--blue)'},
+  {id:'SW-04-ENGINEERING',x:336,y:145,w:92,h:42,sub:'VLAN 40 · Eng',col:'var(--blue)'},
+  {id:'SW-05-ADMIN',x:438,y:145,w:92,h:42,sub:'VLAN 50 · Adm',col:'var(--blue)'},
+  {id:'SW-06-MANAGERS',x:540,y:145,w:92,h:42,sub:'VLAN 60 · Mgr',col:'var(--blue)'},
+  {id:'SW-07-FACTORY',x:642,y:145,w:92,h:42,sub:'VLAN 70 · Fac',col:'var(--blue)'},
+  {id:'SW-08-LOGISTICS',x:744,y:145,w:92,h:42,sub:'VLAN 80 · Log',col:'var(--blue)'},
+  {id:'SW-CCTV-01',x:234,y:218,w:140,h:38,sub:'VLAN 200 · Cam 1–16',col:'var(--warn)'},
+  {id:'SW-CCTV-02',x:438,y:218,w:140,h:38,sub:'VLAN 200 · Cam 17–32',col:'var(--warn)'}
 ];
 let activeNode='ALL', topoView='map', tracePath=[];
 function hwSvg(kind,x,y){
@@ -755,6 +763,72 @@ function hwSvg(kind,x,y){
   if(kind==='cctv')return '<rect x="'+(x+4)+'" y="'+(y+6)+'" width="24" height="13" rx="2.5" fill="rgba(245,158,11,.2)" stroke="#fbbf24" stroke-width="1.5"/><circle cx="'+(x+9)+'" cy="'+(y+12.5)+'" r="1.6" fill="#fbbf24"/><circle cx="'+(x+14)+'" cy="'+(y+12.5)+'" r="1.6" fill="#22c55e"/>';
   return '<rect x="'+(x+4)+'" y="'+(y+6)+'" width="24" height="13" rx="2.5" fill="rgba(59,130,246,.2)" stroke="#60a5fa" stroke-width="1.5"/><circle cx="'+(x+9)+'" cy="'+(y+12.5)+'" r="1.5" fill="#22c55e"/><circle cx="'+(x+14)+'" cy="'+(y+12.5)+'" r="1.5" fill="#60a5fa"/><line x1="'+(x+18)+'" y1="'+(y+12.5)+'" x2="'+(x+25)+'" y2="'+(y+12.5)+'" stroke="#93c5fd" stroke-width="1.4"/>';
 }
+
+const builtInPdfs=[
+  {id:'p1',title:'01 · Packet Tracer Желі Жобасы (Толық)',cat:'Желі & Cisco',desc:'48 беттік корпоративтік желі, VLAN, ACL, NAT, Syslog, CME.',url:'docs/01_Packet_Tracer_Korporativtik_Zheli_Tuzetilgen_FULL.pdf'},
+  {id:'p2',title:'02 · PC Орнату, Патч, Антивирус & Backup DR',cat:'WSUS & DR',desc:'MDT алтын образ, 4-сақиналы WSUS, Defender ASR, 3-2-1-1-0.',url:'docs/02_PC_Ornytu_Patch_AV_Backup_DR_Tuzetilgen_FULL.pdf'},
+  {id:'p3',title:'03 · Аудит және Түзету Есебі',cat:'Аудит',desc:'Бастапқы жобадағы табылған қателер мен түзетулер есебі.',url:'docs/03_Audit_zhane_Tuzetu_Esebi.pdf'},
+  {id:'p4',title:'04 · Active Directory (rusteme.local.net) От и До',cat:'Active Directory',desc:'Домен құру, DC1/DC2, OU, GPO, LAPS, Recycle Bin нұсқаулығы.',url:'docs/04_Active_Directory_rusteme_local_net_OT_I_DO.pdf'},
+  {id:'p6',title:'06 · Unified SysAdmin Portal Презентация (20 слайд)',cat:'Слайдтар',desc:'5 платформа симбиозы, дизайн, интеграция және енгізу жоспары.',url:'docs/06_UNIFIED_SYSADMIN_SUPER_PORTAL_SLIDES.pdf'},
+  {id:'p7',title:'07 · Шын Компанияда Интеграциялау (Production)',cat:'Интеграция',desc:'Authentik AD SSO, NetBox SD, Grafana/Loki, Nginx Proxy, Roadmap.',url:'docs/07_Production_Integration_Architecture_rusteme_local_net.pdf'},
+  {id:'t1',title:'Түсіндірме 01 · Packet Tracer Желі ережелері',cat:'Түсіндірмелер',desc:'Әр VLAN, ACL, NAT, Trunk, PortFast не үшін жасалғаны (пункт бойынша).',url:'docs/01_TUSINDIRME_Packet_Tracer_Zheli.pdf'},
+  {id:'t2',title:'Түсіндірме 02 · PC, AD, Патч, Антивирус & DR',cat:'Түсіндірмелер',desc:'MDT, WSUS сақиналары, ASR, LAPS, 3-2-1-1-0 себептері.',url:'docs/02_TUSINDIRME_PC_AD_Patch_AV_DR.pdf'},
+  {id:'t3',title:'Түсіндірме 03 · Аудит және Салыстыру',cat:'Түсіндірмелер',desc:'Шын жоба мен виртуалды жобаның айырмашылығы және түзету логикасы.',url:'docs/03_TUSINDIRME_Audit_zhane_SalyStyru.pdf'}
+];
+const pdfDb={
+  open(){return new Promise((res,rej)=>{const r=indexedDB.open('rusteme_pdfs_v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});},
+  async list(){const d=await this.open();return new Promise((res,rej)=>{const req=d.transaction('files','readonly').objectStore('files').getAll();req.onsuccess=()=>res(req.result||[]);req.onerror=()=>rej(req.error);});},
+  async put(item){const d=await this.open();return new Promise((res,rej)=>{const tx=d.transaction('files','readwrite');tx.objectStore('files').put(item);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});},
+  async del(id){const d=await this.open();return new Promise((res,rej)=>{const tx=d.transaction('files','readwrite');tx.objectStore('files').delete(id);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}
+};
+let activePdfUrl=builtInPdfs[0].url, activePdfTitle=builtInPdfs[0].title, activePdfBlobUrl=null;
+function pdfPage(){
+  return '<div class="pdf-layout">'+
+    box('<div class="row"><h2>PDF Справочниктер Қоймасы</h2><label class="primary" style="cursor:pointer;padding:7px 12px;border-radius:7px;background:var(--accent);color:var(--bg);font-weight:700">+ PDF қосу<input type="file" id="pdfUpload" accept="application/pdf,.pdf" multiple hidden></label></div><p>Төмендегі дайын жоба құжаттарын осы бетте оқыңыз немесе өзіңіздің 4–5+ PDF файлыңызды қосыңыз (браузердегі IndexedDB-да сақталады).</p><div class="tools"><input id="pdfSearch" placeholder="PDF іздеу..." style="flex:1"><select id="pdfCat"><option>Барлығы</option><option>Желі & Cisco</option><option>Active Directory</option><option>WSUS & DR</option><option>Интеграция</option><option>Слайдтар</option><option>Түсіндірмелер</option><option>Менің PDF-терім</option></select></div><div id="pdfListWrap"></div>')+
+    box('<div class="row"><h2 id="pdfViewTitle">Құжатты қарау</h2><div class="tools" style="margin:0"><a id="pdfNewTab" href="#" target="_blank" rel="noopener"><button type="button">↗ Жаңа терезеде</button></a><a id="pdfDlBtn" href="#" download><button type="button" class="primary">⬇ Жүктеу</button></a></div></div><iframe id="pdfFrame" title="PDF Viewer"></iframe>')+
+  '</div>';
+}
+async function openPdfLib(){
+  let userPdfs=[];
+  const selectPdf=(item)=>{
+    if(activePdfBlobUrl){URL.revokeObjectURL(activePdfBlobUrl);activePdfBlobUrl=null;}
+    let url=item.url;
+    if(item.blob){activePdfBlobUrl=URL.createObjectURL(item.blob);url=activePdfBlobUrl;}
+    activePdfUrl=url;activePdfTitle=item.title;
+    $('pdfViewTitle').textContent=item.title;
+    $('pdfFrame').src=url;
+    $('pdfNewTab').href=url;
+    $('pdfDlBtn').href=url;
+    $('pdfDlBtn').download=(item.fileName||item.title.replace(/[^a-zA-Zа-яА-Я0-9_.-]/g,'_')+'.pdf');
+    renderList();
+  };
+  const renderList=()=>{
+    const q=$('pdfSearch').value.trim().toLowerCase(), cat=$('pdfCat').value;
+    const all=[...builtInPdfs,...userPdfs];
+    const filtered=all.filter(p=>(cat==='Барлығы'||p.cat===cat)&&(!q||(p.title+' '+p.desc+' '+p.cat).toLowerCase().includes(q)));
+    const wrap=$('pdfListWrap');
+    if(!filtered.length){wrap.innerHTML='<p>Бұл сүзгі бойынша PDF табылмады.</p>';return;}
+    wrap.innerHTML=filtered.map(p=>'<div class="pdf-item '+(activePdfTitle===p.title?'on':'')+'"><div><b>'+p.title+'</b><small>'+p.cat+' · '+p.desc+'</small></div><div class="tools" style="margin:0;flex-shrink:0"><button type="button" class="pdf-open" data-id="'+p.id+'">👁 Ашу</button>'+(p.isUser?'<button type="button" class="pdf-del" data-id="'+p.id+'">✕</button>':'')+'</div></div>').join('');
+    wrap.querySelectorAll('.pdf-open').forEach(b=>b.onclick=()=>{const it=all.find(x=>x.id===b.dataset.id);if(it)selectPdf(it);});
+    wrap.querySelectorAll('.pdf-del').forEach(b=>b.onclick=async()=>{await pdfDb.del(b.dataset.id);userPdfs=await pdfDb.list();logAudit('PDF_DEL',b.dataset.id);renderList();});
+  };
+  $('pdfSearch').oninput=renderList;
+  $('pdfCat').onchange=renderList;
+  $('pdfUpload').onchange=async e=>{
+    for(const f of [...e.target.files]){
+      if(!f.name.toLowerCase().endsWith('.pdf'))continue;
+      const item={id:'u_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),title:f.name.replace(/\.pdf$/i,''),fileName:f.name,cat:'Менің PDF-терім',desc:(f.size/1024).toFixed(0)+' КБ · Жүктелген PDF',blob:f,isUser:true};
+      try{await pdfDb.put(item);}catch{}
+      logAudit('PDF_ADD',f.name);
+      userPdfs=[...userPdfs,item];
+      selectPdf(item);
+    }
+    e.target.value='';
+  };
+  selectPdf(builtInPdfs[0]);
+  try{userPdfs=await pdfDb.list();if(userPdfs.length)renderList();}catch{}
+}
+
 function topoPage(){
   return '<div id="devModal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card"><div class="modal-head"><h2 id="mTitle">Құрылғы</h2><button type="button" class="modal-close" id="mClose">✕ Жабу</button></div><div id="mBody"></div></div></div>'+box('<div class="row"><div><h2>Визуалды Желі Картасы &amp; Құрылғылар Орналасуы</h2><small>Тірі трафик ағыны, физикалық қабаттар жоспары және құрылғыны басып басқару</small></div><div class="view-tabs"><button type="button" id="vMapBtn" class="on">🌐 Логикалық Топология</button><button type="button" id="vFloorBtn">🏢 Ғимарат &amp; Бөлімдер</button><button type="button" id="topoAllBtn">Барлығы</button></div></div><div id="topoMainArea" style="margin-top:12px"></div><div class="row" style="margin-top:8px"><small id="topoSelInfo"></small><small id="traceOut" style="color:var(--accent)"></small></div>')+
   '<div class="split">'+
@@ -1066,12 +1140,12 @@ function auditPage(){
     '<div id="auditTableWrap"><p>Жүктелуде...</p></div>');
 }
 
-const renderers=[overview,adPage,topoPage,network,regs,diag,vault,auditPage,iosPage,plan];function render(){
+const renderers=[overview,adPage,topoPage,network,regs,pdfPage,diag,vault,auditPage,iosPage,plan];function render(){
   let n=location.hash!==''?Number(location.hash.slice(1)):0;
   if(!Number.isInteger(n)||n<0||n>=renderers.length)n=0;
   document.querySelector('nav').innerHTML=pages.map((p,i)=>'<button '+(i===n?'class="on" aria-current="page"':'')+' onclick="location.hash='+i+'"><i aria-hidden="true">'+icons[i]+'</i>'+p+'</button>').join('');
   $('crumb').textContent=pages[n];
-  $('view').innerHTML='<div class="intro"><span class="ey">'+(n===8?'Cisco IOS · Жоба конфигурациясы':n===9?'Жобалау құжаты':n===1?'Active Directory · rusteme.local.net':n===2?'2D Топология · Физикалық/Логикалық карта':'RUSTEME NOC &nbsp; / &nbsp; Демо деректер')+'</span><h1>'+titles[n]+'</h1><p>'+desc[n]+'</p></div>'+renderers[n]();
+  $('view').innerHTML='<div class="intro"><span class="ey">'+(n===9?'Cisco IOS · Жоба конфигурациясы':n===10?'Жобалау құжаты':n===5?'PDF Кітапхана · docs/ & IndexedDB':n===1?'Active Directory · rusteme.local.net':n===2?'2D Топология · Физикалық/Логикалық карта':'RUSTEME NOC &nbsp; / &nbsp; Демо деректер')+'</span><h1>'+titles[n]+'</h1><p>'+desc[n]+'</p></div>'+renderers[n]();
   if(n===0){let show=()=>$('events').innerHTML=logs.filter(r=>$('filter').value==='Барлығы'||r[1]===$('filter').value).map(([t,k,h,m])=>'<div class="event"><small>'+t+' · '+h+'</small> '+tag(k)+'<p>'+m+'</p></div>').join('');$('filter').onchange=show;show();}
   if(n===1){
     $('adGenForm').onsubmit=e=>{
@@ -1086,9 +1160,10 @@ const renderers=[overview,adPage,topoPage,network,regs,diag,vault,auditPage,iosP
   }
   if(n===2){openTopology();}
   if(n===3){port(0,document.querySelector('.port button'));$('cidrform').onsubmit=e=>{e.preventDefault();calc()};calc();let find=()=>{let a=vlans.filter(r=>r.join(' ').toLowerCase().includes($('vsearch').value.trim().toLowerCase()));$('vlist').innerHTML=a.length?table(['VLAN','Атау','Желі'],a):'<p>Сәйкес VLAN табылмады.</p>'};$('vsearch').oninput=find;find();}
-  if(n===5)$('simform').onsubmit=e=>{e.preventDefault();$('simout').textContent='$ '+$('sim').value+'\n'+sims[$('sim').value]};
-  if(n===6)openVault();
-  if(n===7){
+  if(n===5)openPdfLib();
+  if(n===6)$('simform').onsubmit=e=>{e.preventDefault();$('simout').textContent='$ '+$('sim').value+'\n'+sims[$('sim').value]};
+  if(n===7)openVault();
+  if(n===8){
     const loadAudit=async()=>{
       const wrap=$('auditTableWrap');
       if(shared){
@@ -1108,7 +1183,7 @@ const renderers=[overview,adPage,topoPage,network,regs,diag,vault,auditPage,iosP
       try{const obj=JSON.parse(await f.text());Object.entries(obj).forEach(([k,v])=>{if(k.startsWith('rusteme.')&&typeof v==='string')localStorage.setItem(k,v);});logAudit('PORTAL_IMPORT',f.name);loadAudit();}catch{alert('JSON форматы қате.');}
     };
   }
-  if(n===8)openIOS();
+  if(n===9)openIOS();
   window.scrollTo(0,0);
 }
 $('theme').value=db.read('theme','');document.body.className=$('theme').value;$('theme').onchange=()=>{document.body.className=$('theme').value;db.write('theme',$('theme').value)};
@@ -1123,7 +1198,8 @@ $('theme').value=db.read('theme','');document.body.className=$('theme').value;$(
     vlans.forEach(([id,nm,net])=>{if((id+' '+nm+' '+net).toLowerCase().includes(q))hits.push({t:'VLAN '+id+' · '+nm+' ('+net+')',k:'IPAM',h:3});});
     db.read('topology.v1',defaultDevices).forEach(d=>{if((d.host+' '+d.ip+' '+d.sw+' '+d.room).toLowerCase().includes(q))hits.push({t:d.host+' · '+d.ip+' ('+d.sw+')',k:'Топология',h:2});});
     adOUs.forEach(([ou,vl,g])=>{if((ou+' '+vl+' '+g).toLowerCase().includes(q))hits.push({t:ou.split(',')[0]+' · '+vl,k:'AD OU',h:1});});
-    Object.keys(catalog).forEach(c=>{if(c.toLowerCase().includes(q))hits.push({t:c+' (Cisco IOS)',k:'Cisco',h:8,dev:c});});
+    builtInPdfs.forEach(p=>{if((p.title+' '+p.desc+' '+p.cat).toLowerCase().includes(q))hits.push({t:p.title,k:'PDF',h:5});});
+    Object.keys(catalog).forEach(c=>{if(c.toLowerCase().includes(q))hits.push({t:c+' (Cisco IOS)',k:'Cisco',h:9,dev:c});});
     res.innerHTML=hits.slice(0,10).map((x,idx)=>'<button type="button" class="gsearch-item" data-idx="'+idx+'"><span>'+x.t+'</span><span class="tag">'+x.k+'</span></button>').join('')||'<div style="padding:10px;color:var(--mut);font-size:13px">Ештеңе табылмады</div>';
     res.classList.add('open');
     res.querySelectorAll('.gsearch-item').forEach(b=>b.onclick=()=>{

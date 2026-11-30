@@ -175,6 +175,15 @@ class Portal(BaseHTTPRequestHandler):
             with connect() as db:
                 events = db.execute('SELECT id,at,actor,ip,action,title,version FROM audit ORDER BY id DESC LIMIT 100').fetchall()
             self.send_data(200, dict(events=events))
+        elif self.path.startswith('/docs/') and self.path.endswith('.pdf'):
+            fname = os.path.basename(self.path)
+            fpath = ROOT / 'docs' / fname
+            if fpath.is_file():
+                self.send_data(200, fpath.read_bytes(), 'application/pdf')
+            else:
+                self.send_data(404, {})
+        elif self.path == '/favicon.svg' and (ROOT / 'favicon.svg').is_file():
+            self.send_data(200, (ROOT / 'favicon.svg').read_bytes(), 'image/svg+xml')
         else:
             self.send_data(404, {})
 
