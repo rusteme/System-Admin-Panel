@@ -1,0 +1,7 @@
+*.sqlite3
+*.pyc
+__pycache__/
+*.crt
+*.key
+.vercel
+.DS_Store

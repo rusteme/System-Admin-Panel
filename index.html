@@ -1,0 +1,1141 @@
+﻿<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="RUSTEME Unified SysAdmin Portal (rusteme.local.net) — Желі, IPAM, Мониторинг, Регламенттер және Cisco IOS басқару орталығы."><link rel="icon" type="image/svg+xml" href="favicon.svg"><title>RUSTEME · IT басқару орталығы</title><style>
+* {
+  box-sizing:border-box
+}
+body {
+  --bg:#0c141e;
+  --side:#0f1b26;
+  --card:#152230;
+  --line:#2b3d4b;
+  --text:#eff5f7;
+  --mut:#adc0ca;
+  --accent:#69e4c4;
+  --tint:#203c3a;
+  --blue:#69b4ff;
+  --warn:#f3c579;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:16px/1.55 "Inter","Segoe UI",Arial,sans-serif
+}
+body.light {
+  --bg:#eff3f6;
+  --side:#fff;
+  --card:#fff;
+  --line:#cedbe0;
+  --text:#132832;
+  --mut:#4e626c;
+  --accent:#006b56;
+  --tint:#dff3eb;
+  --blue:#156ac1;
+  --warn:#895308
+}
+body.term {
+  --bg:#07100b;
+  --side:#0b160e;
+  --card:#102016;
+  --line:#37543d;
+  --accent:#99f689;
+  --tint:#193421;
+  --text:#ddf7df;
+  --mut:#afc9b0;
+  font-family:"JetBrains Mono","Fira Code",Consolas,ui-monospace,monospace
+}
+aside {
+  position:fixed;
+  inset:0 auto 0 0;
+  width:222px;
+  background:var(--side);
+  border-right:1px solid var(--line);
+  padding:28px 16px;
+  display:flex;
+  flex-direction:column
+}
+.brand {
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:.06em;
+  display:flex;
+  align-items:center;
+  gap:10px
+}
+.mark {
+  background:var(--accent);
+  color:var(--bg);
+  padding:0 8px;
+  border-radius:6px;
+  font:800 23px/34px monospace
+}
+.sub,small,.ey {
+  color:var(--mut);
+  font-size:13px
+}
+.sub {
+  margin:5px 0 30px
+}
+.ey {
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  font-weight:700
+}
+.foot {
+  margin-top:auto;
+  border-top:1px solid var(--line);
+  padding-top:14px
+}
+button,select,input {
+  font:inherit;
+  color:inherit;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:8px 12px
+}
+button,select {
+  cursor:pointer
+}
+button:hover,button:focus-visible,select:focus-visible,input:focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:1px
+}
+nav button {
+  display:flex;
+  width:100%;
+  align-items:center;
+  gap:13px;
+  text-align:left;
+  border:0;
+  background:none;
+  color:var(--mut);
+  margin:3px 0
+}
+nav i {
+  width:22px;
+  text-align:center;
+  font:21px monospace
+}
+nav button.on,.active {
+  color:var(--accent);
+  background:var(--tint)
+}
+main {
+  margin-left:222px;
+  padding:0 clamp(18px,3vw,54px) 50px;
+  max-width:1770px
+}
+header,.row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap
+}
+header {
+  min-height:72px;
+  border-bottom:1px solid var(--line);
+  font-size:14px;
+  color:var(--mut)
+}
+header select {
+  font-size:14px
+}
+h1 {
+  font-size:clamp(29px,3.2vw,48px);
+  line-height:1.12;
+  letter-spacing:-.045em;
+  margin:8px 0
+}
+h2 {
+  font-size:21px;
+  margin:0 0 10px
+}
+h3 {
+  font-size:17px;
+  margin:0 0 8px
+}
+.intro {
+  padding:30px 0 24px
+}
+.intro p,p {
+  color:var(--mut);
+  margin:6px 0 12px
+}
+.stats,.split,.grid {
+  display:grid;
+  gap:14px
+}
+.stats {
+  grid-template-columns:repeat(4,1fr)
+}
+.split {
+  grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)
+}
+.grid {
+  grid-template-columns:repeat(2,minmax(0,1fr))
+}
+.box,.stat {
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--card);
+  padding:20px;
+  margin:0 0 14px;
+  min-width:0
+}
+.stat {
+  position:relative
+}
+.stat b {
+  font-size:clamp(20px,1.9vw,28px);
+  letter-spacing:-.05em;
+  display:block
+}
+.stat small {
+  display:block
+}
+.stat em {
+  position:absolute;
+  right:15px;
+  top:15px;
+  color:var(--accent);
+  font-style:normal
+}
+.tag {
+  display:inline-block;
+  font:600 12px/1.6 monospace;
+  letter-spacing:.04em;
+  border-radius:4px;
+  padding:1px 6px;
+  color:var(--accent);
+  background:var(--tint)
+}
+.warn {
+  color:var(--warn)
+}
+.scroll {
+  overflow:auto
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  text-align:left;
+  font-size:14px
+}
+th,td {
+  padding:10px 8px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top
+}
+th {
+  font-weight:500;
+  color:var(--mut)
+}
+code,pre,.mono {
+  font-family:"JetBrains Mono","Fira Code",Consolas,"Liberation Mono",ui-monospace,monospace
+}
+pre {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:var(--bg);
+  padding:16px;
+  border-radius:6px
+}
+.port {
+  display:grid;
+  grid-template-columns:repeat(8,minmax(0,1fr));
+  gap:6px
+}
+.port button {
+  padding:10px 0;
+  font:14px monospace
+}
+.trunk {
+  color:var(--blue)
+}
+.srv {
+  color:var(--accent)
+}
+.dim {
+  color:var(--mut)
+}
+.pick {
+  outline:2px solid var(--accent)
+}
+label.check {
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+  border-top:1px solid var(--line);
+  padding:10px 0
+}
+input[type=checkbox] {
+  accent-color:var(--accent)
+}
+details {
+  border-top:1px solid var(--line);
+  padding:10px 0
+}
+summary {
+  cursor:pointer;
+  font-weight:600
+}
+svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+.legend {
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+  color:var(--mut);
+  font-size:14px
+}
+.event {
+  border-top:1px solid var(--line);
+  padding:10px 0
+}
+.event p {
+  margin:4px 0;
+  color:var(--text);
+  font-size:15px
+}
+.bar {
+  display:inline-block;
+  width:64px;
+  background:var(--line);
+  height:5px;
+  margin-right:8px;
+  vertical-align:middle
+}
+.bar span {
+  display:block;
+  background:var(--accent);
+  height:100%
+}
+.tools {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:10px 0
+}
+.tools input {
+  max-width:100%
+}
+.plan li {
+  margin:7px 0
+}
+.plan .box {
+  break-inside:avoid
+}
+button.primary {
+  background:var(--accent);
+  color:var(--bg);
+  font-weight:700
+}
+@media(max-width:1050px) {
+  aside {
+  width:184px;
+  padding:20px 10px
+}
+main {
+  margin-left:184px
+}
+.split {
+  grid-template-columns:1fr
+}
+.stats {
+  grid-template-columns:repeat(2,1fr)
+}
+
+}
+@media(max-width:700px) {
+  aside {
+  position:static;
+  width:auto;
+  padding:12px 16px
+}
+.sub,.foot,aside>.ey {
+  display:none
+}
+nav {
+  display:flex;
+  overflow-x:auto;
+  margin-top:8px
+}
+nav button {
+  white-space:nowrap;
+  width:auto;
+  font-size:14px
+}
+nav i {
+  display:none
+}
+main {
+  margin:0;
+  padding:0 14px 30px
+}
+header {
+  min-height:54px
+}
+.grid {
+  grid-template-columns:1fr
+}
+.stats,.grid,.split {
+  gap:8px
+}
+.box,.stat {
+  padding:14px
+}
+.port {
+  grid-template-columns:repeat(6,1fr)
+}
+.intro {
+  padding:20px 0
+}
+.stat b {
+  font-size:28px
+}
+
+}
+@media print {
+  aside,header,.noprint {
+  display:none
+}
+main {
+  margin:0;
+  padding:0
+}
+body {
+  --bg:white;
+  --text:#16202b;
+  --mut:#344451;
+  --card:white;
+  --line:#bbc7cd;
+  --accent:#176854
+}
+.box {
+  margin:10px 0
+}
+.intro {
+  padding:5px 0
+}
+h1 {
+  font-size:28px
+}
+
+}
+
+
+#cmdText { display:block; width:100%; min-height:100px; font:16px/1.5 monospace; }
+#snippet { padding:12px 0; }
+#snippet label[for] { display:block; margin-top:12px; }
+#iosText { display:block; width:100%; height:46vh; min-height:250px; margin-top:8px; padding:14px; color:var(--text); background:var(--bg); tab-size:2; border:1px solid var(--line); border-radius:8px; font:14px/22px Consolas,monospace; }
+#previewSlot iframe { width:100%; height:65vh; border:1px solid var(--line); border-radius:8px; }
+.deny { color:var(--danger,#fb9b9b); }
+.light { --danger:#9d2535; }
+select{max-width:100%}#iosIssues button{display:block;text-align:left;margin:6px 0}#iosChanges{max-height:260px;overflow:auto}.tools label{max-width:100%}
+.noc-canvas{position:relative;background:radial-gradient(circle at 50% 0%,rgba(105,228,196,.08),transparent 65%),linear-gradient(rgba(105,180,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(105,180,255,.04) 1px,transparent 1px),var(--bg);background-size:100% 100%,24px 24px,24px 24px,100% 100%;border:1px solid var(--line);border-radius:12px;overflow:auto;padding:8px}
+@keyframes flowDash{to{stroke-dashoffset:-28}}
+@keyframes pulseRing{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:.25;transform:scale(1.18)}}
+.flow-line{stroke-dasharray:6 8;animation:flowDash 1.4s linear infinite}
+.flow-line.warn{stroke-dasharray:4 6;animation:flowDash 2.2s linear infinite}
+.topo-node:hover rect.node-bg,.ep-node:hover rect.ep-bg{filter:drop-shadow(0 0 8px rgba(105,228,196,.45));stroke:var(--accent)!important;stroke-width:2px!important}
+.floor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.floor-grid{grid-template-columns:1fr}}
+.floor-card{background:linear-gradient(180deg,rgba(255,255,255,.02),transparent),var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.floor-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:10px}
+.room-chip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px}
+.dev-chip{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:9px;background:var(--card);border:1px solid var(--line);cursor:pointer;text-align:left;transition:transform .12s,border-color .12s}
+.dev-chip:hover{transform:translateY(-2px);border-color:var(--accent)}
+.dev-chip.quar{border-color:#ef4444;background:rgba(239,68,68,.08)}
+.dev-chip.off{border-color:#f59e0b;background:rgba(245,158,11,.08)}
+.dev-ico{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--tint);color:var(--accent);font-size:17px;flex-shrink:0}
+.dev-chip.quar .dev-ico{background:rgba(239,68,68,.18);color:#f87171}
+.dev-meta b{display:block;font-size:13px;line-height:1.2}
+.dev-meta small{display:block;font-size:11.5px;color:var(--mut)}
+.view-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.view-tabs button.on{background:var(--accent);color:var(--bg);font-weight:700;border-color:var(--accent)}
+
+.modal-backdrop{position:fixed;inset:0;background:rgba(4,9,15,.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}
+.modal-backdrop.open{display:flex}
+.modal-card{width:min(760px,100%);max-height:90vh;overflow:auto;background:var(--card);border:1px solid var(--accent);border-radius:14px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.modal-head h2{margin:0}
+.modal-close{background:transparent;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-weight:700}
+.modal-code{width:100%;min-height:220px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:13px/1.45 "JetBrains Mono",Consolas,monospace;tab-size:2}
+
+.gsearch-wrap{position:relative;flex:1;max-width:340px;min-width:180px}
+.gsearch-wrap input{width:100%;padding:6px 10px;font-size:13.5px}
+.gsearch-res{position:absolute;top:110%;left:0;right:0;background:var(--card);border:1px solid var(--accent);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.5);z-index:990;max-height:320px;overflow:auto;display:none}
+.gsearch-res.open{display:block}
+.gsearch-item{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 11px;font-size:13px;background:transparent}
+.gsearch-item:hover{background:var(--tint);outline:none}
+</style></head><body><aside><div class="brand"><span class="mark">R/</span>RUSTEME</div><div class="sub">Unified SysAdmin Portal</div><div class="ey">Жұмыс кеңістігі</div><nav></nav><div class="foot"><b>IT бөлімі</b><br><small>rusteme.local.net</small></div></aside><main><header><span>IT бөлімі &nbsp;/&nbsp; <b id="crumb"></b></span><div class="gsearch-wrap"><input id="gsearch" placeholder="Іздеу (Ctrl+K): IP, VLAN, PC, Cisco..." aria-label="Жылдам іздеу"><div id="gsearchRes" class="gsearch-res"></div></div><label>Тақырып <select id="theme"><option value="">NOC Dark Ops</option><option value="light">Enterprise Clean</option><option value="term">Cyber Terminal</option></select></label></header><div id="view"></div></main><script>
+const $=id=>document.getElementById(id), pages=['Шолу','Active Directory','Топология (2D)','Желі және IPAM','Регламенттер','Диагностика','Командалар','Аудит және Рөлдер','Cisco баптаулары','Жоба жоспары'],icons=['◫','◈','❖','⌘','▤','⌁','›_','⛨','⚙','▦'];
+
+const db={read(k,d){try{return JSON.parse(localStorage.getItem('rusteme.'+k))??d}catch{return d}},write(k,v){try{localStorage.setItem('rusteme.'+k,JSON.stringify(v))}catch{}}};
+
+const servers=[['DC1',11,'AD / DNS',21,43],['DC2',12,'AD / DNS',16,40],['FILE',20,'Файл қызметі',38,62],['UPD01',24,'WSUS',32,55],['PBX',30,'Телефония',19,34],['NMS',40,'Мониторинг',42,58],['BACKUP',50,'Резервтік көшіру',28,61],['NPS',60,'Желі саясаты',12,27],['WEB',70,'Ішкі портал',17,36]];
+
+const logs=[['08:54','DENY','CORE-SW','ACL басқару желісіне SSH сұрауын бұғаттады.'],['08:42','OK','DC2','DC1 және DC2 репликациясы аяқталды.'],['08:30','WARN','CCTV','Камералар байланысын қайта тексеру жоспарланған.'],['08:15','OK','UPD01','Ring 0 сынақ тобы жаңартылды.']];
+
+const titles=['Инфрақұрылымға шолу','Active Directory (rusteme.local.net)','Интерактивті 2D Топология және Құрылғылар','Желі және IPAM','Операциялық регламенттер','Диагностика және инциденттер','Командалар қоймасы','Көп админдік Аудит және Қауіпсіздік','Cisco құрылғыларын баптау','Жобаны іске асыру жоспары'],desc=['RUSTEME Unified SysAdmin Portal · DC1/DC2 (rusteme.local.net), 14 VLAN, 8 физикалық сервер порты + WEB VM (9 қызмет).','Домен контроллерлері, 8 бөлімдік OU құрылымы, AD топтары және PowerShell аккаунт генераторы.','Коммутаторлар, бөлімдер және қосылған соңғы құрылғылардың (PC, IP Phone, Printer, AP, CCTV) орналасу картасы.','CORE-SW порттары, VLAN тізілімі және IPv4 есептеулері.','Кезекші инженерге арналған AD, WSUS және қалпына келтіру тәртібі.','Оқу консолі, ақау белгілері және оқиғаға әрекет ету парағы.','Күйді тексеруге арналған команданы таңдап, көшіріңіз.','Бірнеше сис-админнің өзгеріс тарихы, AD RBAC рөлдері және шабуылдан қорғаныс мәртебесі.','Құрылғы мен тақырыпты таңдаңыз. IOS конфигурациясын өзгертіп, PDF үлгісімен салыстырыңыз.','Бөлімнің ішкі сайты мен әкімші панеліне арналған техникалық және өндірістік жол картасы.'];
+
+const box=(s)=>'<section class="box">'+s+'</section>', table=(h,rows)=>'<div class="scroll"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+
+const tag=x=>'<span class="tag '+(x==='DENY'?'deny':x==='WARN'?'warn':'')+'">'+x+'</span>';
+
+function chart(){const a=[14,13,16,12,15,19,16,24,20,31,37,29,40,35,47,43,57,48,62,55,43,48,34,38],b=[1,0,1,0,0,1,0,2,1,2,3,1,2,2,4,2,3,2,5,3,2,1,2,1],pts=(v,m)=>v.map((n,i)=>(45+i*22)+','+(159-n/m*130)).join(' ');
+return '<div class="legend"><span>━ Трафик · Мбит/с</span><span>┄ ACL · бұғаттау/сағ</span></div><svg viewBox="0 0 600 192" role="img" aria-label="Трафик 12–62 Мбит/с, ACL сағатына 0–5 бұғаттау">'+[0,1,2,3].map(i=>'<path d="M45 '+(159-i*42)+'h506" stroke="var(--line)"/><text x="7" y="'+(163-i*42)+'" fill="var(--mut)" font-size="12">'+i*20+'</text><text x="565" y="'+(163-i*42)+'" fill="var(--mut)" font-size="12">'+i*2+'</text>').join('')+'<polygon points="45,159 '+pts(a,62)+' 551,159" fill="var(--blue)" opacity=".09"/><polyline fill="none" stroke="var(--blue)" stroke-width="3" points="'+pts(a,62)+'"/><polyline fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4" points="'+pts(b,6.2)+'"/>'+['00:00','06:00','12:00','18:00','23:00'].map((v,i)=>'<text x="'+(45+i*125)+'" y="185" text-anchor="middle" fill="var(--mut)" font-size="12">'+v+'</text>').join('')+'</svg>'}
+function overview(){const tDevs=db.read('topology.v1',defaultDevices);const qCnt=tDevs.filter(d=>d.status==='Quarantine').length;return '<div class="stats">'+[['Серверлер','9 / 9','Желіде (VLAN 110)','▥'],['VLAN','14','Жоспарланған сегмент','⌘'],['Бақылаудағы торап',tDevs.length+'','96 нақты ПК · Мақсат 205','▣'],['Қауіпсіздік / Карантин',qCnt?qCnt+' ОҚШАУ':'ACL OK',qCnt?'VLAN 999 тексеру қажет':'SSH & ACL белсенді','◇']].map(([l,v,n,i])=>'<div class="stat"><em>'+i+'</em>'+l+'<b>'+v+'</b><small>'+n+'</small></div>').join('')+'</div><div class="split">'+box('<div class="row"><h2>Желі трафигі</h2><small>24 сағат · үлгі</small></div>'+chart())+box('<div class="row"><h2>Оқиғалар</h2><select aria-label="Оқиға сүзгісі" id="filter"><option>Барлығы</option><option>DENY</option><option>OK</option><option>WARN</option></select></div><div id="events"></div>')+'</div>'+box('<div class="row"><h2>Серверлер матрицасы</h2><small>VLAN 110</small></div>'+table(['Сервер','IPv4','Қызмет','CPU','RAM','Күйі'],servers.map(([n,i,r,c,m])=>['<b>'+n+'</b>','<code>10.10.110.'+i+'</code>',r,'<span class="bar"><span style="width:'+c+'%"></span></span>'+c+'%',m+'%',tag('OK')])))}
+const vlans=[[10, "IT", "10.10.10.0/24"], [20, "HR", "10.10.20.0/24"], [30, "Finance", "10.10.30.0/24"], [40, "Engineering", "10.10.40.0/24"], [50, "Administration", "10.10.50.0/24"], [60, "Managers", "10.10.60.0/24"], [70, "Factory", "10.10.70.0/24"], [80, "Logistics", "10.10.80.0/24"], [110, "Servers", "10.10.110.0/24"], [150, "Voice", "10.10.150.0/24"], [200, "CCTV", "10.10.200.0/24"], [210, "Wi-Fi", "10.10.210.0/24"], [250, "Management", "10.10.250.0/24"], [999, "Native / Shutdown", "IP тағайындалмайды"]];
+
+function network(){return box('<h2>CORE-SW порт картасы</h2><p>Портты басып, оның қызметін қараңыз.</p><div class="port">'+Array.from({length:26},(_,i)=>'<button class="'+(i<11?'trunk':i<19?'srv':'dim')+'" onclick="port('+i+',this)">'+(i===25?'G2':i?'F'+i:'G1')+'</button>').join('')+'</div><p id="pinfo" aria-live="polite"></p>')+'<div class="grid">'+box('<h2>IPv4 калькуляторы</h2><form id="cidrform"><label>IPv4 / CIDR<br><input id="cidr" value="10.10.110.70/26" required></label> <button class="primary">Есептеу</button></form><div id="calc" aria-live="polite"></div>')+box('<h2>VLAN тізілімі</h2><p>Packet Tracer жобасы · 9-бет.</p><input id="vsearch" aria-label="VLAN іздеу" placeholder="ID немесе атауы"><div id="vlist"></div>')+'</div>'}
+function port(i,el){document.querySelectorAll('.port button').forEach(x=>x.classList.remove('pick'));
+el.classList.add('pick');
+$('pinfo').textContent=(i===25?'Gi0/2':i?'Fa0/'+i:'Gi0/1')+' · '+(!i?'MAIN-RTR uplink · Trunk · Native VLAN 999':i<=8?'Бөлім коммутаторы · Trunk · Native VLAN 999':i<=10?'CCTV · Trunk · Native VLAN 999':i<=18?'Сервер порты · VLAN 110 · PortFast':'Бос порт · Shutdown · VLAN 999')}
+function calc(){let s=$('cidr').value.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
+if(!s||s.slice(1,5).some(x=>+x>255)||+s[5]>32){$('calc').textContent='IPv4 пен 0–32 аралығындағы префиксті енгізіңіз.';
+return}let p=+s[5],ip=s.slice(1,5).reduce((n,x)=>n*256+Number(x),0),size=2**(32-p),net=Math.floor(ip/size)*size,end=net+size-1,fmt=n=>[24,16,8,0].map(k=>Math.floor(n/2**k)%256).join('.');
+$('calc').innerHTML=table(['Параметр','Мәні'],[['Network',fmt(net)],['Маска',fmt(2**32-size)],['Wildcard',fmt(size-1)],['Broadcast',p>=31?'Қолданылмайды':fmt(end)],['Хосттар',fmt(net+(p<31?1:0))+' – '+fmt(end-(p<31?1:0))],['Хост саны',p>=31?size:size-2]])}
+const ad=['DC1 және DC2 репликациясын тексеру','Сегіз бөлімнің OU құрылымын салыстыру','Quarantine ұйымдық бірлігін тексеру','AD Recycle Bin және 180 күндік сақтау мерзімін тексеру','Windows LAPS саясатын тексеру','DisableWiFiOnLAN GPO қолданылуын тексеру'],ir=['Анықтау · хабарлама мен оқиға уақытын тіркеу','Оқшаулау · зардап шеккен құрылғының байланысын шектеу','Дәлелдерді сақтау · логтар мен жедел жадты жауапты маманға беру','Талдау · Defender, DC және Firewall оқиғаларын салыстыру','Тазалау · бекітілген жүйе бейнесі мен тіркелгі саясатын қолдану','Қалпына келтіру · таза көшірмені тексеру','Қорытындылау · себепті, әсерді және түзетулерді жазу'];
+
+function checks(key,list){let state=db.read(key,[]);
+return '<p id="progress">'+list.filter((_,i)=>state[i]).length+' / '+list.length+' аяқталды · осы браузерде сақталады</p>'+list.map((v,i)=>'<label class="check"><input type="checkbox" '+(state[i]?'checked':'')+' onchange="saveChecks(\''+key+'\')">'+v+'</label>').join('')}
+function saveChecks(k){let v=[...document.querySelectorAll('.check input')].map(x=>x.checked);
+db.write(k,v);
+$('progress').textContent=v.filter(Boolean).length+' / '+v.length+' аяқталды · осы браузерде сақталады'}
+const dr=['MAIN-RTR / Firewall · VLAN, ACL және маршрутизация','DC1 · DNS пен доменге кіру','FILE, дерекқор және RDS','PBX және UPD01','NMS және WEB'];
+
+function regs(){return '<div class="grid">'+box('<h2>Active Directory</h2>'+checks('ad',ad))+box('<h2>WSUS жаңарту сақиналары</h2>'+table(['Сақина','Мерзім','Қабылдау шарты'],[['0 · IT','T+1','GPO, VPN және принтер сынағы'],['1 · Пилот','T+4','10–15 ПК. Екі пайдаланушы ақау хабарласа, тоқтату'],['2 · Барлығы','T+8–10','14 күнде ≥95% сәйкестік'],['3 · Сервер','T+10–14','Backup тексеріліп, DC2, DC1, қалған VM ретімен']])+'<small>T — Patch Tuesday күні.</small>')+'</div>'+box('<h2>Резервтік көшіру және қалпына келтіру</h2><p>3 көшірме, 2 тасығыш түрі, 1 сыртқы көшірме, 1 өзгермейтін көшірме. Мақсат — тексерілген қалпына келтіруде 0 қате. Ай сайын оқшау желіде қалпына келтіру сынағы өткізіледі.</p><ol>'+dr.map(x=>'<li>'+x+'</li>').join('')+'</ol>')}
+const commands=[['Cisco IOS','Порт күйі','show interfaces status'],['Cisco IOS','ACL санағыштары','show access-lists'],['PowerShell AD','Домен контроллерлері','Get-ADDomainController -Filter *'],['PowerShell AD','Репликация жиынтығы','repadmin /replsummary'],['WSUS / DR','Көшірме нұсқалары','wbadmin get versions'],['WSUS / DR','WSUS қызметі','Get-Service WsusService']];
+
+function vault(){return box('<div class="row"><h2>Әкімші командалары</h2><button onclick="location.hash=8">Cisco баптауларын ашу</button></div><div class="tools"><label>Санат <select id="category">'+['Барлығы','Cisco IOS','PowerShell AD','WSUS / DR'].map(x=>'<option>'+x+'</option>').join('')+'</select></label><button id="newCmd">Команда қосу</button><button id="resetCmd" type="button">Бастапқы күй</button></div><form id="snippet" hidden><label>Атауы <input id="cmdTitle" required></label> <label>Санат <select id="cmdGroup"><option>Cisco IOS</option><option>PowerShell AD</option><option>WSUS / DR</option></select></label><label for="cmdText">Команда немесе скрипт</label><textarea id="cmdText" required spellcheck="false"></textarea><div class="tools"><button class="primary">Сақтау</button><button type="button" id="cancelCmd">Бас тарту</button></div></form><div id="cmdlist"></div><p role="status" id="copied"></p>')}
+function openVault() {
+  const stored = db.read('commands.v1',[]);
+  const items = Array.isArray(stored) && stored.length && stored.every(r=>Array.isArray(r)&&r.length===3&&r.every(v=>typeof v==='string')) ? stored : commands.map(row=>row.slice());
+  const editor = $('snippet'), category = $('category');
+  let editing = -1;
+  function edit(i) {
+    editing=i;
+    const [group,title,code]=items[i]||[category.value==='Барлығы'?'Cisco IOS':category.value,'',''];
+    $('cmdGroup').value=group; $('cmdTitle').value=title; $('cmdText').value=code;
+    editor.hidden=false; $('cmdTitle').focus();
+  }
+  function show() {
+    const list=$('cmdlist');list.replaceChildren();
+    items.forEach(([group,title,code],i)=>{
+      if(category.value!=='Барлығы' && category.value!==group) return;
+      const card=document.createElement('div');
+      card.className='event';
+      card.innerHTML='<div class="row"><b></b><div class="tools"><button>Түзету</button><button>Көшіру</button><button>Өшіру</button></div></div><small></small><pre></pre>';
+      card.querySelector('b').textContent=title;
+      card.querySelector('small').textContent=group;
+      const pre=card.querySelector('pre');pre.textContent=code;
+      const [modify,copy,del]=card.querySelectorAll('button');
+      modify.onclick=()=>edit(i);del.onclick=()=>{items.splice(i,1);try{localStorage.setItem('rusteme.commands.v1',JSON.stringify(items));}catch{}$('copied').textContent='Команда өшірілді.';show();};
+      copy.onclick=async()=>{
+        try {await navigator.clipboard.writeText(code);$('copied').textContent='Команда көшірілді.';}
+        catch {const range=document.createRange();range.selectNodeContents(pre);getSelection().removeAllRanges();getSelection().addRange(range);$('copied').textContent='Команда белгіленді. Ctrl+C арқылы көшіріңіз.';}
+      };
+      list.append(card);
+    });
+    if(!list.childElementCount)list.textContent='Бұл санатта команда жоқ.';
+  }
+  $('newCmd').onclick=()=>edit(-1);$('resetCmd').onclick=()=>{items.splice(0,items.length,...commands.map(r=>r.slice()));try{localStorage.removeItem('rusteme.commands.v1');}catch{}show();$('copied').textContent='Бастапқы командалар қалпына келтірілді.';};
+  $('cancelCmd').onclick=()=>{editor.hidden=true;};
+  category.onchange=show;
+  editor.onsubmit=e=>{
+    e.preventDefault();
+    const next=[$('cmdGroup').value,$('cmdTitle').value.trim(),$('cmdText').value.trim()];
+    if(!next[1]||!next[2]){$('copied').textContent='Атауы мен кодын толтырыңыз.';return;}
+    const updated=items.slice();updated[editing<0?updated.length:editing]=next;
+    try {localStorage.setItem('rusteme.commands.v1',JSON.stringify(updated));}
+    catch {$('copied').textContent='Браузер сақтауға рұқсат бермеді. Мәтінді көшіріп алыңыз.';return;}
+    items.splice(0,items.length,...updated);
+    category.value=next[0];show();editor.hidden=true;
+    logAudit('VAULT_SAVE',next[0]+' / '+next[1]);$('copied').textContent='Команда осы браузерге сақталды.';
+  };
+  show();
+}
+const sims={'dcdiag':'DC1 · DNS PASS\nDC2 · Replication PASS','show access-lists':'ACL-USER-VLAN-IN · 5 сәйкестік','ipconfig':'DNS domain · rusteme.local.net\nIPv4 · 10.10.10.101','wbadmin':'System State · соңғы сынақ сәтті'};
+
+function diag(){return '<div class="grid">'+box('<h2>Оқу консолі</h2><p>Команданы таңдаңыз. Жауаптар оқу үлгісінен алынады.</p><form id="simform" class="tools"><select aria-label="Диагностика командасы" id="sim">'+Object.keys(sims).map(x=>'<option>'+x+'</option>').join('')+'</select><button>Нәтижені көру</button></form><pre id="simout" aria-live="polite">Команда таңдалуын күтуде…</pre><h3>Белгі бойынша іздеу</h3>'+[['Доменге кіре алмайды','DNS параметрлерін және DC репликациясын тексеріңіз.'],['IP Phone тіркелмейді','Порттағы voice VLAN, DHCP және PBX күйін салыстырыңыз.'],['Wi-Fi қолжетімсіз','NPS журналын және GPO қолданылуын қараңыз.'],['WinRM жауап бермейді','Қызмет күйін, рұқсат пен басқару желісін тексеріңіз.']].map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join(''))+box('<h2>Инциденттің 7 қадамы</h2>'+checks('ir',ir))+'</div>'}
+const roadmap=[
+['1','Инфрақұрылым инженері','DNS атауын, басқару VLAN-ын және порт тізімін бекіту. Ішкі DNS пен AD CS сертификатын дайындау.','Бекітілген атау дұрыс IP-ге шешіледі. Сертификат сенімді құрылғыда жарамды.'],
+['2','Желі әкімшісі','NetBox-та 14 VLAN, префикстер, шлюздер, құрылғылар, rack және интерфейстерді тіркеу.','Әр сервердің желі мен портқа байланысы расталған. Белгісіз байланыстар жеке тізімде.'],
+['3','Мониторинг инженері','Prometheus, Grafana, Loki қосу. NetBox арқылы мониторинг нысандарын табу.','Сынақ сервері 60 секундтық мақсат шегінде көрінеді. Дерек тоқтаса, соңғы өлшеу уақыты көрсетіледі.'],
+['4','Бөлімнің аға инженері','BookStack-қа AD, WSUS, Backup және IR регламенттерін көшіру. Әр құжатқа иесі мен нұсқасын бекіту.','Сынақ дабылынан тиісті регламент ашылады. Оқшау қалпына келтіру нәтижесі тіркелген.'],
+['5','Жүйелік әкімші','Authentik пен AD топтарын, Cockpit/WAC және хабарлау арнасын байланыстыру.','Helpdesk өзгерту бетіне кіре алмайды. Әкімшінің сынақ әрекеті аудитке түседі.'],
+['6','Жоба иесі','Nginx арқылы порталға біріктіру. Үстелдік және мобильді сценарийлерді сынау, кезекшіге тапсыру.','Таңғы тексеріс пен инцидент сценарийі толық өтеді. Кері қайту нұсқасы тексеріліп, қабылдау актісі бекітіледі.']];
+
+function plan(){return '<div class="plan"><button class="noprint primary" onclick="window.print()">Жоспарды басып шығару / PDF</button><p>Негізі — RUSTEME Unified v5.0 презентациясы, 20 слайд. Төмендегі жауаптылар мен қабылдау шарттары — енгізуге арналған ұсыныс.</p>'+
+box('<h2>1. Өнімнің шекарасы және күнделікті жұмыс</h2><p>IT бөлімінің ішкі сайты инфрақұрылымның күйін, мекенжай жоспарын және нұсқаулықтарын бір жерден көрсетеді. Әкімші панелі рұқсатқа сай тапсырмаларды орындайды және нәтижесін журналға жазады.</p>'+table(['Сценарий','Пайдаланушы жолы','Нәтиже'],[['09:00 · кезекшілікті қабылдау','Шолу → Backup → DC репликациясы → 4625 оқиғалары','Ақау болса, құрылғы мен уақыт көрсетілген өтінім ашылады.'],['Жаңа компьютер','IPAM → бос IP → AD тіркелгісі → UPD01 → мониторинг','Құрылғы карточкасынан иесі, IP, жаңарту күйі көрінеді.'],['Инцидент','Дабыл → байланысты регламент → диагностика → IR парағы','Оқиға хронологиясы мен қалпына келтіру нәтижесі сақталады.']]))+
+box('<h2>2. Рөлдер мен жұмыс аймақтары</h2>'+table(['Рөл','Көретін дерек','Әрекет'],[['Ішкі оқырман / аудит','Бекітілген шолу мен нұсқаулықтар','Оқу, есепті басып шығару'],['Helpdesk · GG_Helpdesk','Құрылғы күйі, оқиғалар, регламенттер','Диагностика, инцидент ашу, қадам белгілеу'],['Әкімші · GG_Portal_Admins','Толық инвентарь, интеграциялар, аудит','Рұқсат етілген өзгерісті растау, нәтижені тексеру'],['Жоба иесі','Енгізу жоспары, қабылдау есебі','Рөл, дерек көзі және регламент иесін бекіту']])+'<p>Өндірістік әрекеттің жолы: нысанды таңдау → әсерін қарау → растау → орындалу мәртебесі → аудит жазбасы. Команданы көшіру жеке әрекет ретінде қалады.</p>')+
+box('<h2>3. Экрандар және дерек иелері</h2>'+table(['Бөлім','Негізгі элемент','Өндірістегі дерек көзі'],[['Шолу','4 KPI, 24 сағаттық график, 9 сервер, DENY/OK/WARN сүзгісі','Prometheus / Grafana және Loki'],['Желі және IPAM','CORE-SW порт картасы, VLAN іздеу, CIDR/Wildcard','NetBox. CIDR браузерде есептеледі.'],['Регламенттер','AD чек-парағы, WSUS 4 сақина, DR қосылу реті','BookStack және тапсырма мәртебелерінің базасы'],['Диагностика','Белгі бойынша тексеру, оқу консолі, 7 қадамдық IR','Cockpit / WAC және инцидент журналы'],['Командалар','Cisco IOS, PowerShell AD, WSUS/DR санаттары','Иесі мен тексеру күні бар ішкі каталог']]))+
+box('<h2>4. Фронтенд дизайны</h2><p>Негізгі экранда алдымен төрт көрсеткіш, одан кейін трафик пен оқиғалар, төменде сервер матрицасы беріледі. Графикте трафиктің сол осі Мбит/с, ал ACL-дің оң осі сағатына бұғаттауларды көрсетеді. Қысқа статус мәтіні түс ажыратуды толықтырады.</p>'+table(['Көрініс','Қолданылуы','Интерфейс шешімі'],[['NOC Dark Ops','Кезекшілік','Қою көк фонда көгілдір трафик сызығы және жасыл күй белгілері'],['Enterprise Clean','Аудит, оқу, баспа','Ақ фон, күңгірт мәтін, кесте жолдарын бөлетін шекаралар'],['Cyber Terminal','Инженерлік диагностика','Моноқаріп, жасыл акцент, командалар мен IP-лерді жолға бөлу']])+'<p>Телефонда навигация жоғарыға ауысады, панельдер бір бағанға жиналады. Кестені көлденең жылжытуға болады. Өндірістік экранның төрт міндетті күйі: жүктелуде, дерек бар, нәтиже бос, байланыс үзілген. Соңғысында соңғы сәтті өлшемнің уақыты көрінуі тиіс.</p>')+
+box('<h2>5. Орналастыру және интеграция</h2><p>Бірінші кезең — офлайн HTML макеті. Өндірістік ұсыныс — SRV-WEB (10.10.110.70), ішкі HTTPS, Nginx және AD арқылы бірыңғай кіру. Шағын бөлім үшін балама — FastAPI немесе Node.js және PostgreSQL. Бастапқы ауқым бір кеңсе болса, бірінші кезекте инвентарь мен оқуға арналған мониторингті іске қосу ұсынылады.</p>'+table(['Байланыс','Маршрут немесе нәтиже'],[['AD → Authentik → портал','DC1/DC2 арқылы LDAPS. Пайдаланушы тобы серверде тексеріледі.'],['NetBox → Prometheus','/netbox/ · .45 → /grafana/ · .40. Жаңа құрылғы мониторинг тізіміне қосылады.'],['Alertmanager → BookStack → Telegram','Дабылда құрылғы мен /wiki/ регламентіне сілтеме болады.'],['NetBox → Ansible / WAC','Бекітілген инвентарь арқылы әкімшілік тапсырма орындалады. /cockpit/ · .46.'],['Syslog / WinEvent → Loki → Grafana','Желі оқиғалары мен Windows журналдары уақыт, құрылғы, деңгей бойынша ізделеді.']])+'<p>Дерек моделі: құрылғының тұрақты ID-і → интерфейс → VLAN/префикс. Метрика мен оқиға сол құрылғыға сілтейді. Инцидентте иесі, уақыт, регламент нұсқасы және қадамдар сақталады. API құпиялары серверде қалады. Журналда орындаушы, нысан, әрекет және нәтиже жазылады.</p>')+
+box('<h2>6. Алдын ала нақтылайтын деректер</h2><ul><li>4 және 16-слайдтарда VLAN 10, 17–19-слайдтарда VLAN 250 мен Admin VPN берілген. Желінің иесі бекіткен қолжетімділік матрицасы бойынша ACL әзірленеді.</li><li>6-слайдта 9 сервер, 8-слайдта 8 сервер порты көрсетілген. Тоғызыншы сервердің физикалық немесе виртуалды қосылымын инвентарьмен салыстыру керек.</li><li>8-слайдтағы тізім Gi0/1 және Fa0/1–23 интерфейстерін қамтиды. Коммутатор моделін және қалған интерфейстерді нақты құрылғыдан растау қажет.</li><li>14 VLAN-ның толық тізімін, маскаларын, DHCP ауқымдарын және жауапты бөлімдерін NetBox импортына дейін бекіту керек. .100–.254 үлгісі тиісті /24 желісінде ғана қолданылады.</li><li>Слайдтарда noc.rusteme.local.net және portal.rusteme.local.net атаулары кездеседі. DNS пен сертификат үшін негізгі атауды таңдаңыз.</li></ul>')+
+box('<h2>7. Алты апталық енгізу және қабылдау</h2>'+table(['Апта','Жауапты','Жұмыс','Қабылдау өлшемі'],roadmap))+
+box('<h2>8. Тапсыру тәртібі</h2><p>Алдымен кезекші инженер тест дерегімен бір ауысым сценарийін өтеді. Содан кейін оқу режимінде нақты дерек қосылып, сервер саны, VLAN және оқиғалар бастапқы жүйемен салыстырылады. Өзгерту құқықтары рөлдер мен аудит сынағынан кейін беріледі.</p><p>Қабылдау жинағы: бекітілген IP/порт тізімі, рөлдер матрицасы, регламент иелері, сынақ нәтижелері және алдыңғы нұсқаға қайтару тәртібі. Мерзім — PDF-тегі жоспарлы алты апта. Нақты басталу күні мен жауапты адамдарды бөлім бекітеді.</p>')+'</div>'}
+const catalog={"CORE-SW": {"Толық конфигурация": {"text": "enable\nconfigure terminal\nhostname CORE-SW\nno ip domain-lookup\nvtp mode transparent\nspanning-tree mode pvst\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit\nlogging 10.10.110.40\nvlan 10\n name IT-Department\nexit\nvlan 20\n name HR-Department\nexit\nvlan 30\n name Finance-Department\nexit\nvlan 40\n name Engineering-Department\nexit\nvlan 50\n name Administration-Department\nexit\nvlan 60\n name Managers-Department\nexit\nvlan 70\n name Factory-Department\nexit\nvlan 80\n name Logistics-Department\nexit\nvlan 110\n name SERVERS\nexit\nvlan 150\n name VOICE\nexit\nvlan 200\n name CCTV\nexit\nvlan 210\n name WI-FI\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit\nspanning-tree vlan 1,10,20,30,40,50,60,70,80,110,150,200,210,250,999 root primary\ninterface GigabitEthernet0/1\n description TO_MAIN_RTR\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 10,20,30,40,50,60,70,80,110,150,200,210,250,999\n no shutdown\nexit\ninterface FastEthernet0/1\n description TO_SW_01_IT\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 10,150,210,250,999\n no shutdown\nexit\ninterface FastEthernet0/2\n description TO_SW_02_HR\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 20,150,210,250,999\n no shutdown\nexit\ninterface FastEthernet0/3\n description TO_SW_03_FINANCE\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 30,150,210,250,999\n no shutdown\nexit\ninterface FastEthernet0/4\n description TO_SW_04_ENGINEERING\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 40,150,210,250,999\n no shutdown\nexit\ninterface FastEthernet0/5\n description TO_SW_05_ADMIN\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 50,150,210,250,999\n no shutdown\nexit\ninterface FastEthernet0/6\n description TO_SW_06_MANAGERS\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 60,150,210,250,999\n no shutdown\nexit\ninterface FastEthernet0/7\n description TO_SW_07_FACTORY\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 70,150,210,250,999\n no shutdown\nexit\ninterface FastEthernet0/8\n description TO_SW_08_LOGISTICS\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 80,150,210,250,999\n no shutdown\nexit\ninterface FastEthernet0/9\n description TO_SW_CCTV_01\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 200,250,999\n no shutdown\nexit\ninterface FastEthernet0/10\n description TO_SW_CCTV_02\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 200,250,999\n no shutdown\nexit\ninterface range FastEthernet0/11 - 18\n description SERVER_VLAN_110\n switchport mode access\n switchport access vlan 110\n spanning-tree portfast\n no shutdown\nexit\ninterface range FastEthernet0/19 - 24\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface Vlan250\n description CORE_MANAGEMENT\n ip address 10.10.250.2 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1\nend\nwrite memory", "pages": [15, 16]}, "Негізгі баптау және SSH": {"pages": [15], "text": "hostname CORE-SW\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit"}, "Spanning Tree": {"pages": [15], "text": "spanning-tree mode pvst\nspanning-tree vlan 1,10,20,30,40,50,60,70,80,110,150,200,210,250,999 root primary"}, "Syslog": {"pages": [15], "text": "logging 10.10.110.40"}, "VLAN базасы": {"pages": [15], "text": "vlan 10\n name IT-Department\nexit\nvlan 20\n name HR-Department\nexit\nvlan 30\n name Finance-Department\nexit\nvlan 40\n name Engineering-Department\nexit\nvlan 50\n name Administration-Department\nexit\nvlan 60\n name Managers-Department\nexit\nvlan 70\n name Factory-Department\nexit\nvlan 80\n name Logistics-Department\nexit\nvlan 110\n name SERVERS\nexit\nvlan 150\n name VOICE\nexit\nvlan 200\n name CCTV\nexit\nvlan 210\n name WI-FI\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit"}, "Trunk · GigabitEthernet0/1": {"pages": [15], "text": "interface GigabitEthernet0/1\n description TO_MAIN_RTR\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 10,20,30,40,50,60,70,80,110,150,200,210,250,999\n no shutdown\nexit"}, "Trunk · FastEthernet0/1": {"pages": [15], "text": "interface FastEthernet0/1\n description TO_SW_01_IT\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 10,150,210,250,999\n no shutdown\nexit"}, "Trunk · FastEthernet0/2": {"pages": [15], "text": "interface FastEthernet0/2\n description TO_SW_02_HR\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 20,150,210,250,999\n no shutdown\nexit"}, "Trunk · FastEthernet0/3": {"pages": [15], "text": "interface FastEthernet0/3\n description TO_SW_03_FINANCE\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 30,150,210,250,999\n no shutdown\nexit"}, "Trunk · FastEthernet0/4": {"pages": [16], "text": "interface FastEthernet0/4\n description TO_SW_04_ENGINEERING\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 40,150,210,250,999\n no shutdown\nexit"}, "Trunk · FastEthernet0/5": {"pages": [16], "text": "interface FastEthernet0/5\n description TO_SW_05_ADMIN\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 50,150,210,250,999\n no shutdown\nexit"}, "Trunk · FastEthernet0/6": {"pages": [16], "text": "interface FastEthernet0/6\n description TO_SW_06_MANAGERS\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 60,150,210,250,999\n no shutdown\nexit"}, "Trunk · FastEthernet0/7": {"pages": [16], "text": "interface FastEthernet0/7\n description TO_SW_07_FACTORY\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 70,150,210,250,999\n no shutdown\nexit"}, "Trunk · FastEthernet0/8": {"pages": [16], "text": "interface FastEthernet0/8\n description TO_SW_08_LOGISTICS\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 80,150,210,250,999\n no shutdown\nexit"}, "Trunk · FastEthernet0/9": {"pages": [16], "text": "interface FastEthernet0/9\n description TO_SW_CCTV_01\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 200,250,999\n no shutdown\nexit"}, "Trunk · FastEthernet0/10": {"pages": [16], "text": "interface FastEthernet0/10\n description TO_SW_CCTV_02\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 200,250,999\n no shutdown\nexit"}, "Сервер порттары": {"pages": [16], "text": "interface range FastEthernet0/11 - 18\n description SERVER_VLAN_110\n switchport mode access\n switchport access vlan 110\n spanning-tree portfast\n no shutdown\nexit"}, "Бос порттар": {"pages": [16], "text": "interface range FastEthernet0/19 - 24\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit"}, "Басқару · VLAN 250": {"pages": [16], "text": "interface Vlan250\n description CORE_MANAGEMENT\n ip address 10.10.250.2 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1"}}, "MAIN-RTR": {"Толық конфигурация": {"text": "enable\nconfigure terminal\nhostname MAIN-RTR\nno ip domain-lookup\nservice dhcp\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging 10.10.110.40\nlogging trap informational\ninterface GigabitEthernet0/0\n description TO_ISP_RTR\n ip address 203.0.113.2 255.255.255.252\n ip nat outside\n no shutdown\nexit\ninterface GigabitEthernet0/1\n description TO_CORE_GI0_1\n no ip address\n no shutdown\nexit\ninterface GigabitEthernet0/1.10\n encapsulation dot1Q 10\n ip address 10.10.10.1 255.255.255.0\n ip nat inside\nexit\ninterface GigabitEthernet0/1.20\n encapsulation dot1Q 20\n ip address 10.10.20.1 255.255.255.0\n ip nat inside\nexit\ninterface GigabitEthernet0/1.30\n encapsulation dot1Q 30\n ip address 10.10.30.1 255.255.255.0\n ip nat inside\nexit\ninterface GigabitEthernet0/1.40\n encapsulation dot1Q 40\n ip address 10.10.40.1 255.255.255.0\n ip nat inside\nexit\ninterface GigabitEthernet0/1.50\n encapsulation dot1Q 50\n ip address 10.10.50.1 255.255.255.0\n ip nat inside\nexit\ninterface GigabitEthernet0/1.60\n encapsulation dot1Q 60\n ip address 10.10.60.1 255.255.255.0\n ip nat inside\nexit\ninterface GigabitEthernet0/1.70\n encapsulation dot1Q 70\n ip address 10.10.70.1 255.255.255.0\n ip nat inside\nexit\ninterface GigabitEthernet0/1.80\n encapsulation dot1Q 80\n ip address 10.10.80.1 255.255.255.0\n ip nat inside\nexit\ninterface GigabitEthernet0/1.110\n encapsulation dot1Q 110\n ip address 10.10.110.1 255.255.255.0\n ip nat inside\nexit\ninterface GigabitEthernet0/1.150\n encapsulation dot1Q 150\n ip address 10.10.150.1 255.255.255.0\n ip nat inside\nexit\ninterface GigabitEthernet0/1.200\n encapsulation dot1Q 200\n ip address 10.10.200.1 255.255.255.0\nexit\ninterface GigabitEthernet0/1.210\n encapsulation dot1Q 210\n ip address 10.10.210.1 255.255.255.0\n ip nat inside\nexit\ninterface GigabitEthernet0/1.250\n encapsulation dot1Q 250\n ip address 10.10.250.1 255.255.255.0\nexit\nip route 0.0.0.0 0.0.0.0 203.0.113.1\nip dhcp excluded-address 10.10.10.1 10.10.10.99\nip dhcp excluded-address 10.10.20.1 10.10.20.99\nip dhcp excluded-address 10.10.30.1 10.10.30.99\nip dhcp excluded-address 10.10.40.1 10.10.40.99\nip dhcp excluded-address 10.10.50.1 10.10.50.99\nip dhcp excluded-address 10.10.60.1 10.10.60.99\nip dhcp excluded-address 10.10.70.1 10.10.70.99\nip dhcp excluded-address 10.10.80.1 10.10.80.99\nip dhcp excluded-address 10.10.150.1 10.10.150.99\nip dhcp excluded-address 10.10.200.1 10.10.200.99\nip dhcp excluded-address 10.10.210.1 10.10.210.99\nip dhcp pool IT-Department\n network 10.10.10.0 255.255.255.0\n default-router 10.10.10.1\n dns-server 10.10.110.11 10.10.110.12\nexit\nip dhcp pool HR-Department\n network 10.10.20.0 255.255.255.0\n default-router 10.10.20.1\n dns-server 10.10.110.11 10.10.110.12\nexit\nip dhcp pool Finance-Department\n network 10.10.30.0 255.255.255.0\n default-router 10.10.30.1\n dns-server 10.10.110.11 10.10.110.12\nexit\nip dhcp pool Engineering-Department\n network 10.10.40.0 255.255.255.0\n default-router 10.10.40.1\n dns-server 10.10.110.11 10.10.110.12\nexit\nip dhcp pool Administration-Department\n network 10.10.50.0 255.255.255.0\n default-router 10.10.50.1\n dns-server 10.10.110.11 10.10.110.12\nexit\nip dhcp pool Managers-Department\n network 10.10.60.0 255.255.255.0\n default-router 10.10.60.1\n dns-server 10.10.110.11 10.10.110.12\nexit\nip dhcp pool Factory-Department\n network 10.10.70.0 255.255.255.0\n default-router 10.10.70.1\n dns-server 10.10.110.11 10.10.110.12\nexit\nip dhcp pool Logistics-Department\n network 10.10.80.0 255.255.255.0\n default-router 10.10.80.1\n dns-server 10.10.110.11 10.10.110.12\nexit\nip dhcp pool VOICE-Phones\n network 10.10.150.0 255.255.255.0\n default-router 10.10.150.1\n option 150 ip 10.10.150.1\nexit\nip dhcp pool CCTV-Cameras\n network 10.10.200.0 255.255.255.0\n default-router 10.10.200.1\nexit\nip dhcp pool WIFI-Clients\n network 10.10.210.0 255.255.255.0\n default-router 10.10.210.1\n dns-server 10.10.110.11 10.10.110.12\nexit\n! NAT тек рұқсат етілген ішкі желілерге (CCTV мен Mgmt жоқ)\naccess-list 1 permit 10.10.10.0 0.0.0.255\naccess-list 1 permit 10.10.20.0 0.0.0.255\naccess-list 1 permit 10.10.30.0 0.0.0.255\naccess-list 1 permit 10.10.40.0 0.0.0.255\naccess-list 1 permit 10.10.50.0 0.0.0.255\naccess-list 1 permit 10.10.60.0 0.0.0.255\naccess-list 1 permit 10.10.70.0 0.0.0.255\naccess-list 1 permit 10.10.80.0 0.0.0.255\naccess-list 1 permit 10.10.110.0 0.0.0.255\naccess-list 1 permit 10.10.150.0 0.0.0.255\naccess-list 1 permit 10.10.210.0 0.0.0.255\nip nat inside source list 1 interface GigabitEthernet0/0 overload\n! INTER-VLAN ҚАУІПСІЗДІК ACL (Шын жоба үлгісі)\nip access-list extended ACL-CCTV-IN\n permit ip 10.10.200.0 0.0.0.255 host 10.10.110.40\n permit tcp 10.10.200.0 0.0.0.255 10.10.10.0 0.0.0.255 established\n deny ip 10.10.200.0 0.0.0.255 10.10.0.0 0.0.255.255\n permit ip any any\nexit\ninterface GigabitEthernet0/1.200\n ip access-group ACL-CCTV-IN in\nexit\nip access-list extended ACL-USER-VLAN-IN\n deny ip any 10.10.250.0 0.0.0.255\n deny ip any 10.10.200.0 0.0.0.255\n permit ip any any\nexit\ninterface GigabitEthernet0/1.20\n ip access-group ACL-USER-VLAN-IN in\nexit\ninterface GigabitEthernet0/1.30\n ip access-group ACL-USER-VLAN-IN in\nexit\ninterface GigabitEthernet0/1.40\n ip access-group ACL-USER-VLAN-IN in\nexit\ninterface GigabitEthernet0/1.50\n ip access-group ACL-USER-VLAN-IN in\nexit\ninterface GigabitEthernet0/1.60\n ip access-group ACL-USER-VLAN-IN in\nexit\ninterface GigabitEthernet0/1.70\n ip access-group ACL-USER-VLAN-IN in\nexit\ninterface GigabitEthernet0/1.80\n ip access-group ACL-USER-VLAN-IN in\nexit\ninterface GigabitEthernet0/1.210\n ip access-group ACL-USER-VLAN-IN in\nexit\nend\nwrite memory", "pages": [12, 13, 14]}, "Негізгі баптау және SSH": {"pages": [12], "text": "hostname MAIN-RTR\nno ip domain-lookup\nservice dhcp\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 4\n login local\n transport input ssh\nexit"}, "Syslog": {"pages": [12], "text": "logging 10.10.110.40\nlogging trap informational"}, "Интерфейс · GigabitEthernet0/0": {"pages": [12], "text": "interface GigabitEthernet0/0\n description TO_ISP_RTR\n ip address 203.0.113.2 255.255.255.252\n ip nat outside\n no shutdown\nexit"}, "Интерфейс · GigabitEthernet0/1": {"pages": [12], "text": "interface GigabitEthernet0/1\n description TO_CORE_GI0_1\n no ip address\n no shutdown\nexit"}, "Шлюз · VLAN 10": {"pages": [12], "text": "interface GigabitEthernet0/1.10\n encapsulation dot1Q 10\n ip address 10.10.10.1 255.255.255.0\n ip nat inside\nexit"}, "Шлюз · VLAN 20": {"pages": [12], "text": "interface GigabitEthernet0/1.20\n encapsulation dot1Q 20\n ip address 10.10.20.1 255.255.255.0\n ip nat inside\nexit"}, "Шлюз · VLAN 30": {"pages": [12], "text": "interface GigabitEthernet0/1.30\n encapsulation dot1Q 30\n ip address 10.10.30.1 255.255.255.0\n ip nat inside\nexit"}, "Шлюз · VLAN 40": {"pages": [12], "text": "interface GigabitEthernet0/1.40\n encapsulation dot1Q 40\n ip address 10.10.40.1 255.255.255.0\n ip nat inside\nexit"}, "Шлюз · VLAN 50": {"pages": [12], "text": "interface GigabitEthernet0/1.50\n encapsulation dot1Q 50\n ip address 10.10.50.1 255.255.255.0\n ip nat inside\nexit"}, "Шлюз · VLAN 60": {"pages": [13], "text": "interface GigabitEthernet0/1.60\n encapsulation dot1Q 60\n ip address 10.10.60.1 255.255.255.0\n ip nat inside\nexit"}, "Шлюз · VLAN 70": {"pages": [13], "text": "interface GigabitEthernet0/1.70\n encapsulation dot1Q 70\n ip address 10.10.70.1 255.255.255.0\n ip nat inside\nexit"}, "Шлюз · VLAN 80": {"pages": [13], "text": "interface GigabitEthernet0/1.80\n encapsulation dot1Q 80\n ip address 10.10.80.1 255.255.255.0\n ip nat inside\nexit"}, "Шлюз · VLAN 110": {"pages": [13], "text": "interface GigabitEthernet0/1.110\n encapsulation dot1Q 110\n ip address 10.10.110.1 255.255.255.0\n ip nat inside\nexit"}, "Шлюз · VLAN 150": {"pages": [13], "text": "interface GigabitEthernet0/1.150\n encapsulation dot1Q 150\n ip address 10.10.150.1 255.255.255.0\n ip nat inside\nexit"}, "Шлюз · VLAN 200": {"pages": [13], "text": "interface GigabitEthernet0/1.200\n encapsulation dot1Q 200\n ip address 10.10.200.1 255.255.255.0\nexit"}, "Шлюз · VLAN 210": {"pages": [13], "text": "interface GigabitEthernet0/1.210\n encapsulation dot1Q 210\n ip address 10.10.210.1 255.255.255.0\n ip nat inside\nexit"}, "Шлюз · VLAN 250": {"pages": [13], "text": "interface GigabitEthernet0/1.250\n encapsulation dot1Q 250\n ip address 10.10.250.1 255.255.255.0\nexit"}, "Әдепкі маршрут": {"pages": [13], "text": "ip route 0.0.0.0 0.0.0.0 203.0.113.1"}, "DHCP · резерв": {"pages": [13], "text": "ip dhcp excluded-address 10.10.10.1 10.10.10.99\nip dhcp excluded-address 10.10.20.1 10.10.20.99\nip dhcp excluded-address 10.10.30.1 10.10.30.99\nip dhcp excluded-address 10.10.40.1 10.10.40.99\nip dhcp excluded-address 10.10.50.1 10.10.50.99\nip dhcp excluded-address 10.10.60.1 10.10.60.99\nip dhcp excluded-address 10.10.70.1 10.10.70.99\nip dhcp excluded-address 10.10.80.1 10.10.80.99\nip dhcp excluded-address 10.10.150.1 10.10.150.99\nip dhcp excluded-address 10.10.200.1 10.10.200.99\nip dhcp excluded-address 10.10.210.1 10.10.210.99"}, "DHCP · IT-Department": {"pages": [13], "text": "ip dhcp pool IT-Department\n network 10.10.10.0 255.255.255.0\n default-router 10.10.10.1\n dns-server 10.10.110.11 10.10.110.12\nexit"}, "DHCP · HR-Department": {"pages": [13], "text": "ip dhcp pool HR-Department\n network 10.10.20.0 255.255.255.0\n default-router 10.10.20.1\n dns-server 10.10.110.11 10.10.110.12\nexit"}, "DHCP · Finance-Department": {"pages": [13], "text": "ip dhcp pool Finance-Department\n network 10.10.30.0 255.255.255.0\n default-router 10.10.30.1\n dns-server 10.10.110.11 10.10.110.12\nexit"}, "DHCP · Engineering-Department": {"pages": [13], "text": "ip dhcp pool Engineering-Department\n network 10.10.40.0 255.255.255.0\n default-router 10.10.40.1\n dns-server 10.10.110.11 10.10.110.12\nexit"}, "DHCP · Administration-Department": {"pages": [13], "text": "ip dhcp pool Administration-Department\n network 10.10.50.0 255.255.255.0\n default-router 10.10.50.1\n dns-server 10.10.110.11 10.10.110.12\nexit"}, "DHCP · Managers-Department": {"pages": [13], "text": "ip dhcp pool Managers-Department\n network 10.10.60.0 255.255.255.0\n default-router 10.10.60.1\n dns-server 10.10.110.11 10.10.110.12\nexit"}, "DHCP · Factory-Department": {"pages": [13], "text": "ip dhcp pool Factory-Department\n network 10.10.70.0 255.255.255.0\n default-router 10.10.70.1\n dns-server 10.10.110.11 10.10.110.12\nexit"}, "DHCP · Logistics-Department": {"pages": [13], "text": "ip dhcp pool Logistics-Department\n network 10.10.80.0 255.255.255.0\n default-router 10.10.80.1\n dns-server 10.10.110.11 10.10.110.12\nexit"}, "DHCP · VOICE-Phones": {"pages": [14], "text": "ip dhcp pool VOICE-Phones\n network 10.10.150.0 255.255.255.0\n default-router 10.10.150.1\n option 150 ip 10.10.150.1\nexit"}, "DHCP · CCTV-Cameras": {"pages": [14], "text": "ip dhcp pool CCTV-Cameras\n network 10.10.200.0 255.255.255.0\n default-router 10.10.200.1\nexit"}, "DHCP · WIFI-Clients": {"pages": [14], "text": "ip dhcp pool WIFI-Clients\n network 10.10.210.0 255.255.255.0\n default-router 10.10.210.1\n dns-server 10.10.110.11 10.10.110.12\nexit"}, "NAT / PAT": {"pages": [14], "text": "access-list 1 permit 10.10.10.0 0.0.0.255\naccess-list 1 permit 10.10.20.0 0.0.0.255\naccess-list 1 permit 10.10.30.0 0.0.0.255\naccess-list 1 permit 10.10.40.0 0.0.0.255\naccess-list 1 permit 10.10.50.0 0.0.0.255\naccess-list 1 permit 10.10.60.0 0.0.0.255\naccess-list 1 permit 10.10.70.0 0.0.0.255\naccess-list 1 permit 10.10.80.0 0.0.0.255\naccess-list 1 permit 10.10.110.0 0.0.0.255\naccess-list 1 permit 10.10.150.0 0.0.0.255\naccess-list 1 permit 10.10.210.0 0.0.0.255\nip nat inside source list 1 interface GigabitEthernet0/0 overload"}, "Inter-VLAN ACL": {"pages": [14], "text": "ip access-list extended ACL-CCTV-IN\n permit ip 10.10.200.0 0.0.0.255 host 10.10.110.40\n permit tcp 10.10.200.0 0.0.0.255 10.10.10.0 0.0.0.255 established\n deny ip 10.10.200.0 0.0.0.255 10.10.0.0 0.0.255.255\n permit ip any any\nexit\ninterface GigabitEthernet0/1.200\n ip access-group ACL-CCTV-IN in\nexit\nip access-list extended ACL-USER-VLAN-IN\n deny ip any 10.10.250.0 0.0.0.255\n deny ip any 10.10.200.0 0.0.0.255\n permit ip any any\nexit\ninterface GigabitEthernet0/1.20\n ip access-group ACL-USER-VLAN-IN in\nexit\ninterface GigabitEthernet0/1.30\n ip access-group ACL-USER-VLAN-IN in\nexit\ninterface GigabitEthernet0/1.40\n ip access-group ACL-USER-VLAN-IN in\nexit\ninterface GigabitEthernet0/1.50\n ip access-group ACL-USER-VLAN-IN in\nexit\ninterface GigabitEthernet0/1.60\n ip access-group ACL-USER-VLAN-IN in\nexit\ninterface GigabitEthernet0/1.70\n ip access-group ACL-USER-VLAN-IN in\nexit\ninterface GigabitEthernet0/1.80\n ip access-group ACL-USER-VLAN-IN in\nexit\ninterface GigabitEthernet0/1.210\n ip access-group ACL-USER-VLAN-IN in\nexit"}, "Wi-Fi · шлюзді қалпына келтіру": {"pages": [35], "text": "interface GigabitEthernet0/1.210\n encapsulation dot1Q 210\n ip address 10.10.210.1 255.255.255.0\n ip nat inside\nexit"}, "Wi-Fi · DHCP қалпына келтіру": {"pages": [36], "text": "ip dhcp excluded-address 10.10.210.1 10.10.210.99\nip dhcp pool WIFI-Clients\n network 10.10.210.0 255.255.255.0\n default-router 10.10.210.1\n dns-server 10.10.110.11 10.10.110.12\nexit"}, "CCTV · статикалық IP резерві": {"pages": [47], "text": "ip dhcp excluded-address 10.10.200.100 10.10.200.149"}, "CME · төрт телефон": {"pages": [48], "text": "telephony-service\n max-ephones 4\n max-dn 4\n ip source-address 10.10.150.1 port 2000\n auto assign 1 to 4\n create cnf-files\nexit\nephone-dn 1\n number 1001\nexit\nephone-dn 2\n number 1002\nexit\nephone-dn 3\n number 1003\nexit\nephone-dn 4\n number 1004\nexit"}}, "ISP-RTR": {"Толық конфигурация": {"text": "enable\nconfigure terminal\nhostname ISP-RTR\nno ip domain-lookup\nenable secret <SECRET>\nservice password-encryption\nip domain-name isp.local\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 4\n login local\n transport input ssh\nexit\ninterface GigabitEthernet0/0\n description TO_MAIN_RTR_GI0_0\n ip address 203.0.113.1 255.255.255.252\n no shutdown\nexit\ninterface Loopback0\n description TEST_EXTERNAL_HOST\n ip address 198.51.100.10 255.255.255.255\n no shutdown\nexit\nend\nwrite memory", "pages": [11]}, "Негізгі баптау және SSH": {"pages": [11], "text": "hostname ISP-RTR\nno ip domain-lookup\nenable secret <SECRET>\nservice password-encryption\nip domain-name isp.local\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 4\n login local\n transport input ssh\nexit"}, "Интерфейс · GigabitEthernet0/0": {"pages": [11], "text": "interface GigabitEthernet0/0\n description TO_MAIN_RTR_GI0_0\n ip address 203.0.113.1 255.255.255.252\n no shutdown\nexit"}, "Интерфейс · Loopback0": {"pages": [11], "text": "interface Loopback0\n description TEST_EXTERNAL_HOST\n ip address 198.51.100.10 255.255.255.255\n no shutdown\nexit"}}, "SW-01-IT": {"Толық конфигурация": {"text": "enable\nconfigure terminal\nhostname SW-01-IT\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit\nlogging 10.10.110.40\nvlan 10\n name IT-Department\nexit\nvlan 150\n name VOICE\nexit\nvlan 210\n name WI-FI\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit\ninterface range FastEthernet0/1 - 18\n description CLIENT_DATA_VOICE_DYNAMIC\n switchport mode access\n switchport access vlan 10\n switchport voice vlan 150\n spanning-tree portfast\n no shutdown\nexit\ninterface FastEthernet0/19\n description ACCESS_POINT_AP-01\n switchport mode access\n switchport access vlan 210\n no switchport voice vlan\n spanning-tree portfast\n no shutdown\nexit\ninterface range FastEthernet0/20 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/1\n description TO_CORE_FA0_1\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 10,150,210,250,999\n no shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface Vlan250\n description SWITCH_MANAGEMENT\n ip address 10.10.250.11 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1\nend\nwrite memory", "pages": [17]}, "Негізгі баптау және SSH": {"pages": [17], "text": "hostname SW-01-IT\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit"}, "Syslog": {"pages": [17], "text": "logging 10.10.110.40"}, "VLAN базасы": {"pages": [17], "text": "vlan 10\n name IT-Department\nexit\nvlan 150\n name VOICE\nexit\nvlan 210\n name WI-FI\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit"}, "Data және Voice порттары": {"pages": [17], "text": "interface range FastEthernet0/1 - 18\n description CLIENT_DATA_VOICE_DYNAMIC\n switchport mode access\n switchport access vlan 10\n switchport voice vlan 150\n spanning-tree portfast\n no shutdown\nexit"}, "Wi-Fi · AP порты": {"pages": [17, 27], "text": "interface FastEthernet0/19\n description ACCESS_POINT_AP-01\n switchport mode access\n switchport access vlan 210\n no switchport voice vlan\n spanning-tree portfast\n no shutdown\nexit"}, "Бос порттар": {"pages": [17], "text": "interface range FastEthernet0/20 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit"}, "Trunk · GigabitEthernet0/1": {"pages": [17], "text": "interface GigabitEthernet0/1\n description TO_CORE_FA0_1\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 10,150,210,250,999\n no shutdown\nexit"}, "Басқару · VLAN 250": {"pages": [17], "text": "interface Vlan250\n description SWITCH_MANAGEMENT\n ip address 10.10.250.11 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1"}}, "SW-02-HR": {"Толық конфигурация": {"text": "enable\nconfigure terminal\nhostname SW-02-HR\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit\nlogging 10.10.110.40\nvlan 20\n name HR-Department\nexit\nvlan 150\n name VOICE\nexit\nvlan 210\n name WI-FI\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit\ninterface range FastEthernet0/1 - 18\n description CLIENT_DATA_VOICE_DYNAMIC\n switchport mode access\n switchport access vlan 20\n switchport voice vlan 150\n spanning-tree portfast\n no shutdown\nexit\ninterface FastEthernet0/19\n description ACCESS_POINT_AP-02\n switchport mode access\n switchport access vlan 210\n no switchport voice vlan\n spanning-tree portfast\n no shutdown\nexit\ninterface range FastEthernet0/20 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/1\n description TO_CORE_FA0_2\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 20,150,210,250,999\n no shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface Vlan250\n description SWITCH_MANAGEMENT\n ip address 10.10.250.12 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1\nend\nwrite memory", "pages": [18]}, "Негізгі баптау және SSH": {"pages": [18], "text": "hostname SW-02-HR\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit"}, "Syslog": {"pages": [18], "text": "logging 10.10.110.40"}, "VLAN базасы": {"pages": [18], "text": "vlan 20\n name HR-Department\nexit\nvlan 150\n name VOICE\nexit\nvlan 210\n name WI-FI\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit"}, "Data және Voice порттары": {"pages": [18], "text": "interface range FastEthernet0/1 - 18\n description CLIENT_DATA_VOICE_DYNAMIC\n switchport mode access\n switchport access vlan 20\n switchport voice vlan 150\n spanning-tree portfast\n no shutdown\nexit"}, "Wi-Fi · AP порты": {"pages": [18, 28], "text": "interface FastEthernet0/19\n description ACCESS_POINT_AP-02\n switchport mode access\n switchport access vlan 210\n no switchport voice vlan\n spanning-tree portfast\n no shutdown\nexit"}, "Бос порттар": {"pages": [18], "text": "interface range FastEthernet0/20 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit"}, "Trunk · GigabitEthernet0/1": {"pages": [18], "text": "interface GigabitEthernet0/1\n description TO_CORE_FA0_2\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 20,150,210,250,999\n no shutdown\nexit"}, "Басқару · VLAN 250": {"pages": [18], "text": "interface Vlan250\n description SWITCH_MANAGEMENT\n ip address 10.10.250.12 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1"}}, "SW-03-FINANCE": {"Толық конфигурация": {"text": "enable\nconfigure terminal\nhostname SW-03-FINANCE\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit\nlogging 10.10.110.40\nvlan 30\n name Finance-Department\nexit\nvlan 150\n name VOICE\nexit\nvlan 210\n name WI-FI\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit\ninterface range FastEthernet0/1 - 18\n description CLIENT_DATA_VOICE_DYNAMIC\n switchport mode access\n switchport access vlan 30\n switchport voice vlan 150\n spanning-tree portfast\n no shutdown\nexit\ninterface FastEthernet0/19\n description ACCESS_POINT_AP-03\n switchport mode access\n switchport access vlan 210\n no switchport voice vlan\n spanning-tree portfast\n no shutdown\nexit\ninterface range FastEthernet0/20 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/1\n description TO_CORE_FA0_3\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 30,150,210,250,999\n no shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface Vlan250\n description SWITCH_MANAGEMENT\n ip address 10.10.250.13 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1\nend\nwrite memory", "pages": [19]}, "Негізгі баптау және SSH": {"pages": [19], "text": "hostname SW-03-FINANCE\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit"}, "Syslog": {"pages": [19], "text": "logging 10.10.110.40"}, "VLAN базасы": {"pages": [19], "text": "vlan 30\n name Finance-Department\nexit\nvlan 150\n name VOICE\nexit\nvlan 210\n name WI-FI\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit"}, "Data және Voice порттары": {"pages": [19], "text": "interface range FastEthernet0/1 - 18\n description CLIENT_DATA_VOICE_DYNAMIC\n switchport mode access\n switchport access vlan 30\n switchport voice vlan 150\n spanning-tree portfast\n no shutdown\nexit"}, "Wi-Fi · AP порты": {"pages": [19, 29], "text": "interface FastEthernet0/19\n description ACCESS_POINT_AP-03\n switchport mode access\n switchport access vlan 210\n no switchport voice vlan\n spanning-tree portfast\n no shutdown\nexit"}, "Бос порттар": {"pages": [19], "text": "interface range FastEthernet0/20 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit"}, "Trunk · GigabitEthernet0/1": {"pages": [19], "text": "interface GigabitEthernet0/1\n description TO_CORE_FA0_3\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 30,150,210,250,999\n no shutdown\nexit"}, "Басқару · VLAN 250": {"pages": [19], "text": "interface Vlan250\n description SWITCH_MANAGEMENT\n ip address 10.10.250.13 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1"}}, "SW-04-ENGINEERING": {"Толық конфигурация": {"text": "enable\nconfigure terminal\nhostname SW-04-ENGINEERING\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit\nlogging 10.10.110.40\nvlan 40\n name Engineering-Department\nexit\nvlan 150\n name VOICE\nexit\nvlan 210\n name WI-FI\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit\ninterface range FastEthernet0/1 - 18\n description CLIENT_DATA_VOICE_DYNAMIC\n switchport mode access\n switchport access vlan 40\n switchport voice vlan 150\n spanning-tree portfast\n no shutdown\nexit\ninterface FastEthernet0/19\n description ACCESS_POINT_AP-04\n switchport mode access\n switchport access vlan 210\n no switchport voice vlan\n spanning-tree portfast\n no shutdown\nexit\ninterface range FastEthernet0/20 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/1\n description TO_CORE_FA0_4\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 40,150,210,250,999\n no shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface Vlan250\n description SWITCH_MANAGEMENT\n ip address 10.10.250.14 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1\nend\nwrite memory", "pages": [20]}, "Негізгі баптау және SSH": {"pages": [20], "text": "hostname SW-04-ENGINEERING\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit"}, "Syslog": {"pages": [20], "text": "logging 10.10.110.40"}, "VLAN базасы": {"pages": [20], "text": "vlan 40\n name Engineering-Department\nexit\nvlan 150\n name VOICE\nexit\nvlan 210\n name WI-FI\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit"}, "Data және Voice порттары": {"pages": [20], "text": "interface range FastEthernet0/1 - 18\n description CLIENT_DATA_VOICE_DYNAMIC\n switchport mode access\n switchport access vlan 40\n switchport voice vlan 150\n spanning-tree portfast\n no shutdown\nexit"}, "Wi-Fi · AP порты": {"pages": [20, 30], "text": "interface FastEthernet0/19\n description ACCESS_POINT_AP-04\n switchport mode access\n switchport access vlan 210\n no switchport voice vlan\n spanning-tree portfast\n no shutdown\nexit"}, "Бос порттар": {"pages": [20], "text": "interface range FastEthernet0/20 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit"}, "Trunk · GigabitEthernet0/1": {"pages": [20], "text": "interface GigabitEthernet0/1\n description TO_CORE_FA0_4\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 40,150,210,250,999\n no shutdown\nexit"}, "Басқару · VLAN 250": {"pages": [20], "text": "interface Vlan250\n description SWITCH_MANAGEMENT\n ip address 10.10.250.14 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1"}}, "SW-05-ADMIN": {"Толық конфигурация": {"text": "enable\nconfigure terminal\nhostname SW-05-ADMIN\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit\nlogging 10.10.110.40\nvlan 50\n name Administration-Department\nexit\nvlan 150\n name VOICE\nexit\nvlan 210\n name WI-FI\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit\ninterface range FastEthernet0/1 - 18\n description CLIENT_DATA_VOICE_DYNAMIC\n switchport mode access\n switchport access vlan 50\n switchport voice vlan 150\n spanning-tree portfast\n no shutdown\nexit\ninterface FastEthernet0/19\n description ACCESS_POINT_AP-05\n switchport mode access\n switchport access vlan 210\n no switchport voice vlan\n spanning-tree portfast\n no shutdown\nexit\ninterface range FastEthernet0/20 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/1\n description TO_CORE_FA0_5\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 50,150,210,250,999\n no shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface Vlan250\n description SWITCH_MANAGEMENT\n ip address 10.10.250.15 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1\nend\nwrite memory", "pages": [21]}, "Негізгі баптау және SSH": {"pages": [21], "text": "hostname SW-05-ADMIN\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit"}, "Syslog": {"pages": [21], "text": "logging 10.10.110.40"}, "VLAN базасы": {"pages": [21], "text": "vlan 50\n name Administration-Department\nexit\nvlan 150\n name VOICE\nexit\nvlan 210\n name WI-FI\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit"}, "Data және Voice порттары": {"pages": [21], "text": "interface range FastEthernet0/1 - 18\n description CLIENT_DATA_VOICE_DYNAMIC\n switchport mode access\n switchport access vlan 50\n switchport voice vlan 150\n spanning-tree portfast\n no shutdown\nexit"}, "Wi-Fi · AP порты": {"pages": [21, 31], "text": "interface FastEthernet0/19\n description ACCESS_POINT_AP-05\n switchport mode access\n switchport access vlan 210\n no switchport voice vlan\n spanning-tree portfast\n no shutdown\nexit"}, "Бос порттар": {"pages": [21], "text": "interface range FastEthernet0/20 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit"}, "Trunk · GigabitEthernet0/1": {"pages": [21], "text": "interface GigabitEthernet0/1\n description TO_CORE_FA0_5\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 50,150,210,250,999\n no shutdown\nexit"}, "Басқару · VLAN 250": {"pages": [21], "text": "interface Vlan250\n description SWITCH_MANAGEMENT\n ip address 10.10.250.15 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1"}}, "SW-06-MANAGERS": {"Толық конфигурация": {"text": "enable\nconfigure terminal\nhostname SW-06-MANAGERS\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit\nlogging 10.10.110.40\nvlan 60\n name Managers-Department\nexit\nvlan 150\n name VOICE\nexit\nvlan 210\n name WI-FI\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit\ninterface range FastEthernet0/1 - 18\n description CLIENT_DATA_VOICE_DYNAMIC\n switchport mode access\n switchport access vlan 60\n switchport voice vlan 150\n spanning-tree portfast\n no shutdown\nexit\ninterface FastEthernet0/19\n description ACCESS_POINT_AP-06\n switchport mode access\n switchport access vlan 210\n no switchport voice vlan\n spanning-tree portfast\n no shutdown\nexit\ninterface range FastEthernet0/20 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/1\n description TO_CORE_FA0_6\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 60,150,210,250,999\n no shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface Vlan250\n description SWITCH_MANAGEMENT\n ip address 10.10.250.16 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1\nend\nwrite memory", "pages": [22]}, "Негізгі баптау және SSH": {"pages": [22], "text": "hostname SW-06-MANAGERS\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit"}, "Syslog": {"pages": [22], "text": "logging 10.10.110.40"}, "VLAN базасы": {"pages": [22], "text": "vlan 60\n name Managers-Department\nexit\nvlan 150\n name VOICE\nexit\nvlan 210\n name WI-FI\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit"}, "Data және Voice порттары": {"pages": [22], "text": "interface range FastEthernet0/1 - 18\n description CLIENT_DATA_VOICE_DYNAMIC\n switchport mode access\n switchport access vlan 60\n switchport voice vlan 150\n spanning-tree portfast\n no shutdown\nexit"}, "Wi-Fi · AP порты": {"pages": [22, 32], "text": "interface FastEthernet0/19\n description ACCESS_POINT_AP-06\n switchport mode access\n switchport access vlan 210\n no switchport voice vlan\n spanning-tree portfast\n no shutdown\nexit"}, "Бос порттар": {"pages": [22], "text": "interface range FastEthernet0/20 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit"}, "Trunk · GigabitEthernet0/1": {"pages": [22], "text": "interface GigabitEthernet0/1\n description TO_CORE_FA0_6\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 60,150,210,250,999\n no shutdown\nexit"}, "Басқару · VLAN 250": {"pages": [22], "text": "interface Vlan250\n description SWITCH_MANAGEMENT\n ip address 10.10.250.16 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1"}}, "SW-07-FACTORY": {"Толық конфигурация": {"text": "enable\nconfigure terminal\nhostname SW-07-FACTORY\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit\nlogging 10.10.110.40\nvlan 70\n name Factory-Department\nexit\nvlan 150\n name VOICE\nexit\nvlan 210\n name WI-FI\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit\ninterface range FastEthernet0/1 - 18\n description CLIENT_DATA_VOICE_DYNAMIC\n switchport mode access\n switchport access vlan 70\n switchport voice vlan 150\n spanning-tree portfast\n no shutdown\nexit\ninterface FastEthernet0/19\n description ACCESS_POINT_AP-07\n switchport mode access\n switchport access vlan 210\n no switchport voice vlan\n spanning-tree portfast\n no shutdown\nexit\ninterface range FastEthernet0/20 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/1\n description TO_CORE_FA0_7\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 70,150,210,250,999\n no shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface Vlan250\n description SWITCH_MANAGEMENT\n ip address 10.10.250.17 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1\nend\nwrite memory", "pages": [23]}, "Негізгі баптау және SSH": {"pages": [23], "text": "hostname SW-07-FACTORY\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit"}, "Syslog": {"pages": [23], "text": "logging 10.10.110.40"}, "VLAN базасы": {"pages": [23], "text": "vlan 70\n name Factory-Department\nexit\nvlan 150\n name VOICE\nexit\nvlan 210\n name WI-FI\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit"}, "Data және Voice порттары": {"pages": [23], "text": "interface range FastEthernet0/1 - 18\n description CLIENT_DATA_VOICE_DYNAMIC\n switchport mode access\n switchport access vlan 70\n switchport voice vlan 150\n spanning-tree portfast\n no shutdown\nexit"}, "Wi-Fi · AP порты": {"pages": [23, 33], "text": "interface FastEthernet0/19\n description ACCESS_POINT_AP-07\n switchport mode access\n switchport access vlan 210\n no switchport voice vlan\n spanning-tree portfast\n no shutdown\nexit"}, "Бос порттар": {"pages": [23], "text": "interface range FastEthernet0/20 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit"}, "Trunk · GigabitEthernet0/1": {"pages": [23], "text": "interface GigabitEthernet0/1\n description TO_CORE_FA0_7\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 70,150,210,250,999\n no shutdown\nexit"}, "Басқару · VLAN 250": {"pages": [23], "text": "interface Vlan250\n description SWITCH_MANAGEMENT\n ip address 10.10.250.17 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1"}}, "SW-08-LOGISTICS": {"Толық конфигурация": {"text": "enable\nconfigure terminal\nhostname SW-08-LOGISTICS\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit\nlogging 10.10.110.40\nvlan 80\n name Logistics-Department\nexit\nvlan 150\n name VOICE\nexit\nvlan 210\n name WI-FI\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit\ninterface range FastEthernet0/1 - 18\n description CLIENT_DATA_VOICE_DYNAMIC\n switchport mode access\n switchport access vlan 80\n switchport voice vlan 150\n spanning-tree portfast\n no shutdown\nexit\ninterface FastEthernet0/19\n description ACCESS_POINT_AP-08\n switchport mode access\n switchport access vlan 210\n no switchport voice vlan\n spanning-tree portfast\n no shutdown\nexit\ninterface range FastEthernet0/20 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/1\n description TO_CORE_FA0_8\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 80,150,210,250,999\n no shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface Vlan250\n description SWITCH_MANAGEMENT\n ip address 10.10.250.18 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1\nend\nwrite memory", "pages": [24]}, "Негізгі баптау және SSH": {"pages": [24], "text": "hostname SW-08-LOGISTICS\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit"}, "Syslog": {"pages": [24], "text": "logging 10.10.110.40"}, "VLAN базасы": {"pages": [24], "text": "vlan 80\n name Logistics-Department\nexit\nvlan 150\n name VOICE\nexit\nvlan 210\n name WI-FI\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit"}, "Data және Voice порттары": {"pages": [24], "text": "interface range FastEthernet0/1 - 18\n description CLIENT_DATA_VOICE_DYNAMIC\n switchport mode access\n switchport access vlan 80\n switchport voice vlan 150\n spanning-tree portfast\n no shutdown\nexit"}, "Wi-Fi · AP порты": {"pages": [24, 34], "text": "interface FastEthernet0/19\n description ACCESS_POINT_AP-08\n switchport mode access\n switchport access vlan 210\n no switchport voice vlan\n spanning-tree portfast\n no shutdown\nexit"}, "Бос порттар": {"pages": [24], "text": "interface range FastEthernet0/20 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit"}, "Trunk · GigabitEthernet0/1": {"pages": [24], "text": "interface GigabitEthernet0/1\n description TO_CORE_FA0_8\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 80,150,210,250,999\n no shutdown\nexit"}, "Басқару · VLAN 250": {"pages": [24], "text": "interface Vlan250\n description SWITCH_MANAGEMENT\n ip address 10.10.250.18 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1"}}, "SW-CCTV-01": {"Толық конфигурация": {"text": "enable\nconfigure terminal\nhostname SW-CCTV-01\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit\nlogging 10.10.110.40\nvlan 200\n name CCTV\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit\ninterface range FastEthernet0/1 - 16\n description CCTV_CAMERA_PORT\n switchport mode access\n switchport access vlan 200\n spanning-tree portfast\n no shutdown\nexit\ninterface range FastEthernet0/17 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/1\n description TO_CORE_FA0_9\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 200,250,999\n no shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface Vlan250\n ip address 10.10.250.19 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1\nend\nwrite memory", "pages": [25]}, "Негізгі баптау және SSH": {"pages": [25], "text": "hostname SW-CCTV-01\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit"}, "Syslog": {"pages": [25], "text": "logging 10.10.110.40"}, "VLAN базасы": {"pages": [25], "text": "vlan 200\n name CCTV\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit"}, "CCTV · камера порттары": {"pages": [25], "text": "interface range FastEthernet0/1 - 16\n description CCTV_CAMERA_PORT\n switchport mode access\n switchport access vlan 200\n spanning-tree portfast\n no shutdown\nexit"}, "Бос порттар": {"pages": [25], "text": "interface range FastEthernet0/17 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit"}, "Trunk · GigabitEthernet0/1": {"pages": [25], "text": "interface GigabitEthernet0/1\n description TO_CORE_FA0_9\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 200,250,999\n no shutdown\nexit"}, "Басқару · VLAN 250": {"pages": [25], "text": "interface Vlan250\n ip address 10.10.250.19 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1"}}, "SW-CCTV-02": {"Толық конфигурация": {"text": "enable\nconfigure terminal\nhostname SW-CCTV-02\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit\nlogging 10.10.110.40\nvlan 200\n name CCTV\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit\ninterface range FastEthernet0/1 - 16\n description CCTV_CAMERA_PORT\n switchport mode access\n switchport access vlan 200\n spanning-tree portfast\n no shutdown\nexit\ninterface range FastEthernet0/17 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/1\n description TO_CORE_FA0_10\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 200,250,999\n no shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface Vlan250\n ip address 10.10.250.20 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1\nend\nwrite memory", "pages": [26]}, "Негізгі баптау және SSH": {"pages": [26], "text": "hostname SW-CCTV-02\nno ip domain-lookup\nvtp mode transparent\nenable secret <SECRET>\nservice password-encryption\nip domain-name rusteme.local.net\nusername netadmin privilege 15 secret <SECRET>\ncrypto key generate rsa modulus 2048\nline vty 0 15\n login local\n transport input ssh\nexit"}, "Syslog": {"pages": [26], "text": "logging 10.10.110.40"}, "VLAN базасы": {"pages": [26], "text": "vlan 200\n name CCTV\nexit\nvlan 250\n name Management\nexit\nvlan 999\n name Native-Unused\nexit"}, "CCTV · камера порттары": {"pages": [26], "text": "interface range FastEthernet0/1 - 16\n description CCTV_CAMERA_PORT\n switchport mode access\n switchport access vlan 200\n spanning-tree portfast\n no shutdown\nexit"}, "Бос порттар": {"pages": [26], "text": "interface range FastEthernet0/17 - 24\n description UNUSED_SHUTDOWN\n switchport mode access\n switchport access vlan 999\n shutdown\nexit\ninterface GigabitEthernet0/2\n switchport mode access\n switchport access vlan 999\n shutdown\nexit"}, "Trunk · GigabitEthernet0/1": {"pages": [26], "text": "interface GigabitEthernet0/1\n description TO_CORE_FA0_10\n switchport mode trunk\n switchport trunk native vlan 999\n switchport trunk allowed vlan 200,250,999\n no shutdown\nexit"}, "Басқару · VLAN 250": {"pages": [26], "text": "interface Vlan250\n ip address 10.10.250.20 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.250.1"}}};
+const shared=document.documentElement.dataset.shared||'';
+const templateText=(d,t)=>catalog[d][t].text;
+const work=new Map();
+const fullTitle='Толық конфигурация';
+let device='CORE-SW', topic=fullTitle;
+const keyOf=(d,t)=>'rusteme.ios.v1:'+d+'|'+t;
+function revisions(d,t){return db.read('ios.v1:'+d+'|'+t,[]);}
+function guidance(d,t){
+  if(t===fullTitle)return [d.includes('RTR')?'show running-config\nshow ip interface brief\nshow ip route':'show running-config\nshow vlan brief\nshow interfaces trunk\nshow ip interface brief','Толық конфигурация PDF-тегі негізгі баптау ретімен берілген. Тақырыптық үзінділер мен толық нұсқаның түзетулері бөлек сақталады. Құпиясөз орнына <SECRET> қойылған.'+(d==='MAIN-RTR'?' Қосымша CME және CCTV сценарийлері жеке тақырыптарда. 14-беттегі established ережесі TCP үшін түзетілген.':'')];
+  if(t.startsWith('Trunk'))return ['show interfaces trunk','Порт trunking күйінде болуы тиіс. Native VLAN 999 мен allowed VLAN тізімін қарсы портпен салыстырыңыз.'];
+  if(t.includes('DHCP'))return ['show ip dhcp pool\nshow ip dhcp binding','Клиентте DHCP таңдаңыз. Берілген IP, шлюз және DNS мәндерін таңдалған пулмен салыстырыңыз.'];
+  if(t.includes('ACL'))return ['show access-lists\nshow ip interface','HR клиентінен басқару желісіне қол жеткізу бұғатталуы тиіс. Сынақ алдында және кейін сәйкес ACL санағышын салыстырыңыз. PDF 14-бетіндегі established шарты TCP үшін түзетілді.'];
+  if(t.includes('NAT'))return ['show ip nat translations\nshow ip nat statistics','Рұқсат етілген клиенттен сыртқы сынақ адресіне трафик жібергеннен кейін трансляция кестесін қараңыз.'];
+  if(t.includes('AP порты'))return ['show interfaces FastEthernet0/19 switchport','Fa0/19 access VLAN 210. AP → Config → Wireless бөлімінде бөлімнің SSID, WPA2-PSK және AES мәндерін орнатыңыз. Ноутбук DHCP арқылы 10.10.210.x алуы тиіс.'];
+  if(t.includes('Voice порттары'))return ['show interfaces FastEthernet0/1 switchport\nshow vlan brief','Data VLAN бөлімге сай, Voice VLAN 150. PDF-тің CLI қосымшасы Fa0/1–18 диапазонын қолданады. Нақты бос порттарды 3–5-беттердегі кабель жоспары бойынша анықтаңыз.'];
+  if(t.includes('CME'))return ['show running-config','1001–1004 нөмірін, VLAN 150 және DHCP option 150 баптауын қарап, екі телефоннан сынақ қоңырауын жасаңыз.'];
+  if(t.includes('Syslog'))return ['show logging','Лог қабылдаушысы 10.10.110.40 екенін және серверге оқиға келгенін тексеріңіз.'];
+  if(t.includes('Spanning'))return ['show spanning-tree','Тиісті VLAN үшін root bridge мәнін салыстырыңыз.'];
+  if(t.includes('SSH'))return ['show ip ssh\nshow running-config','Hostname, domain-name және VTY жолдарындағы login local, transport input ssh мәндерін тексеріңіз. <SECRET> орнында құрылғыда өз құпиясөзіңізді енгізіңіз.'];
+  if(t.includes('маршрут'))return ['show ip route','Әдепкі маршруттың келесі торабы 203.0.113.1 болуы тиіс.'];
+  if(t.includes('Бос порт'))return ['show interfaces status\nshow vlan brief','Таңдалған бос порттар VLAN 999-да және әкімшілік өшірулі болуы тиіс.'];
+  if(t.includes('Басқару')||t.includes('Шлюз')||t.includes('шлюз')||t.includes('Интерфейс'))return ['show ip interface brief\nshow running-config','Интерфейс атауын, IP мекенжайын және up/up күйін тексеріңіз.'];
+  if(t.includes('статикалық'))return ['show running-config\nshow ip dhcp binding','Статикалық камера IP-лері динамикалық таратылатын ауқыммен қабаттаспауы тиіс.'];
+  return ['show vlan brief\nshow interfaces status','VLAN мен оған бекітілген порттарды құрылғының нақты шығысымен салыстырыңыз.'];
+}
+function iosPage(){return box('<div class="row"><h2>Cisco IOS жұмыс орны</h2><span class="tag">Packet Tracer · 48 бет</span></div><div class="tools"><label>Құрылғы <select id="iosDevice"></select></label><label>Көрініс / тақырып <select id="iosTopic"></select></label></div><small id="iosRef"></small><p id="modeLabel"></p><label for="iosText"><b>IOS конфигурациясы</b> · <span id="iosScope"></span></label><textarea id="iosText" spellcheck="false" wrap="off"></textarea><div class="tools"><button id="iosCheck" class="primary">Конфигурацияны тексеру</button><button id="iosSave">Нұсқаны сақтау</button><button id="iosCopy">Көшіру</button><button id="iosExport">.cfg жүктеу</button></div><p id="iosMsg" role="status"></p><div id="iosIssues"></div>')+'<div class="grid">'+box('<h2>Құрылғыдан тексеру</h2><p>Packet Tracer-де құрылғының CLI терезесін ашып, privileged EXEC режимінде орындаңыз.</p><pre id="iosShow"></pre><p id="iosExpected"></p>')+box('<h2>Өзгерістер тарихы</h2><label>Нұсқа <select id="iosHistory"></select></label><div class="tools"><button id="iosDiff">Салыстыру</button><button id="iosRestore">Редакторға қайтару</button></div><pre id="iosChanges">Сақталған нұсқаны таңдаңыз.</pre>')+'</div>'+box('<details><summary>Ортақ қойманы іске қосу · Admin / Helpdesk</summary><p>Жеке режимде конфигурациялар осы браузерде сақталады. Ортақ режим үшін Python 3.9+ орнатылған компьютерде HTML мен server.py файлын бір папкаға салыңыз.</p><button onclick="downloadBackend()">server.py жүктеу</button><pre>py server.py user rustem admin\npy server.py user support helpdesk\npy server.py serve</pre><p>Әр пайдаланушыға жеке құпиясөз беріңіз. Осы компьютерде http://127.0.0.1:8765 адресін ашыңыз. Басқа компьютерлер үшін сервердің IP-ін және оған сәйкес ішкі TLS сертификатын көрсетіңіз.</p><pre>py server.py serve --host 0.0.0.0 --cert portal.crt --key portal.key</pre><p>Клиенттер https://сервер-атауы:8765 арқылы кіреді. Әкімші конфигурация жобасын ортақ базаға сақтайды. Helpdesk оны оқып, тексеріп, көшіре алады. Ортақ база — server.py жанындағы rusteme.sqlite3. Нақты құпиясөздерді құрылғыда енгізіңіз.</p></details>')}
+function norm(s){return s.trim().toLowerCase().replace(/\s+/g,' ').replace(/\bgi(?=\d)/g,'gigabitethernet').replace(/\bfa(?=\d)/g,'fastethernet');}
+function inspect(text,base){
+  const errors=[],warnings=[];
+  const rows=text.split(/\r?\n/);
+  const ipv4=s=>s.split('.').length===4&&s.split('.').every(v=>/^\d{1,3}$/.test(v)&&Number(v)<256);
+  rows.forEach((raw,i)=>{
+    const s=norm(raw),line=i+1;
+    if(s.startsWith('!'))return;
+    for(const ip of s.match(/\b\d+\.\d+\.\d+\.\d+\b/g)||[])if(!ipv4(ip))errors.push([line,'IPv4 октеті 0–255 аралығында болуы тиіс.']);
+    const m=s.match(/^(?:switchport (?:access vlan|voice vlan|trunk native vlan|trunk allowed vlan)|vlan|encapsulation dot1q) (.+)$/);
+    if(m){const val=m[1].replace(/ native$/,'').replace(/^add /,'');if(!val.split(',').every(v=>/^\d+(-\d+)?$/.test(v)&&v.split('-').every(x=>+x>=1 && +x<=4094)&&(+v.split('-')[0]<=+(v.split('-')[1]||v))))errors.push([line,'VLAN нөмірі немесе диапазоны қате (1–4094).']);}
+    if(/^(permit|deny) ip .* established$/.test(s))errors.push([line,'established параметрі TCP ережесіне қолданылады.']);
+    if(/^(ip address|network) /.test(s)){const parts=s.split(' ');const mask=parts[0]==='network'?parts[2]:(parts[2]==='dhcp'?null:parts[3]);if(mask&&ipv4(mask)&&!/^1*0*$/.test(mask.split('.').map(x=>(+x).toString(2).padStart(8,'0')).join('')))errors.push([line,'Желі маскасының биттері бірізді болуы тиіс.']);}
+  });
+  let iface='',native=null,allowed=null,allowedLine=0,mode='',pool='',subnet=null;
+  const checkTrunk=()=>{if(iface&&allowed&&native&&!allowed.some(([a,b=a])=>a<=native&&native<=b))errors.push([allowedLine,'Осы жобада native VLAN trunk-тың allowed тізіміне кіруі керек.']);};
+  for(const [i,raw] of rows.entries()){
+    const s=norm(raw),n=i+1;
+    if(s.startsWith('interface ')||s.startsWith('ip dhcp pool ')||s==='exit'){
+      checkTrunk();
+      iface=s.startsWith('interface ')?s.slice(10):'';native=null;allowed=null;allowedLine=0;mode='';
+      pool=s.startsWith('ip dhcp pool ')?s:'';subnet=null;
+    }
+    if(s.startsWith('switchport mode '))mode=s.split(' ').pop();
+    if(s.startsWith('switchport trunk native vlan ')){native=Number(s.split(' ').pop());if(!allowedLine)allowedLine=n;}
+    if(s.startsWith('switchport trunk allowed vlan ')){allowed=s.split(' ').pop().split(',').map(r=>r.split('-').map(Number));allowedLine=n;}
+    if(mode==='access'&&s.startsWith('switchport trunk '))warnings.push([n,'Бұл интерфейс access режимінде, ал жол trunk параметрін береді.']);
+    if(s.startsWith('encapsulation dot1q ')&&iface.includes('.')&&Number(iface.split('.').pop())!==Number(s.split(' ')[2]))warnings.push([n,'Жобада subinterface нөмірі VLAN ID-мен сәйкес болуы тиіс.']);
+    if(pool&&/^network /.test(s))subnet=s.split(' ').slice(1);
+    if(pool&&subnet&&s.startsWith('default-router ')){
+      const num=ip=>ip.split('.').reduce((v,x)=>((v*256)+Number(x))>>>0,0);
+      const gw=s.split(' ')[1];if(subnet.length===2&&ipv4(gw)&&(((num(gw)&num(subnet[1]))>>>0)!==((num(subnet[0])&num(subnet[1]))>>>0)))errors.push([n,'DHCP шлюзі пулдың желісіне кірмейді.']);
+    }
+  }
+  checkTrunk();
+  const seq=x=>x.split(/\r?\n/).map((v,i)=>[norm(v),i+1]).filter(([v])=>v&&!v.startsWith('!')&&!['enable','configure terminal','end','write memory'].includes(v));
+  const a=seq(base),b=seq(text);
+  let start=0;while(start<a.length&&start<b.length&&a[start][0]===b[start][0])start++;
+  if(start<a.length||start<b.length)warnings.push([b[start]?.[1]||rows.length,'PDF үлгісінен айырма. Күтілетін жол: '+(a[start]?.[0]||'үзіндінің соңы')+' · енгізілгені: '+(b[start]?.[0]||'жоқ')]);
+  if(!b.length)errors.push([1,'Конфигурация бос.']);
+  return {errors,warnings};
+}
+function difference(a,b){
+  const old=a.split('\n'),now=b.split('\n');let i=0,x=old.length,y=now.length;
+  while(i<x&&i<y&&old[i]===now[i])i++;
+  while(x>i&&y>i&&old[x-1]===now[y-1]){x--;y--;}
+  return x===i&&y===i?'Айырмашылық жоқ.':old.slice(i,x).map((s,j)=>'− '+(i+j+1)+'  '+s).concat(now.slice(i,y).map((s,j)=>'+ '+(i+j+1)+'  '+s)).join('\n');
+}
+function downloadFile(content,name){const u=URL.createObjectURL(new Blob([content],{type:'application/octet-stream'})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),20000);}
+function downloadBackend(){downloadFile(Uint8Array.from(atob('IiIiUlVTVEVNRSBVbmlmaWVkIFN5c0FkbWluIFBvcnRhbCBTZXJ2ZXIgKHJ1c3RlbWUubG9jYWwubmV0KS4KUHl0aG9uIDMuOSs7IHN0YW5kYXJkIGxpYnJhcnkgb25seSAob3B0aW9uYWwgJ2xkYXAzJyBmb3IgbGl2ZSBBY3RpdmUgRGlyZWN0b3J5IExEQVBTIGF1dGgpLgpGZWF0dXJlczoKLSBNdWx0aS1hZG1pbiBSQkFDOiBhZG1pbiAoR0dfUG9ydGFsX0FkbWlucykgLyBoZWxwZGVzayAoR0dfSGVscGRlc2spIC8gYXVkaXRvciAoR0dfQXVkaXRvcnMpCi0gQWN0aXZlIERpcmVjdG9yeSAoREMxIDEwLjEwLjExMC4xMSAvIERDMiAxMC4xMC4xMTAuMTIpIExEQVBTIGF1dGggd2l0aCBsb2NhbCBTUUxpdGUgZmFsbGJhY2sKLSBCcnV0ZS1mb3JjZSBSYXRlIExpbWl0ZXIgKDUgZmFpbGVkIGF0dGVtcHRzIC8gNjBzIC0+IDEyMHMgSVAgbG9jaykKLSBPcHRpbWlzdGljIExvY2tpbmcgKEhUVFAgNDA5IG9uIGNvbmN1cnJlbnQgZWRpdHMpICYgR2xvYmFsIEF1ZGl0IExvZyAoL2FwaS9hdWRpdCkKIiIiCmltcG9ydCBhcmdwYXJzZQppbXBvcnQgYmFzZTY0CmltcG9ydCBiaW5hc2NpaQppbXBvcnQgZ2V0cGFzcwppbXBvcnQgaGFzaGxpYgppbXBvcnQgaG1hYwppbXBvcnQgaXBhZGRyZXNzCmltcG9ydCBqc29uCmltcG9ydCBvcwppbXBvcnQgc3FsaXRlMwppbXBvcnQgc3NsCmltcG9ydCB0aW1lCmZyb20gY29sbGVjdGlvbnMgaW1wb3J0IGRlZmF1bHRkaWN0CmZyb20gaHR0cC5zZXJ2ZXIgaW1wb3J0IEJhc2VIVFRQUmVxdWVzdEhhbmRsZXIsIFRocmVhZGluZ0hUVFBTZXJ2ZXIKZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCgpST09UID0gUGF0aChfX2ZpbGVfXykucmVzb2x2ZSgpLnBhcmVudApEQVRBQkFTRSA9IFJPT1QgLyAncnVzdGVtZS5zcWxpdGUzJwpDQVRFR09SSUVTID0geydDT1JFLVNXJywgJ01BSU4tUlRSJywgJ0lTUC1SVFInLCAnU1ctMDEtSVQnLCAnU1ctMDItSFInLCAnU1ctMDMtRklOQU5DRScsICdTVy0wNC1FTkdJTkVFUklORycsICdTVy0wNS1BRE1JTicsICdTVy0wNi1NQU5BR0VSUycsICdTVy0wNy1GQUNUT1JZJywgJ1NXLTA4LUxPR0lTVElDUyd9ClJPTEVTID0geydhZG1pbicsICdoZWxwZGVzaycsICdhdWRpdG9yJ30KU0VFRCA9IFsoJ0NPUkUtU1cnLCAn0J3QtdCz0ZbQt9Cz0ZYg0LHQsNC/0YLQsNGDINC205nQvdC1IFNTSCcsICdob3N0bmFtZSBDT1JFLVNXXG5ubyBpcCBkb21haW4tbG9va3VwXG52dHAgbW9kZSB0cmFuc3BhcmVudFxuZW5hYmxlIHNlY3JldCA8U0VDUkVUPlxuc2VydmljZSBwYXNzd29yZC1lbmNyeXB0aW9uXG5pcCBkb21haW4tbmFtZSBydXN0ZW1lLmxvY2FsLm5ldFxudXNlcm5hbWUgbmV0YWRtaW4gcHJpdmlsZWdlIDE1IHNlY3JldCA8U0VDUkVUPlxuY3J5cHRvIGtleSBnZW5lcmF0ZSByc2EgbW9kdWx1cyAyMDQ4XG5saW5lIHZ0eSAwIDE1XG4gbG9naW4gbG9jYWxcbiB0cmFuc3BvcnQgaW5wdXQgc3NoXG5leGl0JyksICgnQ09SRS1TVycsICdTcGFubmluZyBUcmVlJywgJ3NwYW5uaW5nLXRyZWUgbW9kZSBwdnN0XG5zcGFubmluZy10cmVlIHZsYW4gMSwxMCwyMCwzMCw0MCw1MCw2MCw3MCw4MCwxMTAsMTUwLDIwMCwyMTAsMjUwLDk5OSByb290IHByaW1hcnknKSwgKCdDT1JFLVNXJywgJ1N5c2xvZycsICdsb2dnaW5nIDEwLjEwLjExMC40MCcpLCAoJ0NPUkUtU1cnLCAnVkxBTiDQsdCw0LfQsNGB0YsnLCAndmxhbiAxMFxuIG5hbWUgSVQtRGVwYXJ0bWVudFxuZXhpdFxudmxhbiAyMFxuIG5hbWUgSFItRGVwYXJ0bWVudFxuZXhpdFxudmxhbiAzMFxuIG5hbWUgRmluYW5jZS1EZXBhcnRtZW50XG5leGl0XG52bGFuIDQwXG4gbmFtZSBFbmdpbmVlcmluZy1EZXBhcnRtZW50XG5leGl0XG52bGFuIDUwXG4gbmFtZSBBZG1pbmlzdHJhdGlvbi1EZXBhcnRtZW50XG5leGl0XG52bGFuIDYwXG4gbmFtZSBNYW5hZ2Vycy1EZXBhcnRtZW50XG5leGl0XG52bGFuIDcwXG4gbmFtZSBGYWN0b3J5LURlcGFydG1lbnRcbmV4aXRcbnZsYW4gODBcbiBuYW1lIExvZ2lzdGljcy1EZXBhcnRtZW50XG5leGl0XG52bGFuIDExMFxuIG5hbWUgU0VSVkVSU1xuZXhpdFxudmxhbiAxNTBcbiBuYW1lIFZPSUNFXG5leGl0XG52bGFuIDIwMFxuIG5hbWUgQ0NUVlxuZXhpdFxudmxhbiAyMTBcbiBuYW1lIFdJLUZJXG5leGl0XG52bGFuIDI1MFxuIG5hbWUgTWFuYWdlbWVudFxuZXhpdFxudmxhbiA5OTlcbiBuYW1lIE5hdGl2ZS1VbnVzZWRcbmV4aXQnKSwgKCdDT1JFLVNXJywgJ1RydW5rIMK3IEdpZ2FiaXRFdGhlcm5ldDAvMScsICdpbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8xXG4gZGVzY3JpcHRpb24gVE9fTUFJTl9SVFJcbiBzd2l0Y2hwb3J0IG1vZGUgdHJ1bmtcbiBzd2l0Y2hwb3J0IHRydW5rIG5hdGl2ZSB2bGFuIDk5OVxuIHN3aXRjaHBvcnQgdHJ1bmsgYWxsb3dlZCB2bGFuIDEwLDIwLDMwLDQwLDUwLDYwLDcwLDgwLDExMCwxNTAsMjAwLDIxMCwyNTAsOTk5XG4gbm8gc2h1dGRvd25cbmV4aXQnKSwgKCdDT1JFLVNXJywgJ1RydW5rIMK3IEZhc3RFdGhlcm5ldDAvMScsICdpbnRlcmZhY2UgRmFzdEV0aGVybmV0MC8xXG4gZGVzY3JpcHRpb24gVE9fU1dfMDFfSVRcbiBzd2l0Y2hwb3J0IG1vZGUgdHJ1bmtcbiBzd2l0Y2hwb3J0IHRydW5rIG5hdGl2ZSB2bGFuIDk5OVxuIHN3aXRjaHBvcnQgdHJ1bmsgYWxsb3dlZCB2bGFuIDEwLDE1MCwyMTAsMjUwLDk5OVxuIG5vIHNodXRkb3duXG5leGl0JyksICgnQ09SRS1TVycsICdUcnVuayDCtyBGYXN0RXRoZXJuZXQwLzInLCAnaW50ZXJmYWNlIEZhc3RFdGhlcm5ldDAvMlxuIGRlc2NyaXB0aW9uIFRPX1NXXzAyX0hSXG4gc3dpdGNocG9ydCBtb2RlIHRydW5rXG4gc3dpdGNocG9ydCB0cnVuayBuYXRpdmUgdmxhbiA5OTlcbiBzd2l0Y2hwb3J0IHRydW5rIGFsbG93ZWQgdmxhbiAyMCwxNTAsMjEwLDI1MCw5OTlcbiBubyBzaHV0ZG93blxuZXhpdCcpLCAoJ0NPUkUtU1cnLCAnVHJ1bmsgwrcgRmFzdEV0aGVybmV0MC8zJywgJ2ludGVyZmFjZSBGYXN0RXRoZXJuZXQwLzNcbiBkZXNjcmlwdGlvbiBUT19TV18wM19GSU5BTkNFXG4gc3dpdGNocG9ydCBtb2RlIHRydW5rXG4gc3dpdGNocG9ydCB0cnVuayBuYXRpdmUgdmxhbiA5OTlcbiBzd2l0Y2hwb3J0IHRydW5rIGFsbG93ZWQgdmxhbiAzMCwxNTAsMjEwLDI1MCw5OTlcbiBubyBzaHV0ZG93blxuZXhpdCcpLCAoJ0NPUkUtU1cnLCAnVHJ1bmsgwrcgRmFzdEV0aGVybmV0MC80JywgJ2ludGVyZmFjZSBGYXN0RXRoZXJuZXQwLzRcbiBkZXNjcmlwdGlvbiBUT19TV18wNF9FTkdJTkVFUklOR1xuIHN3aXRjaHBvcnQgbW9kZSB0cnVua1xuIHN3aXRjaHBvcnQgdHJ1bmsgbmF0aXZlIHZsYW4gOTk5XG4gc3dpdGNocG9ydCB0cnVuayBhbGxvd2VkIHZsYW4gNDAsMTUwLDIxMCwyNTAsOTk5XG4gbm8gc2h1dGRvd25cbmV4aXQnKSwgKCdDT1JFLVNXJywgJ1RydW5rIMK3IEZhc3RFdGhlcm5ldDAvNScsICdpbnRlcmZhY2UgRmFzdEV0aGVybmV0MC81XG4gZGVzY3JpcHRpb24gVE9fU1dfMDVfQURNSU5cbiBzd2l0Y2hwb3J0IG1vZGUgdHJ1bmtcbiBzd2l0Y2hwb3J0IHRydW5rIG5hdGl2ZSB2bGFuIDk5OVxuIHN3aXRjaHBvcnQgdHJ1bmsgYWxsb3dlZCB2bGFuIDUwLDE1MCwyMTAsMjUwLDk5OVxuIG5vIHNodXRkb3duXG5leGl0JyksICgnQ09SRS1TVycsICdUcnVuayDCtyBGYXN0RXRoZXJuZXQwLzYnLCAnaW50ZXJmYWNlIEZhc3RFdGhlcm5ldDAvNlxuIGRlc2NyaXB0aW9uIFRPX1NXXzA2X01BTkFHRVJTXG4gc3dpdGNocG9ydCBtb2RlIHRydW5rXG4gc3dpdGNocG9ydCB0cnVuayBuYXRpdmUgdmxhbiA5OTlcbiBzd2l0Y2hwb3J0IHRydW5rIGFsbG93ZWQgdmxhbiA2MCwxNTAsMjEwLDI1MCw5OTlcbiBubyBzaHV0ZG93blxuZXhpdCcpLCAoJ0NPUkUtU1cnLCAnVHJ1bmsgwrcgRmFzdEV0aGVybmV0MC83JywgJ2ludGVyZmFjZSBGYXN0RXRoZXJuZXQwLzdcbiBkZXNjcmlwdGlvbiBUT19TV18wN19GQUNUT1JZXG4gc3dpdGNocG9ydCBtb2RlIHRydW5rXG4gc3dpdGNocG9ydCB0cnVuayBuYXRpdmUgdmxhbiA5OTlcbiBzd2l0Y2hwb3J0IHRydW5rIGFsbG93ZWQgdmxhbiA3MCwxNTAsMjEwLDI1MCw5OTlcbiBubyBzaHV0ZG93blxuZXhpdCcpLCAoJ0NPUkUtU1cnLCAnVHJ1bmsgwrcgRmFzdEV0aGVybmV0MC84JywgJ2ludGVyZmFjZSBGYXN0RXRoZXJuZXQwLzhcbiBkZXNjcmlwdGlvbiBUT19TV18wOF9MT0dJU1RJQ1NcbiBzd2l0Y2hwb3J0IG1vZGUgdHJ1bmtcbiBzd2l0Y2hwb3J0IHRydW5rIG5hdGl2ZSB2bGFuIDk5OVxuIHN3aXRjaHBvcnQgdHJ1bmsgYWxsb3dlZCB2bGFuIDgwLDE1MCwyMTAsMjUwLDk5OVxuIG5vIHNodXRkb3duXG5leGl0JyksICgnQ09SRS1TVycsICdUcnVuayDCtyBGYXN0RXRoZXJuZXQwLzknLCAnaW50ZXJmYWNlIEZhc3RFdGhlcm5ldDAvOVxuIGRlc2NyaXB0aW9uIFRPX1NXX0NDVFZfMDFcbiBzd2l0Y2hwb3J0IG1vZGUgdHJ1bmtcbiBzd2l0Y2hwb3J0IHRydW5rIG5hdGl2ZSB2bGFuIDk5OVxuIHN3aXRjaHBvcnQgdHJ1bmsgYWxsb3dlZCB2bGFuIDIwMCwyNTAsOTk5XG4gbm8gc2h1dGRvd25cbmV4aXQnKSwgKCdDT1JFLVNXJywgJ1RydW5rIMK3IEZhc3RFdGhlcm5ldDAvMTAnLCAnaW50ZXJmYWNlIEZhc3RFdGhlcm5ldDAvMTBcbiBkZXNjcmlwdGlvbiBUT19TV19DQ1RWXzAyXG4gc3dpdGNocG9ydCBtb2RlIHRydW5rXG4gc3dpdGNocG9ydCB0cnVuayBuYXRpdmUgdmxhbiA5OTlcbiBzd2l0Y2hwb3J0IHRydW5rIGFsbG93ZWQgdmxhbiAyMDAsMjUwLDk5OVxuIG5vIHNodXRkb3duXG5leGl0JyksICgnQ09SRS1TVycsICfQodC10YDQstC10YAg0L/QvtGA0YLRgtCw0YDRiycsICdpbnRlcmZhY2UgcmFuZ2UgRmFzdEV0aGVybmV0MC8xMSAtIDE4XG4gZGVzY3JpcHRpb24gU0VSVkVSX1ZMQU5fMTEwXG4gc3dpdGNocG9ydCBtb2RlIGFjY2Vzc1xuIHN3aXRjaHBvcnQgYWNjZXNzIHZsYW4gMTEwXG4gc3Bhbm5pbmctdHJlZSBwb3J0ZmFzdFxuIG5vIHNodXRkb3duXG5leGl0JyksICgnQ09SRS1TVycsICfQkdC+0YEg0L/QvtGA0YLRgtCw0YAnLCAnaW50ZXJmYWNlIHJhbmdlIEZhc3RFdGhlcm5ldDAvMTkgLSAyNFxuIHN3aXRjaHBvcnQgbW9kZSBhY2Nlc3NcbiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDk5OVxuIHNodXRkb3duXG5leGl0XG5pbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8yXG4gc3dpdGNocG9ydCBtb2RlIGFjY2Vzc1xuIHN3aXRjaHBvcnQgYWNjZXNzIHZsYW4gOTk5XG4gc2h1dGRvd25cbmV4aXQnKSwgKCdDT1JFLVNXJywgJ9CR0LDRgdKb0LDRgNGDIMK3IFZMQU4gMjUwJywgJ2ludGVyZmFjZSBWbGFuMjUwXG4gZGVzY3JpcHRpb24gQ09SRV9NQU5BR0VNRU5UXG4gaXAgYWRkcmVzcyAxMC4xMC4yNTAuMiAyNTUuMjU1LjI1NS4wXG4gbm8gc2h1dGRvd25cbmV4aXRcbmlwIGRlZmF1bHQtZ2F0ZXdheSAxMC4xMC4yNTAuMScpLCAoJ01BSU4tUlRSJywgJ9Cd0LXQs9GW0LfQs9GWINCx0LDQv9GC0LDRgyDQttOZ0L3QtSBTU0gnLCAnaG9zdG5hbWUgTUFJTi1SVFJcbm5vIGlwIGRvbWFpbi1sb29rdXBcbnNlcnZpY2UgZGhjcFxuZW5hYmxlIHNlY3JldCA8U0VDUkVUPlxuc2VydmljZSBwYXNzd29yZC1lbmNyeXB0aW9uXG5pcCBkb21haW4tbmFtZSBydXN0ZW1lLmxvY2FsLm5ldFxudXNlcm5hbWUgbmV0YWRtaW4gcHJpdmlsZWdlIDE1IHNlY3JldCA8U0VDUkVUPlxuY3J5cHRvIGtleSBnZW5lcmF0ZSByc2EgbW9kdWx1cyAyMDQ4XG5saW5lIHZ0eSAwIDRcbiBsb2dpbiBsb2NhbFxuIHRyYW5zcG9ydCBpbnB1dCBzc2hcbmV4aXQnKSwgKCdNQUlOLVJUUicsICdTeXNsb2cnLCAnbG9nZ2luZyAxMC4xMC4xMTAuNDBcbmxvZ2dpbmcgdHJhcCBpbmZvcm1hdGlvbmFsJyksICgnTUFJTi1SVFInLCAn0JjQvdGC0LXRgNGE0LXQudGBIMK3IEdpZ2FiaXRFdGhlcm5ldDAvMCcsICdpbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8wXG4gZGVzY3JpcHRpb24gVE9fSVNQX1JUUlxuIGlwIGFkZHJlc3MgMjAzLjAuMTEzLjIgMjU1LjI1NS4yNTUuMjUyXG4gaXAgbmF0IG91dHNpZGVcbiBubyBzaHV0ZG93blxuZXhpdCcpLCAoJ01BSU4tUlRSJywgJ9CY0L3RgtC10YDRhNC10LnRgSDCtyBHaWdhYml0RXRoZXJuZXQwLzEnLCAnaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDAvMVxuIGRlc2NyaXB0aW9uIFRPX0NPUkVfR0kwXzFcbiBubyBpcCBhZGRyZXNzXG4gbm8gc2h1dGRvd25cbmV4aXQnKSwgKCdNQUlOLVJUUicsICfQqNC70Y7QtyDCtyBWTEFOIDEwJywgJ2ludGVyZmFjZSBHaWdhYml0RXRoZXJuZXQwLzEuMTBcbiBlbmNhcHN1bGF0aW9uIGRvdDFRIDEwXG4gaXAgYWRkcmVzcyAxMC4xMC4xMC4xIDI1NS4yNTUuMjU1LjBcbiBpcCBuYXQgaW5zaWRlXG5leGl0JyksICgnTUFJTi1SVFInLCAn0KjQu9GO0LcgwrcgVkxBTiAyMCcsICdpbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8xLjIwXG4gZW5jYXBzdWxhdGlvbiBkb3QxUSAyMFxuIGlwIGFkZHJlc3MgMTAuMTAuMjAuMSAyNTUuMjU1LjI1NS4wXG4gaXAgbmF0IGluc2lkZVxuZXhpdCcpLCAoJ01BSU4tUlRSJywgJ9Co0LvRjtC3IMK3IFZMQU4gMzAnLCAnaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDAvMS4zMFxuIGVuY2Fwc3VsYXRpb24gZG90MVEgMzBcbiBpcCBhZGRyZXNzIDEwLjEwLjMwLjEgMjU1LjI1NS4yNTUuMFxuIGlwIG5hdCBpbnNpZGVcbmV4aXQnKSwgKCdNQUlOLVJUUicsICfQqNC70Y7QtyDCtyBWTEFOIDQwJywgJ2ludGVyZmFjZSBHaWdhYml0RXRoZXJuZXQwLzEuNDBcbiBlbmNhcHN1bGF0aW9uIGRvdDFRIDQwXG4gaXAgYWRkcmVzcyAxMC4xMC40MC4xIDI1NS4yNTUuMjU1LjBcbiBpcCBuYXQgaW5zaWRlXG5leGl0JyksICgnTUFJTi1SVFInLCAn0KjQu9GO0LcgwrcgVkxBTiA1MCcsICdpbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8xLjUwXG4gZW5jYXBzdWxhdGlvbiBkb3QxUSA1MFxuIGlwIGFkZHJlc3MgMTAuMTAuNTAuMSAyNTUuMjU1LjI1NS4wXG4gaXAgbmF0IGluc2lkZVxuZXhpdCcpLCAoJ01BSU4tUlRSJywgJ9Co0LvRjtC3IMK3IFZMQU4gNjAnLCAnaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDAvMS42MFxuIGVuY2Fwc3VsYXRpb24gZG90MVEgNjBcbiBpcCBhZGRyZXNzIDEwLjEwLjYwLjEgMjU1LjI1NS4yNTUuMFxuIGlwIG5hdCBpbnNpZGVcbmV4aXQnKSwgKCdNQUlOLVJUUicsICfQqNC70Y7QtyDCtyBWTEFOIDcwJywgJ2ludGVyZmFjZSBHaWdhYml0RXRoZXJuZXQwLzEuNzBcbiBlbmNhcHN1bGF0aW9uIGRvdDFRIDcwXG4gaXAgYWRkcmVzcyAxMC4xMC43MC4xIDI1NS4yNTUuMjU1LjBcbiBpcCBuYXQgaW5zaWRlXG5leGl0JyksICgnTUFJTi1SVFInLCAn0KjQu9GO0LcgwrcgVkxBTiA4MCcsICdpbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8xLjgwXG4gZW5jYXBzdWxhdGlvbiBkb3QxUSA4MFxuIGlwIGFkZHJlc3MgMTAuMTAuODAuMSAyNTUuMjU1LjI1NS4wXG4gaXAgbmF0IGluc2lkZVxuZXhpdCcpLCAoJ01BSU4tUlRSJywgJ9Co0LvRjtC3IMK3IFZMQU4gMTEwJywgJ2ludGVyZmFjZSBHaWdhYml0RXRoZXJuZXQwLzEuMTEwXG4gZW5jYXBzdWxhdGlvbiBkb3QxUSAxMTBcbiBpcCBhZGRyZXNzIDEwLjEwLjExMC4xIDI1NS4yNTUuMjU1LjBcbiBpcCBuYXQgaW5zaWRlXG5leGl0JyksICgnTUFJTi1SVFInLCAn0KjQu9GO0LcgwrcgVkxBTiAxNTAnLCAnaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDAvMS4xNTBcbiBlbmNhcHN1bGF0aW9uIGRvdDFRIDE1MFxuIGlwIGFkZHJlc3MgMTAuMTAuMTUwLjEgMjU1LjI1NS4yNTUuMFxuIGlwIG5hdCBpbnNpZGVcbmV4aXQnKSwgKCdNQUlOLVJUUicsICfQqNC70Y7QtyDCtyBWTEFOIDIwMCcsICdpbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8xLjIwMFxuIGVuY2Fwc3VsYXRpb24gZG90MVEgMjAwXG4gaXAgYWRkcmVzcyAxMC4xMC4yMDAuMSAyNTUuMjU1LjI1NS4wXG5leGl0JyksICgnTUFJTi1SVFInLCAn0KjQu9GO0LcgwrcgVkxBTiAyMTAnLCAnaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDAvMS4yMTBcbiBlbmNhcHN1bGF0aW9uIGRvdDFRIDIxMFxuIGlwIGFkZHJlc3MgMTAuMTAuMjEwLjEgMjU1LjI1NS4yNTUuMFxuIGlwIG5hdCBpbnNpZGVcbmV4aXQnKSwgKCdNQUlOLVJUUicsICfQqNC70Y7QtyDCtyBWTEFOIDI1MCcsICdpbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8xLjI1MFxuIGVuY2Fwc3VsYXRpb24gZG90MVEgMjUwXG4gaXAgYWRkcmVzcyAxMC4xMC4yNTAuMSAyNTUuMjU1LjI1NS4wXG5leGl0JyksICgnTUFJTi1SVFInLCAn05jQtNC10L/QutGWINC80LDRgNGI0YDRg9GCJywgJ2lwIHJvdXRlIDAuMC4wLjAgMC4wLjAuMCAyMDMuMC4xMTMuMScpLCAoJ01BSU4tUlRSJywgJ0RIQ1Agwrcg0YDQtdC30LXRgNCyJywgJ2lwIGRoY3AgZXhjbHVkZWQtYWRkcmVzcyAxMC4xMC4xMC4xIDEwLjEwLjEwLjk5XG5pcCBkaGNwIGV4Y2x1ZGVkLWFkZHJlc3MgMTAuMTAuMjAuMSAxMC4xMC4yMC45OVxuaXAgZGhjcCBleGNsdWRlZC1hZGRyZXNzIDEwLjEwLjMwLjEgMTAuMTAuMzAuOTlcbmlwIGRoY3AgZXhjbHVkZWQtYWRkcmVzcyAxMC4xMC40MC4xIDEwLjEwLjQwLjk5XG5pcCBkaGNwIGV4Y2x1ZGVkLWFkZHJlc3MgMTAuMTAuNTAuMSAxMC4xMC41MC45OVxuaXAgZGhjcCBleGNsdWRlZC1hZGRyZXNzIDEwLjEwLjYwLjEgMTAuMTAuNjAuOTlcbmlwIGRoY3AgZXhjbHVkZWQtYWRkcmVzcyAxMC4xMC43MC4xIDEwLjEwLjcwLjk5XG5pcCBkaGNwIGV4Y2x1ZGVkLWFkZHJlc3MgMTAuMTAuODAuMSAxMC4xMC44MC45OVxuaXAgZGhjcCBleGNsdWRlZC1hZGRyZXNzIDEwLjEwLjE1MC4xIDEwLjEwLjE1MC45OVxuaXAgZGhjcCBleGNsdWRlZC1hZGRyZXNzIDEwLjEwLjIwMC4xIDEwLjEwLjIwMC45OVxuaXAgZGhjcCBleGNsdWRlZC1hZGRyZXNzIDEwLjEwLjIxMC4xIDEwLjEwLjIxMC45OScpLCAoJ01BSU4tUlRSJywgJ0RIQ1AgwrcgSVQtRGVwYXJ0bWVudCcsICdpcCBkaGNwIHBvb2wgSVQtRGVwYXJ0bWVudFxuIG5ldHdvcmsgMTAuMTAuMTAuMCAyNTUuMjU1LjI1NS4wXG4gZGVmYXVsdC1yb3V0ZXIgMTAuMTAuMTAuMVxuIGRucy1zZXJ2ZXIgMTAuMTAuMTEwLjExIDEwLjEwLjExMC4xMlxuZXhpdCcpLCAoJ01BSU4tUlRSJywgJ0RIQ1AgwrcgSFItRGVwYXJ0bWVudCcsICdpcCBkaGNwIHBvb2wgSFItRGVwYXJ0bWVudFxuIG5ldHdvcmsgMTAuMTAuMjAuMCAyNTUuMjU1LjI1NS4wXG4gZGVmYXVsdC1yb3V0ZXIgMTAuMTAuMjAuMVxuIGRucy1zZXJ2ZXIgMTAuMTAuMTEwLjExIDEwLjEwLjExMC4xMlxuZXhpdCcpLCAoJ01BSU4tUlRSJywgJ0RIQ1AgwrcgRmluYW5jZS1EZXBhcnRtZW50JywgJ2lwIGRoY3AgcG9vbCBGaW5hbmNlLURlcGFydG1lbnRcbiBuZXR3b3JrIDEwLjEwLjMwLjAgMjU1LjI1NS4yNTUuMFxuIGRlZmF1bHQtcm91dGVyIDEwLjEwLjMwLjFcbiBkbnMtc2VydmVyIDEwLjEwLjExMC4xMSAxMC4xMC4xMTAuMTJcbmV4aXQnKSwgKCdNQUlOLVJUUicsICdESENQIMK3IEVuZ2luZWVyaW5nLURlcGFydG1lbnQnLCAnaXAgZGhjcCBwb29sIEVuZ2luZWVyaW5nLURlcGFydG1lbnRcbiBuZXR3b3JrIDEwLjEwLjQwLjAgMjU1LjI1NS4yNTUuMFxuIGRlZmF1bHQtcm91dGVyIDEwLjEwLjQwLjFcbiBkbnMtc2VydmVyIDEwLjEwLjExMC4xMSAxMC4xMC4xMTAuMTJcbmV4aXQnKSwgKCdNQUlOLVJUUicsICdESENQIMK3IEFkbWluaXN0cmF0aW9uLURlcGFydG1lbnQnLCAnaXAgZGhjcCBwb29sIEFkbWluaXN0cmF0aW9uLURlcGFydG1lbnRcbiBuZXR3b3JrIDEwLjEwLjUwLjAgMjU1LjI1NS4yNTUuMFxuIGRlZmF1bHQtcm91dGVyIDEwLjEwLjUwLjFcbiBkbnMtc2VydmVyIDEwLjEwLjExMC4xMSAxMC4xMC4xMTAuMTJcbmV4aXQnKSwgKCdNQUlOLVJUUicsICdESENQIMK3IE1hbmFnZXJzLURlcGFydG1lbnQnLCAnaXAgZGhjcCBwb29sIE1hbmFnZXJzLURlcGFydG1lbnRcbiBuZXR3b3JrIDEwLjEwLjYwLjAgMjU1LjI1NS4yNTUuMFxuIGRlZmF1bHQtcm91dGVyIDEwLjEwLjYwLjFcbiBkbnMtc2VydmVyIDEwLjEwLjExMC4xMSAxMC4xMC4xMTAuMTJcbmV4aXQnKSwgKCdNQUlOLVJUUicsICdESENQIMK3IEZhY3RvcnktRGVwYXJ0bWVudCcsICdpcCBkaGNwIHBvb2wgRmFjdG9yeS1EZXBhcnRtZW50XG4gbmV0d29yayAxMC4xMC43MC4wIDI1NS4yNTUuMjU1LjBcbiBkZWZhdWx0LXJvdXRlciAxMC4xMC43MC4xXG4gZG5zLXNlcnZlciAxMC4xMC4xMTAuMTEgMTAuMTAuMTEwLjEyXG5leGl0JyksICgnTUFJTi1SVFInLCAnREhDUCDCtyBMb2dpc3RpY3MtRGVwYXJ0bWVudCcsICdpcCBkaGNwIHBvb2wgTG9naXN0aWNzLURlcGFydG1lbnRcbiBuZXR3b3JrIDEwLjEwLjgwLjAgMjU1LjI1NS4yNTUuMFxuIGRlZmF1bHQtcm91dGVyIDEwLjEwLjgwLjFcbiBkbnMtc2VydmVyIDEwLjEwLjExMC4xMSAxMC4xMC4xMTAuMTJcbmV4aXQnKSwgKCdNQUlOLVJUUicsICdESENQIMK3IFZPSUNFLVBob25lcycsICdpcCBkaGNwIHBvb2wgVk9JQ0UtUGhvbmVzXG4gbmV0d29yayAxMC4xMC4xNTAuMCAyNTUuMjU1LjI1NS4wXG4gZGVmYXVsdC1yb3V0ZXIgMTAuMTAuMTUwLjFcbiBvcHRpb24gMTUwIGlwIDEwLjEwLjE1MC4xXG5leGl0JyksICgnTUFJTi1SVFInLCAnREhDUCDCtyBDQ1RWLUNhbWVyYXMnLCAnaXAgZGhjcCBwb29sIENDVFYtQ2FtZXJhc1xuIG5ldHdvcmsgMTAuMTAuMjAwLjAgMjU1LjI1NS4yNTUuMFxuIGRlZmF1bHQtcm91dGVyIDEwLjEwLjIwMC4xXG5leGl0JyksICgnTUFJTi1SVFInLCAnREhDUCDCtyBXSUZJLUNsaWVudHMnLCAnaXAgZGhjcCBwb29sIFdJRkktQ2xpZW50c1xuIG5ldHdvcmsgMTAuMTAuMjEwLjAgMjU1LjI1NS4yNTUuMFxuIGRlZmF1bHQtcm91dGVyIDEwLjEwLjIxMC4xXG4gZG5zLXNlcnZlciAxMC4xMC4xMTAuMTEgMTAuMTAuMTEwLjEyXG5leGl0JyksICgnTUFJTi1SVFInLCAnTkFUIC8gUEFUJywgJ2FjY2Vzcy1saXN0IDEgcGVybWl0IDEwLjEwLjEwLjAgMC4wLjAuMjU1XG5hY2Nlc3MtbGlzdCAxIHBlcm1pdCAxMC4xMC4yMC4wIDAuMC4wLjI1NVxuYWNjZXNzLWxpc3QgMSBwZXJtaXQgMTAuMTAuMzAuMCAwLjAuMC4yNTVcbmFjY2Vzcy1saXN0IDEgcGVybWl0IDEwLjEwLjQwLjAgMC4wLjAuMjU1XG5hY2Nlc3MtbGlzdCAxIHBlcm1pdCAxMC4xMC41MC4wIDAuMC4wLjI1NVxuYWNjZXNzLWxpc3QgMSBwZXJtaXQgMTAuMTAuNjAuMCAwLjAuMC4yNTVcbmFjY2Vzcy1saXN0IDEgcGVybWl0IDEwLjEwLjcwLjAgMC4wLjAuMjU1XG5hY2Nlc3MtbGlzdCAxIHBlcm1pdCAxMC4xMC44MC4wIDAuMC4wLjI1NVxuYWNjZXNzLWxpc3QgMSBwZXJtaXQgMTAuMTAuMTEwLjAgMC4wLjAuMjU1XG5hY2Nlc3MtbGlzdCAxIHBlcm1pdCAxMC4xMC4xNTAuMCAwLjAuMC4yNTVcbmFjY2Vzcy1saXN0IDEgcGVybWl0IDEwLjEwLjIxMC4wIDAuMC4wLjI1NVxuaXAgbmF0IGluc2lkZSBzb3VyY2UgbGlzdCAxIGludGVyZmFjZSBHaWdhYml0RXRoZXJuZXQwLzAgb3ZlcmxvYWQnKSwgKCdNQUlOLVJUUicsICdJbnRlci1WTEFOIEFDTCcsICdpcCBhY2Nlc3MtbGlzdCBleHRlbmRlZCBBQ0wtQ0NUVi1JTlxuIHBlcm1pdCBpcCAxMC4xMC4yMDAuMCAwLjAuMC4yNTUgaG9zdCAxMC4xMC4xMTAuNDBcbiBwZXJtaXQgdGNwIDEwLjEwLjIwMC4wIDAuMC4wLjI1NSAxMC4xMC4xMC4wIDAuMC4wLjI1NSBlc3RhYmxpc2hlZFxuIGRlbnkgaXAgMTAuMTAuMjAwLjAgMC4wLjAuMjU1IDEwLjEwLjAuMCAwLjAuMjU1LjI1NVxuIHBlcm1pdCBpcCBhbnkgYW55XG5leGl0XG5pbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8xLjIwMFxuIGlwIGFjY2Vzcy1ncm91cCBBQ0wtQ0NUVi1JTiBpblxuZXhpdFxuaXAgYWNjZXNzLWxpc3QgZXh0ZW5kZWQgQUNMLVVTRVItVkxBTi1JTlxuIGRlbnkgaXAgYW55IDEwLjEwLjI1MC4wIDAuMC4wLjI1NVxuIGRlbnkgaXAgYW55IDEwLjEwLjIwMC4wIDAuMC4wLjI1NVxuIHBlcm1pdCBpcCBhbnkgYW55XG5leGl0XG5pbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8xLjIwXG4gaXAgYWNjZXNzLWdyb3VwIEFDTC1VU0VSLVZMQU4tSU4gaW5cbmV4aXRcbmludGVyZmFjZSBHaWdhYml0RXRoZXJuZXQwLzEuMzBcbiBpcCBhY2Nlc3MtZ3JvdXAgQUNMLVVTRVItVkxBTi1JTiBpblxuZXhpdFxuaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDAvMS40MFxuIGlwIGFjY2Vzcy1ncm91cCBBQ0wtVVNFUi1WTEFOLUlOIGluXG5leGl0XG5pbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8xLjUwXG4gaXAgYWNjZXNzLWdyb3VwIEFDTC1VU0VSLVZMQU4tSU4gaW5cbmV4aXRcbmludGVyZmFjZSBHaWdhYml0RXRoZXJuZXQwLzEuNjBcbiBpcCBhY2Nlc3MtZ3JvdXAgQUNMLVVTRVItVkxBTi1JTiBpblxuZXhpdFxuaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDAvMS43MFxuIGlwIGFjY2Vzcy1ncm91cCBBQ0wtVVNFUi1WTEFOLUlOIGluXG5leGl0XG5pbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8xLjgwXG4gaXAgYWNjZXNzLWdyb3VwIEFDTC1VU0VSLVZMQU4tSU4gaW5cbmV4aXRcbmludGVyZmFjZSBHaWdhYml0RXRoZXJuZXQwLzEuMjEwXG4gaXAgYWNjZXNzLWdyb3VwIEFDTC1VU0VSLVZMQU4tSU4gaW5cbmV4aXQnKSwgKCdNQUlOLVJUUicsICdXaS1GaSDCtyDRiNC70Y7Qt9C00ZYg0pvQsNC70L/Ri9C90LAg0LrQtdC70YLRltGA0YMnLCAnaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDAvMS4yMTBcbiBlbmNhcHN1bGF0aW9uIGRvdDFRIDIxMFxuIGlwIGFkZHJlc3MgMTAuMTAuMjEwLjEgMjU1LjI1NS4yNTUuMFxuIGlwIG5hdCBpbnNpZGVcbmV4aXQnKSwgKCdNQUlOLVJUUicsICdXaS1GaSDCtyBESENQINKb0LDQu9C/0YvQvdCwINC60LXQu9GC0ZbRgNGDJywgJ2lwIGRoY3AgZXhjbHVkZWQtYWRkcmVzcyAxMC4xMC4yMTAuMSAxMC4xMC4yMTAuOTlcbmlwIGRoY3AgcG9vbCBXSUZJLUNsaWVudHNcbiBuZXR3b3JrIDEwLjEwLjIxMC4wIDI1NS4yNTUuMjU1LjBcbiBkZWZhdWx0LXJvdXRlciAxMC4xMC4yMTAuMVxuIGRucy1zZXJ2ZXIgMTAuMTAuMTEwLjExIDEwLjEwLjExMC4xMlxuZXhpdCcpLCAoJ01BSU4tUlRSJywgJ0NDVFYgwrcg0YHRgtCw0YLQuNC60LDQu9GL0psgSVAg0YDQtdC30LXRgNCy0ZYnLCAnaXAgZGhjcCBleGNsdWRlZC1hZGRyZXNzIDEwLjEwLjIwMC4xMDAgMTAuMTAuMjAwLjE0OScpLCAoJ01BSU4tUlRSJywgJ0NNRSDCtyDRgtOp0YDRgiDRgtC10LvQtdGE0L7QvScsICd0ZWxlcGhvbnktc2VydmljZVxuIG1heC1lcGhvbmVzIDRcbiBtYXgtZG4gNFxuIGlwIHNvdXJjZS1hZGRyZXNzIDEwLjEwLjE1MC4xIHBvcnQgMjAwMFxuIGF1dG8gYXNzaWduIDEgdG8gNFxuIGNyZWF0ZSBjbmYtZmlsZXNcbmV4aXRcbmVwaG9uZS1kbiAxXG4gbnVtYmVyIDEwMDFcbmV4aXRcbmVwaG9uZS1kbiAyXG4gbnVtYmVyIDEwMDJcbmV4aXRcbmVwaG9uZS1kbiAzXG4gbnVtYmVyIDEwMDNcbmV4aXRcbmVwaG9uZS1kbiA0XG4gbnVtYmVyIDEwMDRcbmV4aXQnKSwgKCdJU1AtUlRSJywgJ9Cd0LXQs9GW0LfQs9GWINCx0LDQv9GC0LDRgyDQttOZ0L3QtSBTU0gnLCAnaG9zdG5hbWUgSVNQLVJUUlxubm8gaXAgZG9tYWluLWxvb2t1cFxuZW5hYmxlIHNlY3JldCA8U0VDUkVUPlxuc2VydmljZSBwYXNzd29yZC1lbmNyeXB0aW9uXG5pcCBkb21haW4tbmFtZSBpc3AubG9jYWxcbnVzZXJuYW1lIG5ldGFkbWluIHByaXZpbGVnZSAxNSBzZWNyZXQgPFNFQ1JFVD5cbmNyeXB0byBrZXkgZ2VuZXJhdGUgcnNhIG1vZHVsdXMgMjA0OFxubGluZSB2dHkgMCA0XG4gbG9naW4gbG9jYWxcbiB0cmFuc3BvcnQgaW5wdXQgc3NoXG5leGl0JyksICgnSVNQLVJUUicsICfQmNC90YLQtdGA0YTQtdC50YEgwrcgR2lnYWJpdEV0aGVybmV0MC8wJywgJ2ludGVyZmFjZSBHaWdhYml0RXRoZXJuZXQwLzBcbiBkZXNjcmlwdGlvbiBUT19NQUlOX1JUUl9HSTBfMFxuIGlwIGFkZHJlc3MgMjAzLjAuMTEzLjEgMjU1LjI1NS4yNTUuMjUyXG4gbm8gc2h1dGRvd25cbmV4aXQnKSwgKCdJU1AtUlRSJywgJ9CY0L3RgtC10YDRhNC10LnRgSDCtyBMb29wYmFjazAnLCAnaW50ZXJmYWNlIExvb3BiYWNrMFxuIGRlc2NyaXB0aW9uIFRFU1RfRVhURVJOQUxfSE9TVFxuIGlwIGFkZHJlc3MgMTk4LjUxLjEwMC4xMCAyNTUuMjU1LjI1NS4yNTVcbiBubyBzaHV0ZG93blxuZXhpdCcpLCAoJ1NXLTAxLUlUJywgJ9Cd0LXQs9GW0LfQs9GWINCx0LDQv9GC0LDRgyDQttOZ0L3QtSBTU0gnLCAnaG9zdG5hbWUgU1ctMDEtSVRcbm5vIGlwIGRvbWFpbi1sb29rdXBcbnZ0cCBtb2RlIHRyYW5zcGFyZW50XG5lbmFibGUgc2VjcmV0IDxTRUNSRVQ+XG5zZXJ2aWNlIHBhc3N3b3JkLWVuY3J5cHRpb25cbmlwIGRvbWFpbi1uYW1lIHJ1c3RlbWUubG9jYWwubmV0XG51c2VybmFtZSBuZXRhZG1pbiBwcml2aWxlZ2UgMTUgc2VjcmV0IDxTRUNSRVQ+XG5jcnlwdG8ga2V5IGdlbmVyYXRlIHJzYSBtb2R1bHVzIDIwNDhcbmxpbmUgdnR5IDAgMTVcbiBsb2dpbiBsb2NhbFxuIHRyYW5zcG9ydCBpbnB1dCBzc2hcbmV4aXQnKSwgKCdTVy0wMS1JVCcsICdTeXNsb2cnLCAnbG9nZ2luZyAxMC4xMC4xMTAuNDAnKSwgKCdTVy0wMS1JVCcsICdWTEFOINCx0LDQt9Cw0YHRiycsICd2bGFuIDEwXG4gbmFtZSBJVC1EZXBhcnRtZW50XG5leGl0XG52bGFuIDE1MFxuIG5hbWUgVk9JQ0VcbmV4aXRcbnZsYW4gMjEwXG4gbmFtZSBXSS1GSVxuZXhpdFxudmxhbiAyNTBcbiBuYW1lIE1hbmFnZW1lbnRcbmV4aXRcbnZsYW4gOTk5XG4gbmFtZSBOYXRpdmUtVW51c2VkXG5leGl0JyksICgnU1ctMDEtSVQnLCAnRGF0YSDQttOZ0L3QtSBWb2ljZSDQv9C+0YDRgtGC0LDRgNGLJywgJ2ludGVyZmFjZSByYW5nZSBGYXN0RXRoZXJuZXQwLzEgLSAxOFxuIGRlc2NyaXB0aW9uIENMSUVOVF9EQVRBX1ZPSUNFX0RZTkFNSUNcbiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzXG4gc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiAxMFxuIHN3aXRjaHBvcnQgdm9pY2UgdmxhbiAxNTBcbiBzcGFubmluZy10cmVlIHBvcnRmYXN0XG4gbm8gc2h1dGRvd25cbmV4aXQnKSwgKCdTVy0wMS1JVCcsICdXaS1GaSDCtyBBUCDQv9C+0YDRgtGLJywgJ2ludGVyZmFjZSBGYXN0RXRoZXJuZXQwLzE5XG4gZGVzY3JpcHRpb24gQUNDRVNTX1BPSU5UX0FQLTAxXG4gc3dpdGNocG9ydCBtb2RlIGFjY2Vzc1xuIHN3aXRjaHBvcnQgYWNjZXNzIHZsYW4gMjEwXG4gbm8gc3dpdGNocG9ydCB2b2ljZSB2bGFuXG4gc3Bhbm5pbmctdHJlZSBwb3J0ZmFzdFxuIG5vIHNodXRkb3duXG5leGl0JyksICgnU1ctMDEtSVQnLCAn0JHQvtGBINC/0L7RgNGC0YLQsNGAJywgJ2ludGVyZmFjZSByYW5nZSBGYXN0RXRoZXJuZXQwLzIwIC0gMjRcbiBkZXNjcmlwdGlvbiBVTlVTRURfU0hVVERPV05cbiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzXG4gc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiA5OTlcbiBzaHV0ZG93blxuZXhpdFxuaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDAvMlxuIHN3aXRjaHBvcnQgbW9kZSBhY2Nlc3NcbiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDk5OVxuIHNodXRkb3duXG5leGl0JyksICgnU1ctMDEtSVQnLCAnVHJ1bmsgwrcgR2lnYWJpdEV0aGVybmV0MC8xJywgJ2ludGVyZmFjZSBHaWdhYml0RXRoZXJuZXQwLzFcbiBkZXNjcmlwdGlvbiBUT19DT1JFX0ZBMF8xXG4gc3dpdGNocG9ydCBtb2RlIHRydW5rXG4gc3dpdGNocG9ydCB0cnVuayBuYXRpdmUgdmxhbiA5OTlcbiBzd2l0Y2hwb3J0IHRydW5rIGFsbG93ZWQgdmxhbiAxMCwxNTAsMjEwLDI1MCw5OTlcbiBubyBzaHV0ZG93blxuZXhpdCcpLCAoJ1NXLTAxLUlUJywgJ9CR0LDRgdKb0LDRgNGDIMK3IFZMQU4gMjUwJywgJ2ludGVyZmFjZSBWbGFuMjUwXG4gZGVzY3JpcHRpb24gU1dJVENIX01BTkFHRU1FTlRcbiBpcCBhZGRyZXNzIDEwLjEwLjI1MC4xMSAyNTUuMjU1LjI1NS4wXG4gbm8gc2h1dGRvd25cbmV4aXRcbmlwIGRlZmF1bHQtZ2F0ZXdheSAxMC4xMC4yNTAuMScpLCAoJ1NXLTAyLUhSJywgJ9Cd0LXQs9GW0LfQs9GWINCx0LDQv9GC0LDRgyDQttOZ0L3QtSBTU0gnLCAnaG9zdG5hbWUgU1ctMDItSFJcbm5vIGlwIGRvbWFpbi1sb29rdXBcbnZ0cCBtb2RlIHRyYW5zcGFyZW50XG5lbmFibGUgc2VjcmV0IDxTRUNSRVQ+XG5zZXJ2aWNlIHBhc3N3b3JkLWVuY3J5cHRpb25cbmlwIGRvbWFpbi1uYW1lIHJ1c3RlbWUubG9jYWwubmV0XG51c2VybmFtZSBuZXRhZG1pbiBwcml2aWxlZ2UgMTUgc2VjcmV0IDxTRUNSRVQ+XG5jcnlwdG8ga2V5IGdlbmVyYXRlIHJzYSBtb2R1bHVzIDIwNDhcbmxpbmUgdnR5IDAgMTVcbiBsb2dpbiBsb2NhbFxuIHRyYW5zcG9ydCBpbnB1dCBzc2hcbmV4aXQnKSwgKCdTVy0wMi1IUicsICdTeXNsb2cnLCAnbG9nZ2luZyAxMC4xMC4xMTAuNDAnKSwgKCdTVy0wMi1IUicsICdWTEFOINCx0LDQt9Cw0YHRiycsICd2bGFuIDIwXG4gbmFtZSBIUi1EZXBhcnRtZW50XG5leGl0XG52bGFuIDE1MFxuIG5hbWUgVk9JQ0VcbmV4aXRcbnZsYW4gMjEwXG4gbmFtZSBXSS1GSVxuZXhpdFxudmxhbiAyNTBcbiBuYW1lIE1hbmFnZW1lbnRcbmV4aXRcbnZsYW4gOTk5XG4gbmFtZSBOYXRpdmUtVW51c2VkXG5leGl0JyksICgnU1ctMDItSFInLCAnRGF0YSDQttOZ0L3QtSBWb2ljZSDQv9C+0YDRgtGC0LDRgNGLJywgJ2ludGVyZmFjZSByYW5nZSBGYXN0RXRoZXJuZXQwLzEgLSAxOFxuIGRlc2NyaXB0aW9uIENMSUVOVF9EQVRBX1ZPSUNFX0RZTkFNSUNcbiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzXG4gc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiAyMFxuIHN3aXRjaHBvcnQgdm9pY2UgdmxhbiAxNTBcbiBzcGFubmluZy10cmVlIHBvcnRmYXN0XG4gbm8gc2h1dGRvd25cbmV4aXQnKSwgKCdTVy0wMi1IUicsICdXaS1GaSDCtyBBUCDQv9C+0YDRgtGLJywgJ2ludGVyZmFjZSBGYXN0RXRoZXJuZXQwLzE5XG4gZGVzY3JpcHRpb24gQUNDRVNTX1BPSU5UX0FQLTAyXG4gc3dpdGNocG9ydCBtb2RlIGFjY2Vzc1xuIHN3aXRjaHBvcnQgYWNjZXNzIHZsYW4gMjEwXG4gbm8gc3dpdGNocG9ydCB2b2ljZSB2bGFuXG4gc3Bhbm5pbmctdHJlZSBwb3J0ZmFzdFxuIG5vIHNodXRkb3duXG5leGl0JyksICgnU1ctMDItSFInLCAn0JHQvtGBINC/0L7RgNGC0YLQsNGAJywgJ2ludGVyZmFjZSByYW5nZSBGYXN0RXRoZXJuZXQwLzIwIC0gMjRcbiBkZXNjcmlwdGlvbiBVTlVTRURfU0hVVERPV05cbiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzXG4gc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiA5OTlcbiBzaHV0ZG93blxuZXhpdFxuaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDAvMlxuIHN3aXRjaHBvcnQgbW9kZSBhY2Nlc3NcbiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDk5OVxuIHNodXRkb3duXG5leGl0JyksICgnU1ctMDItSFInLCAnVHJ1bmsgwrcgR2lnYWJpdEV0aGVybmV0MC8xJywgJ2ludGVyZmFjZSBHaWdhYml0RXRoZXJuZXQwLzFcbiBkZXNjcmlwdGlvbiBUT19DT1JFX0ZBMF8yXG4gc3dpdGNocG9ydCBtb2RlIHRydW5rXG4gc3dpdGNocG9ydCB0cnVuayBuYXRpdmUgdmxhbiA5OTlcbiBzd2l0Y2hwb3J0IHRydW5rIGFsbG93ZWQgdmxhbiAyMCwxNTAsMjEwLDI1MCw5OTlcbiBubyBzaHV0ZG93blxuZXhpdCcpLCAoJ1NXLTAyLUhSJywgJ9CR0LDRgdKb0LDRgNGDIMK3IFZMQU4gMjUwJywgJ2ludGVyZmFjZSBWbGFuMjUwXG4gZGVzY3JpcHRpb24gU1dJVENIX01BTkFHRU1FTlRcbiBpcCBhZGRyZXNzIDEwLjEwLjI1MC4xMiAyNTUuMjU1LjI1NS4wXG4gbm8gc2h1dGRvd25cbmV4aXRcbmlwIGRlZmF1bHQtZ2F0ZXdheSAxMC4xMC4yNTAuMScpLCAoJ1NXLTAzLUZJTkFOQ0UnLCAn0J3QtdCz0ZbQt9Cz0ZYg0LHQsNC/0YLQsNGDINC205nQvdC1IFNTSCcsICdob3N0bmFtZSBTVy0wMy1GSU5BTkNFXG5ubyBpcCBkb21haW4tbG9va3VwXG52dHAgbW9kZSB0cmFuc3BhcmVudFxuZW5hYmxlIHNlY3JldCA8U0VDUkVUPlxuc2VydmljZSBwYXNzd29yZC1lbmNyeXB0aW9uXG5pcCBkb21haW4tbmFtZSBydXN0ZW1lLmxvY2FsLm5ldFxudXNlcm5hbWUgbmV0YWRtaW4gcHJpdmlsZWdlIDE1IHNlY3JldCA8U0VDUkVUPlxuY3J5cHRvIGtleSBnZW5lcmF0ZSByc2EgbW9kdWx1cyAyMDQ4XG5saW5lIHZ0eSAwIDE1XG4gbG9naW4gbG9jYWxcbiB0cmFuc3BvcnQgaW5wdXQgc3NoXG5leGl0JyksICgnU1ctMDMtRklOQU5DRScsICdTeXNsb2cnLCAnbG9nZ2luZyAxMC4xMC4xMTAuNDAnKSwgKCdTVy0wMy1GSU5BTkNFJywgJ1ZMQU4g0LHQsNC30LDRgdGLJywgJ3ZsYW4gMzBcbiBuYW1lIEZpbmFuY2UtRGVwYXJ0bWVudFxuZXhpdFxudmxhbiAxNTBcbiBuYW1lIFZPSUNFXG5leGl0XG52bGFuIDIxMFxuIG5hbWUgV0ktRklcbmV4aXRcbnZsYW4gMjUwXG4gbmFtZSBNYW5hZ2VtZW50XG5leGl0XG52bGFuIDk5OVxuIG5hbWUgTmF0aXZlLVVudXNlZFxuZXhpdCcpLCAoJ1NXLTAzLUZJTkFOQ0UnLCAnRGF0YSDQttOZ0L3QtSBWb2ljZSDQv9C+0YDRgtGC0LDRgNGLJywgJ2ludGVyZmFjZSByYW5nZSBGYXN0RXRoZXJuZXQwLzEgLSAxOFxuIGRlc2NyaXB0aW9uIENMSUVOVF9EQVRBX1ZPSUNFX0RZTkFNSUNcbiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzXG4gc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiAzMFxuIHN3aXRjaHBvcnQgdm9pY2UgdmxhbiAxNTBcbiBzcGFubmluZy10cmVlIHBvcnRmYXN0XG4gbm8gc2h1dGRvd25cbmV4aXQnKSwgKCdTVy0wMy1GSU5BTkNFJywgJ1dpLUZpIMK3IEFQINC/0L7RgNGC0YsnLCAnaW50ZXJmYWNlIEZhc3RFdGhlcm5ldDAvMTlcbiBkZXNjcmlwdGlvbiBBQ0NFU1NfUE9JTlRfQVAtMDNcbiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzXG4gc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiAyMTBcbiBubyBzd2l0Y2hwb3J0IHZvaWNlIHZsYW5cbiBzcGFubmluZy10cmVlIHBvcnRmYXN0XG4gbm8gc2h1dGRvd25cbmV4aXQnKSwgKCdTVy0wMy1GSU5BTkNFJywgJ9CR0L7RgSDQv9C+0YDRgtGC0LDRgCcsICdpbnRlcmZhY2UgcmFuZ2UgRmFzdEV0aGVybmV0MC8yMCAtIDI0XG4gZGVzY3JpcHRpb24gVU5VU0VEX1NIVVRET1dOXG4gc3dpdGNocG9ydCBtb2RlIGFjY2Vzc1xuIHN3aXRjaHBvcnQgYWNjZXNzIHZsYW4gOTk5XG4gc2h1dGRvd25cbmV4aXRcbmludGVyZmFjZSBHaWdhYml0RXRoZXJuZXQwLzJcbiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzXG4gc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiA5OTlcbiBzaHV0ZG93blxuZXhpdCcpLCAoJ1NXLTAzLUZJTkFOQ0UnLCAnVHJ1bmsgwrcgR2lnYWJpdEV0aGVybmV0MC8xJywgJ2ludGVyZmFjZSBHaWdhYml0RXRoZXJuZXQwLzFcbiBkZXNjcmlwdGlvbiBUT19DT1JFX0ZBMF8zXG4gc3dpdGNocG9ydCBtb2RlIHRydW5rXG4gc3dpdGNocG9ydCB0cnVuayBuYXRpdmUgdmxhbiA5OTlcbiBzd2l0Y2hwb3J0IHRydW5rIGFsbG93ZWQgdmxhbiAzMCwxNTAsMjEwLDI1MCw5OTlcbiBubyBzaHV0ZG93blxuZXhpdCcpLCAoJ1NXLTAzLUZJTkFOQ0UnLCAn0JHQsNGB0pvQsNGA0YMgwrcgVkxBTiAyNTAnLCAnaW50ZXJmYWNlIFZsYW4yNTBcbiBkZXNjcmlwdGlvbiBTV0lUQ0hfTUFOQUdFTUVOVFxuIGlwIGFkZHJlc3MgMTAuMTAuMjUwLjEzIDI1NS4yNTUuMjU1LjBcbiBubyBzaHV0ZG93blxuZXhpdFxuaXAgZGVmYXVsdC1nYXRld2F5IDEwLjEwLjI1MC4xJyksICgnU1ctMDQtRU5HSU5FRVJJTkcnLCAn0J3QtdCz0ZbQt9Cz0ZYg0LHQsNC/0YLQsNGDINC205nQvdC1IFNTSCcsICdob3N0bmFtZSBTVy0wNC1FTkdJTkVFUklOR1xubm8gaXAgZG9tYWluLWxvb2t1cFxudnRwIG1vZGUgdHJhbnNwYXJlbnRcbmVuYWJsZSBzZWNyZXQgPFNFQ1JFVD5cbnNlcnZpY2UgcGFzc3dvcmQtZW5jcnlwdGlvblxuaXAgZG9tYWluLW5hbWUgcnVzdGVtZS5sb2NhbC5uZXRcbnVzZXJuYW1lIG5ldGFkbWluIHByaXZpbGVnZSAxNSBzZWNyZXQgPFNFQ1JFVD5cbmNyeXB0byBrZXkgZ2VuZXJhdGUgcnNhIG1vZHVsdXMgMjA0OFxubGluZSB2dHkgMCAxNVxuIGxvZ2luIGxvY2FsXG4gdHJhbnNwb3J0IGlucHV0IHNzaFxuZXhpdCcpLCAoJ1NXLTA0LUVOR0lORUVSSU5HJywgJ1N5c2xvZycsICdsb2dnaW5nIDEwLjEwLjExMC40MCcpLCAoJ1NXLTA0LUVOR0lORUVSSU5HJywgJ1ZMQU4g0LHQsNC30LDRgdGLJywgJ3ZsYW4gNDBcbiBuYW1lIEVuZ2luZWVyaW5nLURlcGFydG1lbnRcbmV4aXRcbnZsYW4gMTUwXG4gbmFtZSBWT0lDRVxuZXhpdFxudmxhbiAyMTBcbiBuYW1lIFdJLUZJXG5leGl0XG52bGFuIDI1MFxuIG5hbWUgTWFuYWdlbWVudFxuZXhpdFxudmxhbiA5OTlcbiBuYW1lIE5hdGl2ZS1VbnVzZWRcbmV4aXQnKSwgKCdTVy0wNC1FTkdJTkVFUklORycsICdEYXRhINC205nQvdC1IFZvaWNlINC/0L7RgNGC0YLQsNGA0YsnLCAnaW50ZXJmYWNlIHJhbmdlIEZhc3RFdGhlcm5ldDAvMSAtIDE4XG4gZGVzY3JpcHRpb24gQ0xJRU5UX0RBVEFfVk9JQ0VfRFlOQU1JQ1xuIHN3aXRjaHBvcnQgbW9kZSBhY2Nlc3NcbiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDQwXG4gc3dpdGNocG9ydCB2b2ljZSB2bGFuIDE1MFxuIHNwYW5uaW5nLXRyZWUgcG9ydGZhc3RcbiBubyBzaHV0ZG93blxuZXhpdCcpLCAoJ1NXLTA0LUVOR0lORUVSSU5HJywgJ1dpLUZpIMK3IEFQINC/0L7RgNGC0YsnLCAnaW50ZXJmYWNlIEZhc3RFdGhlcm5ldDAvMTlcbiBkZXNjcmlwdGlvbiBBQ0NFU1NfUE9JTlRfQVAtMDRcbiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzXG4gc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiAyMTBcbiBubyBzd2l0Y2hwb3J0IHZvaWNlIHZsYW5cbiBzcGFubmluZy10cmVlIHBvcnRmYXN0XG4gbm8gc2h1dGRvd25cbmV4aXQnKSwgKCdTVy0wNC1FTkdJTkVFUklORycsICfQkdC+0YEg0L/QvtGA0YLRgtCw0YAnLCAnaW50ZXJmYWNlIHJhbmdlIEZhc3RFdGhlcm5ldDAvMjAgLSAyNFxuIGRlc2NyaXB0aW9uIFVOVVNFRF9TSFVURE9XTlxuIHN3aXRjaHBvcnQgbW9kZSBhY2Nlc3NcbiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDk5OVxuIHNodXRkb3duXG5leGl0XG5pbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8yXG4gc3dpdGNocG9ydCBtb2RlIGFjY2Vzc1xuIHN3aXRjaHBvcnQgYWNjZXNzIHZsYW4gOTk5XG4gc2h1dGRvd25cbmV4aXQnKSwgKCdTVy0wNC1FTkdJTkVFUklORycsICdUcnVuayDCtyBHaWdhYml0RXRoZXJuZXQwLzEnLCAnaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDAvMVxuIGRlc2NyaXB0aW9uIFRPX0NPUkVfRkEwXzRcbiBzd2l0Y2hwb3J0IG1vZGUgdHJ1bmtcbiBzd2l0Y2hwb3J0IHRydW5rIG5hdGl2ZSB2bGFuIDk5OVxuIHN3aXRjaHBvcnQgdHJ1bmsgYWxsb3dlZCB2bGFuIDQwLDE1MCwyMTAsMjUwLDk5OVxuIG5vIHNodXRkb3duXG5leGl0JyksICgnU1ctMDQtRU5HSU5FRVJJTkcnLCAn0JHQsNGB0pvQsNGA0YMgwrcgVkxBTiAyNTAnLCAnaW50ZXJmYWNlIFZsYW4yNTBcbiBkZXNjcmlwdGlvbiBTV0lUQ0hfTUFOQUdFTUVOVFxuIGlwIGFkZHJlc3MgMTAuMTAuMjUwLjE0IDI1NS4yNTUuMjU1LjBcbiBubyBzaHV0ZG93blxuZXhpdFxuaXAgZGVmYXVsdC1nYXRld2F5IDEwLjEwLjI1MC4xJyksICgnU1ctMDUtQURNSU4nLCAn0J3QtdCz0ZbQt9Cz0ZYg0LHQsNC/0YLQsNGDINC205nQvdC1IFNTSCcsICdob3N0bmFtZSBTVy0wNS1BRE1JTlxubm8gaXAgZG9tYWluLWxvb2t1cFxudnRwIG1vZGUgdHJhbnNwYXJlbnRcbmVuYWJsZSBzZWNyZXQgPFNFQ1JFVD5cbnNlcnZpY2UgcGFzc3dvcmQtZW5jcnlwdGlvblxuaXAgZG9tYWluLW5hbWUgcnVzdGVtZS5sb2NhbC5uZXRcbnVzZXJuYW1lIG5ldGFkbWluIHByaXZpbGVnZSAxNSBzZWNyZXQgPFNFQ1JFVD5cbmNyeXB0byBrZXkgZ2VuZXJhdGUgcnNhIG1vZHVsdXMgMjA0OFxubGluZSB2dHkgMCAxNVxuIGxvZ2luIGxvY2FsXG4gdHJhbnNwb3J0IGlucHV0IHNzaFxuZXhpdCcpLCAoJ1NXLTA1LUFETUlOJywgJ1N5c2xvZycsICdsb2dnaW5nIDEwLjEwLjExMC40MCcpLCAoJ1NXLTA1LUFETUlOJywgJ1ZMQU4g0LHQsNC30LDRgdGLJywgJ3ZsYW4gNTBcbiBuYW1lIEFkbWluaXN0cmF0aW9uLURlcGFydG1lbnRcbmV4aXRcbnZsYW4gMTUwXG4gbmFtZSBWT0lDRVxuZXhpdFxudmxhbiAyMTBcbiBuYW1lIFdJLUZJXG5leGl0XG52bGFuIDI1MFxuIG5hbWUgTWFuYWdlbWVudFxuZXhpdFxudmxhbiA5OTlcbiBuYW1lIE5hdGl2ZS1VbnVzZWRcbmV4aXQnKSwgKCdTVy0wNS1BRE1JTicsICdEYXRhINC205nQvdC1IFZvaWNlINC/0L7RgNGC0YLQsNGA0YsnLCAnaW50ZXJmYWNlIHJhbmdlIEZhc3RFdGhlcm5ldDAvMSAtIDE4XG4gZGVzY3JpcHRpb24gQ0xJRU5UX0RBVEFfVk9JQ0VfRFlOQU1JQ1xuIHN3aXRjaHBvcnQgbW9kZSBhY2Nlc3NcbiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDUwXG4gc3dpdGNocG9ydCB2b2ljZSB2bGFuIDE1MFxuIHNwYW5uaW5nLXRyZWUgcG9ydGZhc3RcbiBubyBzaHV0ZG93blxuZXhpdCcpLCAoJ1NXLTA1LUFETUlOJywgJ1dpLUZpIMK3IEFQINC/0L7RgNGC0YsnLCAnaW50ZXJmYWNlIEZhc3RFdGhlcm5ldDAvMTlcbiBkZXNjcmlwdGlvbiBBQ0NFU1NfUE9JTlRfQVAtMDVcbiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzXG4gc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiAyMTBcbiBubyBzd2l0Y2hwb3J0IHZvaWNlIHZsYW5cbiBzcGFubmluZy10cmVlIHBvcnRmYXN0XG4gbm8gc2h1dGRvd25cbmV4aXQnKSwgKCdTVy0wNS1BRE1JTicsICfQkdC+0YEg0L/QvtGA0YLRgtCw0YAnLCAnaW50ZXJmYWNlIHJhbmdlIEZhc3RFdGhlcm5ldDAvMjAgLSAyNFxuIGRlc2NyaXB0aW9uIFVOVVNFRF9TSFVURE9XTlxuIHN3aXRjaHBvcnQgbW9kZSBhY2Nlc3NcbiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDk5OVxuIHNodXRkb3duXG5leGl0XG5pbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8yXG4gc3dpdGNocG9ydCBtb2RlIGFjY2Vzc1xuIHN3aXRjaHBvcnQgYWNjZXNzIHZsYW4gOTk5XG4gc2h1dGRvd25cbmV4aXQnKSwgKCdTVy0wNS1BRE1JTicsICdUcnVuayDCtyBHaWdhYml0RXRoZXJuZXQwLzEnLCAnaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDAvMVxuIGRlc2NyaXB0aW9uIFRPX0NPUkVfRkEwXzVcbiBzd2l0Y2hwb3J0IG1vZGUgdHJ1bmtcbiBzd2l0Y2hwb3J0IHRydW5rIG5hdGl2ZSB2bGFuIDk5OVxuIHN3aXRjaHBvcnQgdHJ1bmsgYWxsb3dlZCB2bGFuIDUwLDE1MCwyMTAsMjUwLDk5OVxuIG5vIHNodXRkb3duXG5leGl0JyksICgnU1ctMDUtQURNSU4nLCAn0JHQsNGB0pvQsNGA0YMgwrcgVkxBTiAyNTAnLCAnaW50ZXJmYWNlIFZsYW4yNTBcbiBkZXNjcmlwdGlvbiBTV0lUQ0hfTUFOQUdFTUVOVFxuIGlwIGFkZHJlc3MgMTAuMTAuMjUwLjE1IDI1NS4yNTUuMjU1LjBcbiBubyBzaHV0ZG93blxuZXhpdFxuaXAgZGVmYXVsdC1nYXRld2F5IDEwLjEwLjI1MC4xJyksICgnU1ctMDYtTUFOQUdFUlMnLCAn0J3QtdCz0ZbQt9Cz0ZYg0LHQsNC/0YLQsNGDINC205nQvdC1IFNTSCcsICdob3N0bmFtZSBTVy0wNi1NQU5BR0VSU1xubm8gaXAgZG9tYWluLWxvb2t1cFxudnRwIG1vZGUgdHJhbnNwYXJlbnRcbmVuYWJsZSBzZWNyZXQgPFNFQ1JFVD5cbnNlcnZpY2UgcGFzc3dvcmQtZW5jcnlwdGlvblxuaXAgZG9tYWluLW5hbWUgcnVzdGVtZS5sb2NhbC5uZXRcbnVzZXJuYW1lIG5ldGFkbWluIHByaXZpbGVnZSAxNSBzZWNyZXQgPFNFQ1JFVD5cbmNyeXB0byBrZXkgZ2VuZXJhdGUgcnNhIG1vZHVsdXMgMjA0OFxubGluZSB2dHkgMCAxNVxuIGxvZ2luIGxvY2FsXG4gdHJhbnNwb3J0IGlucHV0IHNzaFxuZXhpdCcpLCAoJ1NXLTA2LU1BTkFHRVJTJywgJ1N5c2xvZycsICdsb2dnaW5nIDEwLjEwLjExMC40MCcpLCAoJ1NXLTA2LU1BTkFHRVJTJywgJ1ZMQU4g0LHQsNC30LDRgdGLJywgJ3ZsYW4gNjBcbiBuYW1lIE1hbmFnZXJzLURlcGFydG1lbnRcbmV4aXRcbnZsYW4gMTUwXG4gbmFtZSBWT0lDRVxuZXhpdFxudmxhbiAyMTBcbiBuYW1lIFdJLUZJXG5leGl0XG52bGFuIDI1MFxuIG5hbWUgTWFuYWdlbWVudFxuZXhpdFxudmxhbiA5OTlcbiBuYW1lIE5hdGl2ZS1VbnVzZWRcbmV4aXQnKSwgKCdTVy0wNi1NQU5BR0VSUycsICdEYXRhINC205nQvdC1IFZvaWNlINC/0L7RgNGC0YLQsNGA0YsnLCAnaW50ZXJmYWNlIHJhbmdlIEZhc3RFdGhlcm5ldDAvMSAtIDE4XG4gZGVzY3JpcHRpb24gQ0xJRU5UX0RBVEFfVk9JQ0VfRFlOQU1JQ1xuIHN3aXRjaHBvcnQgbW9kZSBhY2Nlc3NcbiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDYwXG4gc3dpdGNocG9ydCB2b2ljZSB2bGFuIDE1MFxuIHNwYW5uaW5nLXRyZWUgcG9ydGZhc3RcbiBubyBzaHV0ZG93blxuZXhpdCcpLCAoJ1NXLTA2LU1BTkFHRVJTJywgJ1dpLUZpIMK3IEFQINC/0L7RgNGC0YsnLCAnaW50ZXJmYWNlIEZhc3RFdGhlcm5ldDAvMTlcbiBkZXNjcmlwdGlvbiBBQ0NFU1NfUE9JTlRfQVAtMDZcbiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzXG4gc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiAyMTBcbiBubyBzd2l0Y2hwb3J0IHZvaWNlIHZsYW5cbiBzcGFubmluZy10cmVlIHBvcnRmYXN0XG4gbm8gc2h1dGRvd25cbmV4aXQnKSwgKCdTVy0wNi1NQU5BR0VSUycsICfQkdC+0YEg0L/QvtGA0YLRgtCw0YAnLCAnaW50ZXJmYWNlIHJhbmdlIEZhc3RFdGhlcm5ldDAvMjAgLSAyNFxuIGRlc2NyaXB0aW9uIFVOVVNFRF9TSFVURE9XTlxuIHN3aXRjaHBvcnQgbW9kZSBhY2Nlc3NcbiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDk5OVxuIHNodXRkb3duXG5leGl0XG5pbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8yXG4gc3dpdGNocG9ydCBtb2RlIGFjY2Vzc1xuIHN3aXRjaHBvcnQgYWNjZXNzIHZsYW4gOTk5XG4gc2h1dGRvd25cbmV4aXQnKSwgKCdTVy0wNi1NQU5BR0VSUycsICdUcnVuayDCtyBHaWdhYml0RXRoZXJuZXQwLzEnLCAnaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDAvMVxuIGRlc2NyaXB0aW9uIFRPX0NPUkVfRkEwXzZcbiBzd2l0Y2hwb3J0IG1vZGUgdHJ1bmtcbiBzd2l0Y2hwb3J0IHRydW5rIG5hdGl2ZSB2bGFuIDk5OVxuIHN3aXRjaHBvcnQgdHJ1bmsgYWxsb3dlZCB2bGFuIDYwLDE1MCwyMTAsMjUwLDk5OVxuIG5vIHNodXRkb3duXG5leGl0JyksICgnU1ctMDYtTUFOQUdFUlMnLCAn0JHQsNGB0pvQsNGA0YMgwrcgVkxBTiAyNTAnLCAnaW50ZXJmYWNlIFZsYW4yNTBcbiBkZXNjcmlwdGlvbiBTV0lUQ0hfTUFOQUdFTUVOVFxuIGlwIGFkZHJlc3MgMTAuMTAuMjUwLjE2IDI1NS4yNTUuMjU1LjBcbiBubyBzaHV0ZG93blxuZXhpdFxuaXAgZGVmYXVsdC1nYXRld2F5IDEwLjEwLjI1MC4xJyksICgnU1ctMDctRkFDVE9SWScsICfQndC10LPRltC30LPRliDQsdCw0L/RgtCw0YMg0LbTmdC90LUgU1NIJywgJ2hvc3RuYW1lIFNXLTA3LUZBQ1RPUllcbm5vIGlwIGRvbWFpbi1sb29rdXBcbnZ0cCBtb2RlIHRyYW5zcGFyZW50XG5lbmFibGUgc2VjcmV0IDxTRUNSRVQ+XG5zZXJ2aWNlIHBhc3N3b3JkLWVuY3J5cHRpb25cbmlwIGRvbWFpbi1uYW1lIHJ1c3RlbWUubG9jYWwubmV0XG51c2VybmFtZSBuZXRhZG1pbiBwcml2aWxlZ2UgMTUgc2VjcmV0IDxTRUNSRVQ+XG5jcnlwdG8ga2V5IGdlbmVyYXRlIHJzYSBtb2R1bHVzIDIwNDhcbmxpbmUgdnR5IDAgMTVcbiBsb2dpbiBsb2NhbFxuIHRyYW5zcG9ydCBpbnB1dCBzc2hcbmV4aXQnKSwgKCdTVy0wNy1GQUNUT1JZJywgJ1N5c2xvZycsICdsb2dnaW5nIDEwLjEwLjExMC40MCcpLCAoJ1NXLTA3LUZBQ1RPUlknLCAnVkxBTiDQsdCw0LfQsNGB0YsnLCAndmxhbiA3MFxuIG5hbWUgRmFjdG9yeS1EZXBhcnRtZW50XG5leGl0XG52bGFuIDE1MFxuIG5hbWUgVk9JQ0VcbmV4aXRcbnZsYW4gMjEwXG4gbmFtZSBXSS1GSVxuZXhpdFxudmxhbiAyNTBcbiBuYW1lIE1hbmFnZW1lbnRcbmV4aXRcbnZsYW4gOTk5XG4gbmFtZSBOYXRpdmUtVW51c2VkXG5leGl0JyksICgnU1ctMDctRkFDVE9SWScsICdEYXRhINC205nQvdC1IFZvaWNlINC/0L7RgNGC0YLQsNGA0YsnLCAnaW50ZXJmYWNlIHJhbmdlIEZhc3RFdGhlcm5ldDAvMSAtIDE4XG4gZGVzY3JpcHRpb24gQ0xJRU5UX0RBVEFfVk9JQ0VfRFlOQU1JQ1xuIHN3aXRjaHBvcnQgbW9kZSBhY2Nlc3NcbiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDcwXG4gc3dpdGNocG9ydCB2b2ljZSB2bGFuIDE1MFxuIHNwYW5uaW5nLXRyZWUgcG9ydGZhc3RcbiBubyBzaHV0ZG93blxuZXhpdCcpLCAoJ1NXLTA3LUZBQ1RPUlknLCAnV2ktRmkgwrcgQVAg0L/QvtGA0YLRiycsICdpbnRlcmZhY2UgRmFzdEV0aGVybmV0MC8xOVxuIGRlc2NyaXB0aW9uIEFDQ0VTU19QT0lOVF9BUC0wN1xuIHN3aXRjaHBvcnQgbW9kZSBhY2Nlc3NcbiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDIxMFxuIG5vIHN3aXRjaHBvcnQgdm9pY2UgdmxhblxuIHNwYW5uaW5nLXRyZWUgcG9ydGZhc3RcbiBubyBzaHV0ZG93blxuZXhpdCcpLCAoJ1NXLTA3LUZBQ1RPUlknLCAn0JHQvtGBINC/0L7RgNGC0YLQsNGAJywgJ2ludGVyZmFjZSByYW5nZSBGYXN0RXRoZXJuZXQwLzIwIC0gMjRcbiBkZXNjcmlwdGlvbiBVTlVTRURfU0hVVERPV05cbiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzXG4gc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiA5OTlcbiBzaHV0ZG93blxuZXhpdFxuaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDAvMlxuIHN3aXRjaHBvcnQgbW9kZSBhY2Nlc3NcbiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDk5OVxuIHNodXRkb3duXG5leGl0JyksICgnU1ctMDctRkFDVE9SWScsICdUcnVuayDCtyBHaWdhYml0RXRoZXJuZXQwLzEnLCAnaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDAvMVxuIGRlc2NyaXB0aW9uIFRPX0NPUkVfRkEwXzdcbiBzd2l0Y2hwb3J0IG1vZGUgdHJ1bmtcbiBzd2l0Y2hwb3J0IHRydW5rIG5hdGl2ZSB2bGFuIDk5OVxuIHN3aXRjaHBvcnQgdHJ1bmsgYWxsb3dlZCB2bGFuIDcwLDE1MCwyMTAsMjUwLDk5OVxuIG5vIHNodXRkb3duXG5leGl0JyksICgnU1ctMDctRkFDVE9SWScsICfQkdCw0YHSm9Cw0YDRgyDCtyBWTEFOIDI1MCcsICdpbnRlcmZhY2UgVmxhbjI1MFxuIGRlc2NyaXB0aW9uIFNXSVRDSF9NQU5BR0VNRU5UXG4gaXAgYWRkcmVzcyAxMC4xMC4yNTAuMTcgMjU1LjI1NS4yNTUuMFxuIG5vIHNodXRkb3duXG5leGl0XG5pcCBkZWZhdWx0LWdhdGV3YXkgMTAuMTAuMjUwLjEnKSwgKCdTVy0wOC1MT0dJU1RJQ1MnLCAn0J3QtdCz0ZbQt9Cz0ZYg0LHQsNC/0YLQsNGDINC205nQvdC1IFNTSCcsICdob3N0bmFtZSBTVy0wOC1MT0dJU1RJQ1Ncbm5vIGlwIGRvbWFpbi1sb29rdXBcbnZ0cCBtb2RlIHRyYW5zcGFyZW50XG5lbmFibGUgc2VjcmV0IDxTRUNSRVQ+XG5zZXJ2aWNlIHBhc3N3b3JkLWVuY3J5cHRpb25cbmlwIGRvbWFpbi1uYW1lIHJ1c3RlbWUubG9jYWwubmV0XG51c2VybmFtZSBuZXRhZG1pbiBwcml2aWxlZ2UgMTUgc2VjcmV0IDxTRUNSRVQ+XG5jcnlwdG8ga2V5IGdlbmVyYXRlIHJzYSBtb2R1bHVzIDIwNDhcbmxpbmUgdnR5IDAgMTVcbiBsb2dpbiBsb2NhbFxuIHRyYW5zcG9ydCBpbnB1dCBzc2hcbmV4aXQnKSwgKCdTVy0wOC1MT0dJU1RJQ1MnLCAnU3lzbG9nJywgJ2xvZ2dpbmcgMTAuMTAuMTEwLjQwJyksICgnU1ctMDgtTE9HSVNUSUNTJywgJ1ZMQU4g0LHQsNC30LDRgdGLJywgJ3ZsYW4gODBcbiBuYW1lIExvZ2lzdGljcy1EZXBhcnRtZW50XG5leGl0XG52bGFuIDE1MFxuIG5hbWUgVk9JQ0VcbmV4aXRcbnZsYW4gMjEwXG4gbmFtZSBXSS1GSVxuZXhpdFxudmxhbiAyNTBcbiBuYW1lIE1hbmFnZW1lbnRcbmV4aXRcbnZsYW4gOTk5XG4gbmFtZSBOYXRpdmUtVW51c2VkXG5leGl0JyksICgnU1ctMDgtTE9HSVNUSUNTJywgJ0RhdGEg0LbTmdC90LUgVm9pY2Ug0L/QvtGA0YLRgtCw0YDRiycsICdpbnRlcmZhY2UgcmFuZ2UgRmFzdEV0aGVybmV0MC8xIC0gMThcbiBkZXNjcmlwdGlvbiBDTElFTlRfREFUQV9WT0lDRV9EWU5BTUlDXG4gc3dpdGNocG9ydCBtb2RlIGFjY2Vzc1xuIHN3aXRjaHBvcnQgYWNjZXNzIHZsYW4gODBcbiBzd2l0Y2hwb3J0IHZvaWNlIHZsYW4gMTUwXG4gc3Bhbm5pbmctdHJlZSBwb3J0ZmFzdFxuIG5vIHNodXRkb3duXG5leGl0JyksICgnU1ctMDgtTE9HSVNUSUNTJywgJ1dpLUZpIMK3IEFQINC/0L7RgNGC0YsnLCAnaW50ZXJmYWNlIEZhc3RFdGhlcm5ldDAvMTlcbiBkZXNjcmlwdGlvbiBBQ0NFU1NfUE9JTlRfQVAtMDhcbiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzXG4gc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiAyMTBcbiBubyBzd2l0Y2hwb3J0IHZvaWNlIHZsYW5cbiBzcGFubmluZy10cmVlIHBvcnRmYXN0XG4gbm8gc2h1dGRvd25cbmV4aXQnKSwgKCdTVy0wOC1MT0dJU1RJQ1MnLCAn0JHQvtGBINC/0L7RgNGC0YLQsNGAJywgJ2ludGVyZmFjZSByYW5nZSBGYXN0RXRoZXJuZXQwLzIwIC0gMjRcbiBkZXNjcmlwdGlvbiBVTlVTRURfU0hVVERPV05cbiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzXG4gc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiA5OTlcbiBzaHV0ZG93blxuZXhpdFxuaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDAvMlxuIHN3aXRjaHBvcnQgbW9kZSBhY2Nlc3NcbiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDk5OVxuIHNodXRkb3duXG5leGl0JyksICgnU1ctMDgtTE9HSVNUSUNTJywgJ1RydW5rIMK3IEdpZ2FiaXRFdGhlcm5ldDAvMScsICdpbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8xXG4gZGVzY3JpcHRpb24gVE9fQ09SRV9GQTBfOFxuIHN3aXRjaHBvcnQgbW9kZSB0cnVua1xuIHN3aXRjaHBvcnQgdHJ1bmsgbmF0aXZlIHZsYW4gOTk5XG4gc3dpdGNocG9ydCB0cnVuayBhbGxvd2VkIHZsYW4gODAsMTUwLDIxMCwyNTAsOTk5XG4gbm8gc2h1dGRvd25cbmV4aXQnKSwgKCdTVy0wOC1MT0dJU1RJQ1MnLCAn0JHQsNGB0pvQsNGA0YMgwrcgVkxBTiAyNTAnLCAnaW50ZXJmYWNlIFZsYW4yNTBcbiBkZXNjcmlwdGlvbiBTV0lUQ0hfTUFOQUdFTUVOVFxuIGlwIGFkZHJlc3MgMTAuMTAuMjUwLjE4IDI1NS4yNTUuMjU1LjBcbiBubyBzaHV0ZG93blxuZXhpdFxuaXAgZGVmYXVsdC1nYXRld2F5IDEwLjEwLjI1MC4xJyksICgnU1ctQ0NUVi0wMScsICfQndC10LPRltC30LPRliDQsdCw0L/RgtCw0YMg0LbTmdC90LUgU1NIJywgJ2hvc3RuYW1lIFNXLUNDVFYtMDFcbm5vIGlwIGRvbWFpbi1sb29rdXBcbnZ0cCBtb2RlIHRyYW5zcGFyZW50XG5lbmFibGUgc2VjcmV0IDxTRUNSRVQ+XG5zZXJ2aWNlIHBhc3N3b3JkLWVuY3J5cHRpb25cbmlwIGRvbWFpbi1uYW1lIHJ1c3RlbWUubG9jYWwubmV0XG51c2VybmFtZSBuZXRhZG1pbiBwcml2aWxlZ2UgMTUgc2VjcmV0IDxTRUNSRVQ+XG5jcnlwdG8ga2V5IGdlbmVyYXRlIHJzYSBtb2R1bHVzIDIwNDhcbmxpbmUgdnR5IDAgMTVcbiBsb2dpbiBsb2NhbFxuIHRyYW5zcG9ydCBpbnB1dCBzc2hcbmV4aXQnKSwgKCdTVy1DQ1RWLTAxJywgJ1N5c2xvZycsICdsb2dnaW5nIDEwLjEwLjExMC40MCcpLCAoJ1NXLUNDVFYtMDEnLCAnVkxBTiDQsdCw0LfQsNGB0YsnLCAndmxhbiAyMDBcbiBuYW1lIENDVFZcbmV4aXRcbnZsYW4gMjUwXG4gbmFtZSBNYW5hZ2VtZW50XG5leGl0XG52bGFuIDk5OVxuIG5hbWUgTmF0aXZlLVVudXNlZFxuZXhpdCcpLCAoJ1NXLUNDVFYtMDEnLCAnQ0NUViDCtyDQutCw0LzQtdGA0LAg0L/QvtGA0YLRgtCw0YDRiycsICdpbnRlcmZhY2UgcmFuZ2UgRmFzdEV0aGVybmV0MC8xIC0gMTZcbiBkZXNjcmlwdGlvbiBDQ1RWX0NBTUVSQV9QT1JUXG4gc3dpdGNocG9ydCBtb2RlIGFjY2Vzc1xuIHN3aXRjaHBvcnQgYWNjZXNzIHZsYW4gMjAwXG4gc3Bhbm5pbmctdHJlZSBwb3J0ZmFzdFxuIG5vIHNodXRkb3duXG5leGl0JyksICgnU1ctQ0NUVi0wMScsICfQkdC+0YEg0L/QvtGA0YLRgtCw0YAnLCAnaW50ZXJmYWNlIHJhbmdlIEZhc3RFdGhlcm5ldDAvMTcgLSAyNFxuIGRlc2NyaXB0aW9uIFVOVVNFRF9TSFVURE9XTlxuIHN3aXRjaHBvcnQgbW9kZSBhY2Nlc3NcbiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDk5OVxuIHNodXRkb3duXG5leGl0XG5pbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8yXG4gc3dpdGNocG9ydCBtb2RlIGFjY2Vzc1xuIHN3aXRjaHBvcnQgYWNjZXNzIHZsYW4gOTk5XG4gc2h1dGRvd25cbmV4aXQnKSwgKCdTVy1DQ1RWLTAxJywgJ1RydW5rIMK3IEdpZ2FiaXRFdGhlcm5ldDAvMScsICdpbnRlcmZhY2UgR2lnYWJpdEV0aGVybmV0MC8xXG4gZGVzY3JpcHRpb24gVE9fQ09SRV9GQTBfOVxuIHN3aXRjaHBvcnQgbW9kZSB0cnVua1xuIHN3aXRjaHBvcnQgdHJ1bmsgbmF0aXZlIHZsYW4gOTk5XG4gc3dpdGNocG9ydCB0cnVuayBhbGxvd2VkIHZsYW4gMjAwLDI1MCw5OTlcbiBubyBzaHV0ZG93blxuZXhpdCcpLCAoJ1NXLUNDVFYtMDEnLCAn0JHQsNGB0pvQsNGA0YMgwrcgVkxBTiAyNTAnLCAnaW50ZXJmYWNlIFZsYW4yNTBcbiBpcCBhZGRyZXNzIDEwLjEwLjI1MC4xOSAyNTUuMjU1LjI1NS4wXG4gbm8gc2h1dGRvd25cbmV4aXRcbmlwIGRlZmF1bHQtZ2F0ZXdheSAxMC4xMC4yNTAuMScpLCAoJ1NXLUNDVFYtMDInLCAn0J3QtdCz0ZbQt9Cz0ZYg0LHQsNC/0YLQsNGDINC205nQvdC1IFNTSCcsICdob3N0bmFtZSBTVy1DQ1RWLTAyXG5ubyBpcCBkb21haW4tbG9va3VwXG52dHAgbW9kZSB0cmFuc3BhcmVudFxuZW5hYmxlIHNlY3JldCA8U0VDUkVUPlxuc2VydmljZSBwYXNzd29yZC1lbmNyeXB0aW9uXG5pcCBkb21haW4tbmFtZSBydXN0ZW1lLmxvY2FsLm5ldFxudXNlcm5hbWUgbmV0YWRtaW4gcHJpdmlsZWdlIDE1IHNlY3JldCA8U0VDUkVUPlxuY3J5cHRvIGtleSBnZW5lcmF0ZSByc2EgbW9kdWx1cyAyMDQ4XG5saW5lIHZ0eSAwIDE1XG4gbG9naW4gbG9jYWxcbiB0cmFuc3BvcnQgaW5wdXQgc3NoXG5leGl0JyksICgnU1ctQ0NUVi0wMicsICdTeXNsb2cnLCAnbG9nZ2luZyAxMC4xMC4xMTAuNDAnKSwgKCdTVy1DQ1RWLTAyJywgJ1ZMQU4g0LHQsNC30LDRgdGLJywgJ3ZsYW4gMjAwXG4gbmFtZSBDQ1RWXG5leGl0XG52bGFuIDI1MFxuIG5hbWUgTWFuYWdlbWVudFxuZXhpdFxudmxhbiA5OTlcbiBuYW1lIE5hdGl2ZS1VbnVzZWRcbmV4aXQnKSwgKCdTVy1DQ1RWLTAyJywgJ0NDVFYgwrcg0LrQsNC80LXRgNCwINC/0L7RgNGC0YLQsNGA0YsnLCAnaW50ZXJmYWNlIHJhbmdlIEZhc3RFdGhlcm5ldDAvMSAtIDE2XG4gZGVzY3JpcHRpb24gQ0NUVl9DQU1FUkFfUE9SVFxuIHN3aXRjaHBvcnQgbW9kZSBhY2Nlc3NcbiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDIwMFxuIHNwYW5uaW5nLXRyZWUgcG9ydGZhc3RcbiBubyBzaHV0ZG93blxuZXhpdCcpLCAoJ1NXLUNDVFYtMDInLCAn0JHQvtGBINC/0L7RgNGC0YLQsNGAJywgJ2ludGVyZmFjZSByYW5nZSBGYXN0RXRoZXJuZXQwLzE3IC0gMjRcbiBkZXNjcmlwdGlvbiBVTlVTRURfU0hVVERPV05cbiBzd2l0Y2hwb3J0IG1vZGUgYWNjZXNzXG4gc3dpdGNocG9ydCBhY2Nlc3MgdmxhbiA5OTlcbiBzaHV0ZG93blxuZXhpdFxuaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDAvMlxuIHN3aXRjaHBvcnQgbW9kZSBhY2Nlc3NcbiBzd2l0Y2hwb3J0IGFjY2VzcyB2bGFuIDk5OVxuIHNodXRkb3duXG5leGl0JyksICgnU1ctQ0NUVi0wMicsICdUcnVuayDCtyBHaWdhYml0RXRoZXJuZXQwLzEnLCAnaW50ZXJmYWNlIEdpZ2FiaXRFdGhlcm5ldDAvMVxuIGRlc2NyaXB0aW9uIFRPX0NPUkVfRkEwXzEwXG4gc3dpdGNocG9ydCBtb2RlIHRydW5rXG4gc3dpdGNocG9ydCB0cnVuayBuYXRpdmUgdmxhbiA5OTlcbiBzd2l0Y2hwb3J0IHRydW5rIGFsbG93ZWQgdmxhbiAyMDAsMjUwLDk5OVxuIG5vIHNodXRkb3duXG5leGl0JyksICgnU1ctQ0NUVi0wMicsICfQkdCw0YHSm9Cw0YDRgyDCtyBWTEFOIDI1MCcsICdpbnRlcmZhY2UgVmxhbjI1MFxuIGlwIGFkZHJlc3MgMTAuMTAuMjUwLjIwIDI1NS4yNTUuMjU1LjBcbiBubyBzaHV0ZG93blxuZXhpdFxuaXAgZGVmYXVsdC1nYXRld2F5IDEwLjEwLjI1MC4xJyldCgpTQ0hFTUEgPSAiIiIKQ1JFQVRFIFRBQkxFIElGIE5PVCBFWElTVFMgdXNlcnMoCiAgbmFtZSBURVhUIFBSSU1BUlkgS0VZLAogIHJvbGUgVEVYVCBOT1QgTlVMTCwKICBzYWx0IFRFWFQgTk9UIE5VTEwsCiAgdmVyaWZpZXIgVEVYVCBOT1QgTlVMTAopOwpDUkVBVEUgVEFCTEUgSUYgTk9UIEVYSVNUUyBjb21tYW5kcygKICBpZCBJTlRFR0VSIFBSSU1BUlkgS0VZIEFVVE9JTkNSRU1FTlQsCiAgdmVyc2lvbiBJTlRFR0VSIE5PVCBOVUxMIERFRkFVTFQgMSwKICBjYXRlZ29yeSBURVhUIE5PVCBOVUxMLAogIHRpdGxlIFRFWFQgTk9UIE5VTEwsCiAgY29kZSBURVhUIE5PVCBOVUxMLAogIFVOSVFVRShjYXRlZ29yeSwgdGl0bGUpCik7CkNSRUFURSBUQUJMRSBJRiBOT1QgRVhJU1RTIGF1ZGl0KAogIGlkIElOVEVHRVIgUFJJTUFSWSBLRVkgQVVUT0lOQ1JFTUVOVCwKICBhdCBURVhUIE5PVCBOVUxMIERFRkFVTFQgKHN0cmZ0aW1lKCclWS0lbS0lZCAlSDolTTolUycsICdub3cnKSksCiAgYWN0b3IgVEVYVCBOT1QgTlVMTCwKICBpcCBURVhUIE5PVCBOVUxMIERFRkFVTFQgJy0nLAogIGFjdGlvbiBURVhUIE5PVCBOVUxMIERFRkFVTFQgJ0lPU19VUERBVEUnLAogIGNvbW1hbmRfaWQgSU5URUdFUiwKICB0aXRsZSBURVhUIE5PVCBOVUxMLAogIHZlcnNpb24gSU5URUdFUiBOT1QgTlVMTCBERUZBVUxUIDEsCiAgY29kZSBURVhUIE5PVCBOVUxMIERFRkFVTFQgJycKKTsKIiIiCgpGQUlMRURfTE9HSU5TID0gZGVmYXVsdGRpY3QobGlzdCkKTE9DS0VEX0lQUyA9IHt9CkFEX0NPTkZJRyA9IHsnc2VydmVyJzogTm9uZSwgJ2RvbWFpbic6ICdydXN0ZW1lLmxvY2FsLm5ldCd9CgoKZGVmIGNvbm5lY3QoKToKICAgIGRiID0gc3FsaXRlMy5jb25uZWN0KERBVEFCQVNFLCB0aW1lb3V0PTEwKQogICAgZGIuZXhlY3V0ZSgnUFJBR01BIGpvdXJuYWxfbW9kZT1XQUwnKQogICAgcmV0dXJuIGRiCgoKZGVmIHZlcmlmaWVyKHBhc3N3b3JkLCBzYWx0X2hleCk6CiAgICByZXR1cm4gaGFzaGxpYi5wYmtkZjJfaG1hYygnc2hhMjU2JywgcGFzc3dvcmQuZW5jb2RlKCksIGJ5dGVzLmZyb21oZXgoc2FsdF9oZXgpLCAyMDAwMDApLmhleCgpCgoKZGVmIGFkZF91c2VyKG5hbWUsIHJvbGUsIHBhc3N3b3JkKToKICAgIGlmIG5vdCBuYW1lIG9yIHJvbGUgbm90IGluIFJPTEVTIG9yIGxlbihwYXNzd29yZCkgPCAxMjoKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCfSmtC+0LvQtNCw0L3Rg9GI0YssINGA06nQuyDQvdC10LzQtdGB0LUgMTIrINGC0LDSo9Cx0LDQu9GLINKb0rHQv9C40Y/RgdOp0Lcg0pvQsNGC0LUuJykKICAgIHNhbHQgPSBvcy51cmFuZG9tKDE2KS5oZXgoKQogICAgd2l0aCBjb25uZWN0KCkgYXMgZGI6CiAgICAgICAgZGIuZXhlY3V0ZSgnSU5TRVJUIElOVE8gdXNlcnMobmFtZSxyb2xlLHNhbHQsdmVyaWZpZXIpIFZBTFVFUyg/LD8sPyw/KScsIChuYW1lLCByb2xlLCBzYWx0LCB2ZXJpZmllcihwYXNzd29yZCwgc2FsdCkpKQoKCmRlZiBpbml0aWFsaXplKCk6CiAgICB3aXRoIGNvbm5lY3QoKSBhcyBkYjoKICAgICAgICBkYi5leGVjdXRlc2NyaXB0KFNDSEVNQSkKICAgICAgICBpZiBub3QgZGIuZXhlY3V0ZSgnU0VMRUNUIDEgRlJPTSBjb21tYW5kcyBMSU1JVCAxJykuZmV0Y2hvbmUoKToKICAgICAgICAgICAgZGIuZXhlY3V0ZW1hbnkoJ0lOU0VSVCBPUiBJR05PUkUgSU5UTyBjb21tYW5kcyhjYXRlZ29yeSx0aXRsZSxjb2RlKSBWQUxVRVMoPyw/LD8pJywgU0VFRCkKCgpkZWYgdHJ5X2FkX2F1dGgodXNlcm5hbWUsIHBhc3N3b3JkKToKICAgIGlmIG5vdCBBRF9DT05GSUdbJ3NlcnZlciddOgogICAgICAgIHJldHVybiBOb25lCiAgICB0cnk6CiAgICAgICAgaW1wb3J0IGxkYXAzICAjIG9wdGlvbmFsIGVudGVycHJpc2UgZGVwZW5kZW5jeQogICAgICAgIHVwbiA9IHVzZXJuYW1lIGlmICdAJyBpbiB1c2VybmFtZSBlbHNlIGYie3VzZXJuYW1lfUB7QURfQ09ORklHWydkb21haW4nXX0iCiAgICAgICAgdGxzID0gbGRhcDMuVGxzKHZhbGlkYXRlPXNzbC5DRVJUX1JFUVVJUkVEKQogICAgICAgIHNydiA9IGxkYXAzLlNlcnZlcihBRF9DT05GSUdbJ3NlcnZlciddLCBwb3J0PTYzNiwgdXNlX3NzbD1UcnVlLCB0bHM9dGxzLCBjb25uZWN0X3RpbWVvdXQ9MykKICAgICAgICB3aXRoIGxkYXAzLkNvbm5lY3Rpb24oc3J2LCB1c2VyPXVwbiwgcGFzc3dvcmQ9cGFzc3dvcmQsIGF1dG9fYmluZD1UcnVlKSBhcyBjb25uOgogICAgICAgICAgICBkY19kbiA9ICcsJy5qb2luKGYnREM9e3B9JyBmb3IgcCBpbiBBRF9DT05GSUdbJ2RvbWFpbiddLnNwbGl0KCcuJykpCiAgICAgICAgICAgIHNhbSA9IHVzZXJuYW1lLnNwbGl0KCdAJylbMF0KICAgICAgICAgICAgY29ubi5zZWFyY2goZGNfZG4sIGYnKHNBTUFjY291bnROYW1lPXtzYW19KScsIGF0dHJpYnV0ZXM9WydtZW1iZXJPZiddKQogICAgICAgICAgICBncm91cHMgPSAnICcuam9pbihzdHIoZykgZm9yIGcgaW4gKGNvbm4uZW50cmllc1swXS5tZW1iZXJPZiBpZiBjb25uLmVudHJpZXMgZWxzZSBbXSkpCiAgICAgICAgICAgIGlmICdHR19Qb3J0YWxfQWRtaW5zJyBpbiBncm91cHMgb3IgJ0RvbWFpbiBBZG1pbnMnIGluIGdyb3VwczoKICAgICAgICAgICAgICAgIHJldHVybiB1cG4sICdhZG1pbicKICAgICAgICAgICAgaWYgJ0dHX0hlbHBkZXNrJyBpbiBncm91cHM6CiAgICAgICAgICAgICAgICByZXR1cm4gdXBuLCAnaGVscGRlc2snCiAgICAgICAgICAgIGlmICdHR19BdWRpdG9ycycgaW4gZ3JvdXBzOgogICAgICAgICAgICAgICAgcmV0dXJuIHVwbiwgJ2F1ZGl0b3InCiAgICBleGNlcHQgRXhjZXB0aW9uOgogICAgICAgIHJldHVybiBOb25lCiAgICByZXR1cm4gTm9uZQoKCmNsYXNzIFBvcnRhbChCYXNlSFRUUFJlcXVlc3RIYW5kbGVyKToKICAgIGRlZiBsb2dfbWVzc2FnZShzZWxmLCBmbXQsICphcmdzKToKICAgICAgICBwYXNzCgogICAgZGVmIHNlbmRfZGF0YShzZWxmLCBjb2RlLCBwYXlsb2FkLCBjdHlwZT0nYXBwbGljYXRpb24vanNvbjsgY2hhcnNldD11dGYtOCcpOgogICAgICAgIGJvZHkgPSBwYXlsb2FkIGlmIGlzaW5zdGFuY2UocGF5bG9hZCwgYnl0ZXMpIGVsc2UganNvbi5kdW1wcyhwYXlsb2FkLCBlbnN1cmVfYXNjaWk9RmFsc2UpLmVuY29kZSgpCiAgICAgICAgc2VsZi5zZW5kX3Jlc3BvbnNlKGNvZGUpCiAgICAgICAgc2VsZi5zZW5kX2hlYWRlcignQ29udGVudC1UeXBlJywgY3R5cGUpCiAgICAgICAgc2VsZi5zZW5kX2hlYWRlcignQ29udGVudC1MZW5ndGgnLCBzdHIobGVuKGJvZHkpKSkKICAgICAgICBzZWxmLnNlbmRfaGVhZGVyKCdYLUNvbnRlbnQtVHlwZS1PcHRpb25zJywgJ25vc25pZmYnKQogICAgICAgIHNlbGYuc2VuZF9oZWFkZXIoJ1gtRnJhbWUtT3B0aW9ucycsICdTQU1FT1JJR0lOJykKICAgICAgICBzZWxmLnNlbmRfaGVhZGVyKCdSZWZlcnJlci1Qb2xpY3knLCAnc3RyaWN0LW9yaWdpbi13aGVuLWNyb3NzLW9yaWdpbicpCiAgICAgICAgc2VsZi5zZW5kX2hlYWRlcignQ2FjaGUtQ29udHJvbCcsICduby1zdG9yZScpCiAgICAgICAgc2VsZi5lbmRfaGVhZGVycygpCiAgICAgICAgc2VsZi53ZmlsZS53cml0ZShib2R5KQoKICAgIGRlZiBpZGVudGl0eShzZWxmKToKICAgICAgICBpcCA9IHNlbGYuY2xpZW50X2FkZHJlc3NbMF0KICAgICAgICBub3cgPSB0aW1lLnRpbWUoKQogICAgICAgIGlmIExPQ0tFRF9JUFMuZ2V0KGlwLCAwKSA+IG5vdzoKICAgICAgICAgICAgc2VsZi5zZW5kX2RhdGEoNDI5LCB7J2Vycm9yJzogJ9Ci0YvQvCDQutOp0L8g0pvQsNGC0LUg05nRgNC10LrQtdGCLiAyINC80LjQvdGD0YIg0LrSr9GC0ZbSo9GW0LcuJ30pCiAgICAgICAgICAgIHJldHVybiBOb25lCiAgICAgICAgYXV0aCA9IHNlbGYuaGVhZGVycy5nZXQoJ0F1dGhvcml6YXRpb24nLCAnJykKICAgICAgICB0cnk6CiAgICAgICAgICAgIHNjaGVtZSwgZW5jb2RlZCA9IGF1dGguc3BsaXQoJyAnLCAxKQogICAgICAgICAgICBpZiBzY2hlbWUubG93ZXIoKSAhPSAnYmFzaWMnOgogICAgICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigpCiAgICAgICAgICAgIG5hbWUsIHBhc3N3b3JkID0gYmFzZTY0LmI2NGRlY29kZShlbmNvZGVkLCB2YWxpZGF0ZT1UcnVlKS5kZWNvZGUoKS5zcGxpdCgnOicsIDEpCiAgICAgICAgICAgIGFkX3VzZXIgPSB0cnlfYWRfYXV0aChuYW1lLCBwYXNzd29yZCkKICAgICAgICAgICAgaWYgYWRfdXNlcjoKICAgICAgICAgICAgICAgIEZBSUxFRF9MT0dJTlMucG9wKGlwLCBOb25lKQogICAgICAgICAgICAgICAgcmV0dXJuIGFkX3VzZXIKICAgICAgICAgICAgd2l0aCBjb25uZWN0KCkgYXMgZGI6CiAgICAgICAgICAgICAgICByb3cgPSBkYi5leGVjdXRlKCdTRUxFQ1Qgcm9sZSxzYWx0LHZlcmlmaWVyIEZST00gdXNlcnMgV0hFUkUgbmFtZT0/JywgKG5hbWUsKSkuZmV0Y2hvbmUoKQogICAgICAgICAgICBpZiByb3cgYW5kIGhtYWMuY29tcGFyZV9kaWdlc3Qocm93WzJdLCB2ZXJpZmllcihwYXNzd29yZCwgcm93WzFdKSk6CiAgICAgICAgICAgICAgICBGQUlMRURfTE9HSU5TLnBvcChpcCwgTm9uZSkKICAgICAgICAgICAgICAgIHJldHVybiBuYW1lLCByb3dbMF0KICAgICAgICAgICAgRkFJTEVEX0xPR0lOU1tpcF0gPSBbdCBmb3IgdCBpbiBGQUlMRURfTE9HSU5TW2lwXSBpZiBub3cgLSB0IDwgNjBdCiAgICAgICAgICAgIEZBSUxFRF9MT0dJTlNbaXBdLmFwcGVuZChub3cpCiAgICAgICAgICAgIGlmIGxlbihGQUlMRURfTE9HSU5TW2lwXSkgPj0gNToKICAgICAgICAgICAgICAgIExPQ0tFRF9JUFNbaXBdID0gbm93ICsgMTIwCiAgICAgICAgZXhjZXB0IChWYWx1ZUVycm9yLCBiaW5hc2NpaS5FcnJvcik6CiAgICAgICAgICAgIHBhc3MKICAgICAgICBzZWxmLnNlbmRfcmVzcG9uc2UoNDAxKQogICAgICAgIHNlbGYuc2VuZF9oZWFkZXIoJ1dXVy1BdXRoZW50aWNhdGUnLCAnQmFzaWMgcmVhbG09IlJVU1RFTUUgQUQgUG9ydGFsIicpCiAgICAgICAgc2VsZi5lbmRfaGVhZGVycygpCiAgICAgICAgcmV0dXJuIE5vbmUKCiAgICBkZWYgZG9fR0VUKHNlbGYpOgogICAgICAgIHVzZXIgPSBzZWxmLmlkZW50aXR5KCkKICAgICAgICBpZiBub3QgdXNlcjoKICAgICAgICAgICAgcmV0dXJuCiAgICAgICAgbmFtZSwgcm9sZSA9IHVzZXIKICAgICAgICBpZiBzZWxmLnBhdGggaW4gKCcvJywgJy9pbmRleC5odG1sJyk6CiAgICAgICAgICAgIHBodG1sID0gc2VsZi5zZXJ2ZXIucG9ydGFsX2h0bWwucmVwbGFjZSgnPGh0bWwgbGFuZz0ia2siJywgZic8aHRtbCBkYXRhLXNoYXJlZD0ie3JvbGV9IiBkYXRhLWFjdG9yPSJ7bmFtZX0iIGxhbmc9ImtrIicsIDEpCiAgICAgICAgICAgIHNlbGYuc2VuZF9kYXRhKDIwMCwgcGh0bWwuZW5jb2RlKCksICd0ZXh0L2h0bWw7IGNoYXJzZXQ9dXRmLTgnKQogICAgICAgIGVsaWYgc2VsZi5wYXRoID09ICcvYXBpL2NhdGFsb2cnOgogICAgICAgICAgICB3aXRoIGNvbm5lY3QoKSBhcyBkYjoKICAgICAgICAgICAgICAgIHJvd3MgPSBkYi5leGVjdXRlKCdTRUxFQ1QgaWQsdmVyc2lvbixjYXRlZ29yeSx0aXRsZSxjb2RlIEZST00gY29tbWFuZHMgT1JERVIgQlkgaWQnKS5mZXRjaGFsbCgpCiAgICAgICAgICAgICAgICBoaXN0b3J5ID0gZGIuZXhlY3V0ZSgnU0VMRUNUIGNvbW1hbmRfaWQsYXQsYWN0b3IsdmVyc2lvbixjb2RlIEZST00gYXVkaXQgV0hFUkUgY29tbWFuZF9pZCBJUyBOT1QgTlVMTCBPUkRFUiBCWSBpZCcpLmZldGNoYWxsKCkKICAgICAgICAgICAgc2VsZi5zZW5kX2RhdGEoMjAwLCBkaWN0KG5hbWU9bmFtZSwgcm9sZT1yb2xlLCByb3dzPXJvd3MsIGhpc3Rvcnk9aGlzdG9yeSkpCiAgICAgICAgZWxpZiBzZWxmLnBhdGggPT0gJy9hcGkvYXVkaXQnOgogICAgICAgICAgICB3aXRoIGNvbm5lY3QoKSBhcyBkYjoKICAgICAgICAgICAgICAgIGV2ZW50cyA9IGRiLmV4ZWN1dGUoJ1NFTEVDVCBpZCxhdCxhY3RvcixpcCxhY3Rpb24sdGl0bGUsdmVyc2lvbiBGUk9NIGF1ZGl0IE9SREVSIEJZIGlkIERFU0MgTElNSVQgMTAwJykuZmV0Y2hhbGwoKQogICAgICAgICAgICBzZWxmLnNlbmRfZGF0YSgyMDAsIGRpY3QoZXZlbnRzPWV2ZW50cykpCiAgICAgICAgZWxzZToKICAgICAgICAgICAgc2VsZi5zZW5kX2RhdGEoNDA0LCB7fSkKCiAgICBkZWYgZG9fUE9TVChzZWxmKToKICAgICAgICB1c2VyID0gc2VsZi5pZGVudGl0eSgpCiAgICAgICAgaWYgbm90IHVzZXI6CiAgICAgICAgICAgIHJldHVybgogICAgICAgIGlmIHNlbGYucGF0aCAhPSAnL2FwaS9jYXRhbG9nJzoKICAgICAgICAgICAgcmV0dXJuIHNlbGYuc2VuZF9kYXRhKDQwNCwge30pCiAgICAgICAgaWYgdXNlclsxXSAhPSAnYWRtaW4nOgogICAgICAgICAgICByZXR1cm4gc2VsZi5zZW5kX2RhdGEoNDAzLCB7J2Vycm9yJzogJ9Oo0LfQs9C10YDRgtGDINKb0rHSm9GL0pPRiyDRgtC10LogR0dfUG9ydGFsX0FkbWlucyDRgNOp0LvRltC90LUg0LHQtdGA0ZbQu9Cz0LXQvS4nfSkKICAgICAgICBpZiBzZWxmLmhlYWRlcnMuZ2V0KCdYLVBvcnRhbC1Xcml0ZScpICE9ICcxJyBvciBzZWxmLmhlYWRlcnMuZ2V0X2NvbnRlbnRfdHlwZSgpICE9ICdhcHBsaWNhdGlvbi9qc29uJzoKICAgICAgICAgICAgcmV0dXJuIHNlbGYuc2VuZF9kYXRhKDQwMywgeydlcnJvcic6ICfQodKx0YDQsNGDINKb0LDQsdGL0LvQtNCw0L3QsdCw0LTRiy4nfSkKICAgICAgICB0cnk6CiAgICAgICAgICAgIHNpemUgPSBpbnQoc2VsZi5oZWFkZXJzLmdldCgnQ29udGVudC1MZW5ndGgnLCAnMCcpKQogICAgICAgICAgICBpZiBub3QgMCA8IHNpemUgPD0gMTAwMDAwOgogICAgICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigpCiAgICAgICAgICAgIGRhdGEgPSBqc29uLmxvYWRzKHNlbGYucmZpbGUucmVhZChzaXplKSkKICAgICAgICAgICAgY2F0ZWdvcnksIHRpdGxlLCBjb2RlID0gZGF0YVsndmFsdWVzJ10KICAgICAgICAgICAgaWYgbm90IGFsbChpc2luc3RhbmNlKHgsIHN0cikgYW5kIHguc3RyaXAoKSBmb3IgeCBpbiAoY2F0ZWdvcnksIHRpdGxlLCBjb2RlKSkgb3IgY2F0ZWdvcnkgbm90IGluIENBVEVHT1JJRVMgb3IgbGVuKHRpdGxlKSA+IDIwMCBvciBsZW4oY29kZSkgPiA1MDAwMDoKICAgICAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoKQogICAgICAgICAgICBpZGVudCwgYmFzZSA9IGRhdGFbJ2lkJ10sIGRhdGFbJ3ZlcnNpb24nXQogICAgICAgICAgICBpZiBpZGVudCBpcyBub3QgTm9uZSBhbmQgKHR5cGUoaWRlbnQpICE9IGludCBvciB0eXBlKGJhc2UpICE9IGludCk6CiAgICAgICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCkKICAgICAgICBleGNlcHQgKFZhbHVlRXJyb3IsIFR5cGVFcnJvciwgS2V5RXJyb3IpOgogICAgICAgICAgICByZXR1cm4gc2VsZi5zZW5kX2RhdGEoNDAwLCB7J2Vycm9yJzogJ9CQ0YLQsNGD0LTRiywg0YHQsNC90LDRgtGC0Ysg0LbTmdC90LUg0LrQvtC0INC606nQu9C10LzRltC9INGC0LXQutGB0LXRgNGW0qPRltC3Lid9KQogICAgICAgIHdpdGggY29ubmVjdCgpIGFzIGRiOgogICAgICAgICAgICBjaGFuZ2VkID0gZGIuZXhlY3V0ZSgnVVBEQVRFIGNvbW1hbmRzIFNFVCBjb2RlPT8sdmVyc2lvbj12ZXJzaW9uKzEgV0hFUkUgaWQ9PyBBTkQgY2F0ZWdvcnk9PyBBTkQgdGl0bGU9PyBBTkQgdmVyc2lvbj0/JywgKGNvZGUsIGlkZW50LCBjYXRlZ29yeSwgdGl0bGUsIGJhc2UpKS5yb3djb3VudAogICAgICAgICAgICBpZiBub3QgY2hhbmdlZDoKICAgICAgICAgICAgICAgIHJldHVybiBzZWxmLnNlbmRfZGF0YSg0MDksIHsnZXJyb3InOiAn0J3SsdGB0pvQsCDTqdC30LPQtdGA0LPQtdC9LiDTqNC3INC805nRgtGW0L3RltKj0ZbQt9C00ZYg0LrTqdGI0ZbRgNGW0L8g0LDQu9GL0L8sINKb0L7QudC80LDQvdGLINKb0LDQudGC0LAg0LDRiNGL0qPRi9C3Lid9KQogICAgICAgICAgICB2ZXJzaW9uID0gYmFzZSArIDEKICAgICAgICAgICAgZXZlbnQgPSBkYi5leGVjdXRlKCdJTlNFUlQgSU5UTyBhdWRpdChhY3RvcixpcCxhY3Rpb24sY29tbWFuZF9pZCx0aXRsZSx2ZXJzaW9uLGNvZGUpIFZBTFVFUyg/LD8sPyw/LD8sPyw/KScsICh1c2VyWzBdLCBzZWxmLmNsaWVudF9hZGRyZXNzWzBdLCAnSU9TX1VQREFURScsIGlkZW50LCBmJ3tjYXRlZ29yeX0gLyB7dGl0bGV9JywgdmVyc2lvbiwgY29kZSkpCiAgICAgICAgICAgIGF0ID0gZGIuZXhlY3V0ZSgnU0VMRUNUIGF0IEZST00gYXVkaXQgV0hFUkUgaWQ9PycsIChldmVudC5sYXN0cm93aWQsKSkuZmV0Y2hvbmUoKVswXQogICAgICAgIHNlbGYuc2VuZF9kYXRhKDIwMCwgeydpZCc6IGlkZW50LCAndmVyc2lvbic6IHZlcnNpb24sICdhY3Rvcic6IHVzZXJbMF0sICdhdCc6IGF0fSkKCgpkZWYgbWFpbigpOgogICAgcGFyc2VyID0gYXJncGFyc2UuQXJndW1lbnRQYXJzZXIoKQogICAgc3ViID0gcGFyc2VyLmFkZF9zdWJwYXJzZXJzKGRlc3Q9J2FjdGlvbicsIHJlcXVpcmVkPVRydWUpCiAgICB1c2VyID0gc3ViLmFkZF9wYXJzZXIoJ3VzZXInKQogICAgdXNlci5hZGRfYXJndW1lbnQoJ25hbWUnKQogICAgdXNlci5hZGRfYXJndW1lbnQoJ3JvbGUnLCBjaG9pY2VzPVsnYWRtaW4nLCAnaGVscGRlc2snLCAnYXVkaXRvciddKQogICAgc2VydmUgPSBzdWIuYWRkX3BhcnNlcignc2VydmUnKQogICAgc2VydmUuYWRkX2FyZ3VtZW50KCctLWh0bWwnLCBkZWZhdWx0PSdpbmRleC5odG1sJykKICAgIHNlcnZlLmFkZF9hcmd1bWVudCgnLS1ob3N0JywgZGVmYXVsdD0nMTI3LjAuMC4xJykKICAgIHNlcnZlLmFkZF9hcmd1bWVudCgnLS1wb3J0JywgdHlwZT1pbnQsIGRlZmF1bHQ9ODc2NSkKICAgIHNlcnZlLmFkZF9hcmd1bWVudCgnLS1jZXJ0JykKICAgIHNlcnZlLmFkZF9hcmd1bWVudCgnLS1rZXknKQogICAgc2VydmUuYWRkX2FyZ3VtZW50KCctLWFkLXNlcnZlcicsIGhlbHA9J0RDMSBJUCBmb3IgTERBUFMsIGUuZy4gMTAuMTAuMTEwLjExJykKICAgIHNlcnZlLmFkZF9hcmd1bWVudCgnLS1hZC1kb21haW4nLCBkZWZhdWx0PSdydXN0ZW1lLmxvY2FsLm5ldCcpCiAgICBhcmdzID0gcGFyc2VyLnBhcnNlX2FyZ3MoKQogICAgaW5pdGlhbGl6ZSgpCiAgICBpZiBhcmdzLmFjdGlvbiA9PSAndXNlcic6CiAgICAgICAgcGFzc3dvcmQgPSBnZXRwYXNzLmdldHBhc3MoJ1Bhc3N3b3JkICgxMispOiAnKQogICAgICAgIGlmIHBhc3N3b3JkICE9IGdldHBhc3MuZ2V0cGFzcygnUmVwZWF0IHBhc3N3b3JkOiAnKToKICAgICAgICAgICAgcGFyc2VyLmVycm9yKCfSmtKx0L/QuNGP0YHTqdC30LTQtdGAINGB05nQudC60LXRgSDQutC10LvQvNC10LTRli4nKQogICAgICAgIHRyeToKICAgICAgICAgICAgYWRkX3VzZXIoYXJncy5uYW1lLCBhcmdzLnJvbGUsIHBhc3N3b3JkKQogICAgICAgIGV4Y2VwdCAoVmFsdWVFcnJvciwgc3FsaXRlMy5JbnRlZ3JpdHlFcnJvcikgYXMgZXhjOgogICAgICAgICAgICBwYXJzZXIuZXJyb3Ioc3RyKGV4YykpCiAgICAgICAgcmV0dXJuCiAgICBBRF9DT05GSUdbJ3NlcnZlciddID0gYXJncy5hZF9zZXJ2ZXIKICAgIEFEX0NPTkZJR1snZG9tYWluJ10gPSBhcmdzLmFkX2RvbWFpbgogICAgc2VjdXJlID0gYm9vbChhcmdzLmNlcnQgYW5kIGFyZ3Mua2V5KQogICAgaWYgYm9vbChhcmdzLmNlcnQpICE9IGJvb2woYXJncy5rZXkpIG9yIG5vdCBzZWN1cmUgYW5kIG5vdCBpcGFkZHJlc3MuaXBfYWRkcmVzcyhhcmdzLmhvc3QpLmlzX2xvb3BiYWNrOgogICAgICAgIHBhcnNlci5lcnJvcignTEFOOiAtLWNlcnQg0LbTmdC90LUgLS1rZXkg0pvQsNC20LXRgi4nKQogICAgaHRtbCA9IChST09UIC8gYXJncy5odG1sKS5yZWFkX3RleHQoZW5jb2Rpbmc9J3V0ZjgnKQogICAgc2VydmVyID0gVGhyZWFkaW5nSFRUUFNlcnZlcigoYXJncy5ob3N0LCBhcmdzLnBvcnQpLCBQb3J0YWwpCiAgICBzZXJ2ZXIucG9ydGFsX2h0bWwgPSBodG1sCiAgICBpZiBzZWN1cmU6CiAgICAgICAgY3R4ID0gc3NsLlNTTENvbnRleHQoc3NsLlBST1RPQ09MX1RMU19TRVJWRVIpCiAgICAgICAgY3R4LmxvYWRfY2VydF9jaGFpbihhcmdzLmNlcnQsIGFyZ3Mua2V5KQogICAgICAgIHNlcnZlci5zb2NrZXQgPSBjdHgud3JhcF9zb2NrZXQoc2VydmVyLnNvY2tldCwgc2VydmVyX3NpZGU9VHJ1ZSkKICAgIHByaW50KGYneyJodHRwcyIgaWYgc2VjdXJlIGVsc2UgImh0dHAifTovL3thcmdzLmhvc3R9OnthcmdzLnBvcnR9JywgZmx1c2g9VHJ1ZSkKICAgIHNlcnZlci5zZXJ2ZV9mb3JldmVyKCkKCgppZiBfX25hbWVfXyA9PSAnX19tYWluX18nOgogICAgbWFpbigpCg=='),c=>c.charCodeAt(0)),'server.py');}
+async function openIOS(){
+ const dev=$('iosDevice'),sel=$('iosTopic'),area=$('iosText'),msg=$('iosMsg'),hist=$('iosHistory');
+ const remote=new Map();let allHistory=[],canWrite=!shared||shared==='admin',snapshots=[];
+ const tell=s=>msg.textContent=s;
+ if(shared){
+   try{const res=await fetch('/api/catalog',{cache:'no-store'});if(!res.ok)throw Error();const data=await res.json();
+   data.rows.forEach(([id,version,d,t,code])=>remote.set(keyOf(d,t),{id,version,code}));allHistory=data.history;canWrite=data.role==='admin';
+   }catch{tell('Ортақ қойма ашылмады. Бетті жаңартыңыз.');area.disabled=true;return;}
+   if(!dev.isConnected)return;
+ }
+ $('modeLabel').textContent=shared?'Ортақ қойма · '+shared:'Жеке жұмыс · браузердегі жоба. Құрылғыға енгізу Packet Tracer CLI арқылы орындалады.';
+ dev.replaceChildren(...Object.keys(catalog).map(x=>new Option(x,x)));
+ area.readOnly=!canWrite;$('iosSave').disabled=!canWrite;$('iosRestore').disabled=!canWrite;
+ function load(){
+   const k=keyOf(device,topic),base=templateText(device,topic),current=remote.get(k);
+   const local=shared?[]:revisions(device,topic);
+   snapshots=[{name:'PDF · бастапқы үлгі',code:base},...(shared?allHistory.filter(a=>a[0]===current?.id).map(a=>({name:a[1]+' UTC · '+a[2]+' · v'+a[3],code:a[4]})):local)];
+   hist.replaceChildren(...snapshots.map((s,i)=>new Option(s.name,i)));
+   hist.selectedIndex=snapshots.length-1;
+   area.value=work.get(k)??current?.code??local.at(-1)?.code??base;
+   $('iosRef').textContent=device+'  /  '+topic+'  ·  PDF '+catalog[device][topic].pages.join(', ')+'-бет';
+   $('iosScope').textContent=(topic===fullTitle?'толық құрылғы конфигурациясы':'тақырыптық үзінді')+' · '+area.value.split('\n').length+' жол';
+   const [cmd,expected]=guidance(device,topic);$('iosShow').textContent=cmd;$('iosExpected').textContent=expected;
+   $('iosChanges').textContent='− бұрынғы жол  /  + редактордағы жол';
+   $('iosIssues').replaceChildren();tell('');
+ }
+ function topics(){sel.replaceChildren(...Object.keys(catalog[device]).map(x=>new Option(x,x)));if(!(topic in catalog[device]))topic=sel.options[0].value;sel.value=topic;load();}
+ dev.value=device;topics();dev.onchange=()=>{device=dev.value;topic=fullTitle;topics();};sel.onchange=()=>{topic=sel.value;load();};
+ area.oninput=()=>{$('iosScope').textContent=(topic===fullTitle?'толық құрылғы конфигурациясы':'тақырыптық үзінді')+' · '+area.value.split('\n').length+' жол';work.set(keyOf(device,topic),area.value);$('iosIssues').replaceChildren();tell('Өзгеріс редакторда. Тарихқа жазу үшін нұсқаны сақтаңыз.');};
+ $('iosCheck').onclick=()=>{
+   const {errors,warnings}=inspect(area.value,templateText(device,topic)),out=$('iosIssues');out.replaceChildren();
+   tell(errors.length+' ереже қатесі · '+warnings.length+' үлгі айырмасы. Статикалық тексеріс; құрылғы күйін төмендегі show командаларымен растаңыз.');
+   for(const [line,reason] of [...errors,...warnings]){const button=document.createElement('button');button.textContent=line+'-жол · '+reason;button.onclick=()=>{const rows=area.value.split('\n'),start=rows.slice(0,line-1).reduce((v,s)=>v+s.length+1,0);area.focus();area.setSelectionRange(start,start+(rows[line-1]||'').length);area.scrollTop=Math.max(0,(line-3)*22);};out.append(button);}
+ };
+ $('iosDiff').onclick=()=>$('iosChanges').textContent=difference(snapshots[hist.value].code,area.value);
+ $('iosRestore').onclick=()=>{area.value=snapshots[hist.value].code;area.oninput();tell('Нұсқа редакторға қайтарылды. Тарихқа жаңа нұсқа ретінде сақтай аласыз.');};
+ $('iosSave').onclick=async()=>{
+   const d=device,t=topic,k=keyOf(d,t),code=area.value;
+   if(!code.trim())return tell('Конфигурация бос.');
+   if(/^(?:enable secret|username .* secret|password) (?!<SECRET>\s*$).+/im.test(code))return tell('Құпия мәнді сақтау алдында <SECRET> деп ауыстырыңыз.');
+   try{
+    if(shared){
+      const record=remote.get(k);if(!record)throw Error('Сервердегі тақырып табылмады.');
+      const res=await fetch('/api/catalog',{method:'POST',headers:{'Content-Type':'application/json','X-Portal-Write':'1'},body:JSON.stringify({id:record.id,version:record.version,values:[d,t,code]})});
+      const data=await res.json();if(!res.ok)throw Error(data.error||'Сақталмады.');
+      remote.set(k,{...record,version:data.version,code});allHistory.push([record.id,data.at,data.actor,data.version,code]);
+    }else {const previous=revisions(d,t);previous.push({name:new Date().toLocaleString('kk-KZ')+' · v'+(Number(previous.at(-1)?.version||0)+1),code,version:Number(previous.at(-1)?.version||0)+1});localStorage.setItem(k,JSON.stringify(previous.slice(-20)));logAudit('IOS_SAVE',d+' / '+t);}
+    if(device===d&&topic===t&&dev.isConnected){load();tell('Конфигурация нұсқасы сақталды.');}
+   }catch(e){tell(e.message);}
+ };
+ $('iosCopy').onclick=async()=>{try{await navigator.clipboard.writeText(area.value);tell('IOS конфигурациясы көшірілді.');}catch{area.focus();area.select();tell('Мәтін белгіленді. Ctrl+C басыңыз.');}};
+ $('iosExport').onclick=()=>downloadFile('! '+device+' | '+topic+'\n'+(topic===fullTitle?area.value:'configure terminal\n'+area.value+'\nend')+'\n',device+'-'+(topic===fullTitle?'full':sel.selectedIndex)+'.cfg');
+}
+
+
+
+
+const defaultDevices=[
+  {id:'d1',host:'IT-WS-01',type:'PC',dept:'IT',sw:'SW-01-IT',port:'Fa0/1',vlan:10,ip:'10.10.10.101',room:'101-каб.',status:'Online'},
+  {id:'d2',host:'IT-PH-01',type:'IP Phone',dept:'IT',sw:'SW-01-IT',port:'Fa0/1',vlan:150,ip:'10.10.150.101',room:'101-каб.',status:'Online'},
+  {id:'d3',host:'AP-01-IT',type:'Wi-Fi AP',dept:'IT',sw:'SW-01-IT',port:'Fa0/19',vlan:210,ip:'10.10.210.11',room:'1-қабат дәліз',status:'Online'},
+  {id:'d4',host:'HR-WS-04',type:'PC',dept:'HR',sw:'SW-02-HR',port:'Fa0/4',vlan:20,ip:'10.10.20.104',room:'105-каб.',status:'Online'},
+  {id:'d5',host:'HR-PRN-01',type:'Printer',dept:'HR',sw:'SW-02-HR',port:'Fa0/12',vlan:20,ip:'10.10.20.50',room:'105-каб.',status:'Online'},
+  {id:'d6',host:'FIN-1C-02',type:'PC',dept:'Finance',sw:'SW-03-FINANCE',port:'Fa0/2',vlan:30,ip:'10.10.30.102',room:'201-каб.',status:'Online'},
+  {id:'d7',host:'FIN-PH-02',type:'IP Phone',dept:'Finance',sw:'SW-03-FINANCE',port:'Fa0/2',vlan:150,ip:'10.10.150.108',room:'201-каб.',status:'Online'},
+  {id:'d8',host:'ENG-CAD-01',type:'Workstation',dept:'Engineering',sw:'SW-04-ENGINEERING',port:'Fa0/1',vlan:40,ip:'10.10.40.101',room:'204-каб.',status:'Online'},
+  {id:'d9',host:'ADM-WS-01',type:'PC',dept:'Administration',sw:'SW-05-ADMIN',port:'Fa0/3',vlan:50,ip:'10.10.50.103',room:'208-каб.',status:'Online'},
+  {id:'d10',host:'MGR-LAP-01',type:'Laptop',dept:'Managers',sw:'SW-06-MANAGERS',port:'Fa0/19',vlan:210,ip:'10.10.210.45',room:'301-каб.',status:'Online'},
+  {id:'d11',host:'FAC-KIOSK-01',type:'Terminal',dept:'Factory',sw:'SW-07-FACTORY',port:'Fa0/5',vlan:70,ip:'10.10.70.110',room:'Цех №1',status:'Online'},
+  {id:'d12',host:'LOG-WS-03',type:'PC',dept:'Logistics',sw:'SW-08-LOGISTICS',port:'Fa0/3',vlan:80,ip:'10.10.80.105',room:'Қойма №2',status:'Quarantine'},
+  {id:'d13',host:'CAM-EXT-01',type:'CCTV',dept:'CCTV',sw:'SW-CCTV-01',port:'Fa0/1',vlan:200,ip:'10.10.200.101',room:'Кіреберіс',status:'Online'},
+  {id:'d14',host:'CAM-WH-16',type:'CCTV',dept:'CCTV',sw:'SW-CCTV-02',port:'Fa0/16',vlan:200,ip:'10.10.200.116',room:'Қойма ауласы',status:'Online'}
+];
+const swVlanMap={'SW-01-IT':10,'SW-02-HR':20,'SW-03-FINANCE':30,'SW-04-ENGINEERING':40,'SW-05-ADMIN':50,'SW-06-MANAGERS':60,'SW-07-FACTORY':70,'SW-08-LOGISTICS':80,'SW-CCTV-01':200,'SW-CCTV-02':200};
+const topoNodes=[
+  {id:'ISP-RTR',x:120,y:24,w:125,h:40,sub:'203.0.113.1',col:'var(--mut)'},
+  {id:'MAIN-RTR',x:300,y:24,w:135,h:40,sub:'NAT · ACL · DHCP',col:'var(--blue)'},
+  {id:'CORE-SW',x:490,y:24,w:145,h:40,sub:'10.10.250.2 · L2/L3',col:'var(--accent)'},
+  {id:'VLAN110-SRV',x:695,y:24,w:165,h:40,sub:'9 Сервер (DC1..WEB)',col:'var(--accent)'},
+  {id:'SW-01-IT',x:20,y:115,w:112,h:42,sub:'VLAN 10 · IT',col:'var(--blue)'},
+  {id:'SW-02-HR',x:140,y:115,w:112,h:42,sub:'VLAN 20 · HR',col:'var(--blue)'},
+  {id:'SW-03-FINANCE',x:260,y:115,w:112,h:42,sub:'VLAN 30 · Fin',col:'var(--blue)'},
+  {id:'SW-04-ENGINEERING',x:380,y:115,w:112,h:42,sub:'VLAN 40 · Eng',col:'var(--blue)'},
+  {id:'SW-05-ADMIN',x:500,y:115,w:112,h:42,sub:'VLAN 50 · Adm',col:'var(--blue)'},
+  {id:'SW-06-MANAGERS',x:620,y:115,w:112,h:42,sub:'VLAN 60 · Mgr',col:'var(--blue)'},
+  {id:'SW-07-FACTORY',x:740,y:115,w:112,h:42,sub:'VLAN 70 · Fac',col:'var(--blue)'},
+  {id:'SW-08-LOGISTICS',x:860,y:115,w:112,h:42,sub:'VLAN 80 · Log',col:'var(--blue)'},
+  {id:'SW-CCTV-01',x:260,y:310,w:165,h:40,sub:'VLAN 200 · Cam 1–16',col:'var(--warn)'},
+  {id:'SW-CCTV-02',x:555,y:310,w:165,h:40,sub:'VLAN 200 · Cam 17–32',col:'var(--warn)'}
+];
+let activeNode='ALL', topoView='map', tracePath=[];
+function hwSvg(kind,x,y){
+  if(kind==='cloud')return '<path d="M'+(x+6)+','+(y+16)+' a6,6 0 0,1 6,-8 a7,7 0 0,1 13,-1 a5,5 0 0,1 5,9 z" fill="rgba(148,163,184,.25)" stroke="#94a3b8" stroke-width="1.5"/>';
+  if(kind==='rtr')return '<circle cx="'+(x+16)+'" cy="'+(y+13)+'" r="11" fill="rgba(59,130,246,.22)" stroke="#60a5fa" stroke-width="1.6"/><path d="M'+(x+11)+','+(y+13)+' h10 M'+(x+16)+','+(y+8)+' v10" stroke="#93c5fd" stroke-width="1.6"/>';
+  if(kind==='core')return '<rect x="'+(x+4)+'" y="'+(y+4)+'" width="24" height="17" rx="3" fill="rgba(16,185,129,.22)" stroke="#34d399" stroke-width="1.6"/><line x1="'+(x+8)+'" y1="'+(y+9)+'" x2="'+(x+24)+'" y2="'+(y+9)+'" stroke="#6ee7b7" stroke-width="1.5"/><line x1="'+(x+8)+'" y1="'+(y+15)+'" x2="'+(x+24)+'" y2="'+(y+15)+'" stroke="#6ee7b7" stroke-width="1.5"/><circle cx="'+(x+23)+'" cy="'+(y+18)+'" r="1.5" fill="#22c55e"/>';
+  if(kind==='srv')return '<rect x="'+(x+5)+'" y="'+(y+2)+'" width="22" height="21" rx="2.5" fill="rgba(16,185,129,.18)" stroke="#34d399" stroke-width="1.5"/><line x1="'+(x+8)+'" y1="'+(y+8)+'" x2="'+(x+24)+'" y2="'+(y+8)+'" stroke="#34d399" stroke-width="1.2"/><line x1="'+(x+8)+'" y1="'+(y+14)+'" x2="'+(x+24)+'" y2="'+(y+14)+'" stroke="#34d399" stroke-width="1.2"/><circle cx="'+(x+22)+'" cy="'+(y+5)+'" r="1.4" fill="#22c55e"/><circle cx="'+(x+22)+'" cy="'+(y+11)+'" r="1.4" fill="#22c55e"/><circle cx="'+(x+22)+'" cy="'+(y+17)+'" r="1.4" fill="#38bdf8"/>';
+  if(kind==='cctv')return '<rect x="'+(x+4)+'" y="'+(y+6)+'" width="24" height="13" rx="2.5" fill="rgba(245,158,11,.2)" stroke="#fbbf24" stroke-width="1.5"/><circle cx="'+(x+9)+'" cy="'+(y+12.5)+'" r="1.6" fill="#fbbf24"/><circle cx="'+(x+14)+'" cy="'+(y+12.5)+'" r="1.6" fill="#22c55e"/>';
+  return '<rect x="'+(x+4)+'" y="'+(y+6)+'" width="24" height="13" rx="2.5" fill="rgba(59,130,246,.2)" stroke="#60a5fa" stroke-width="1.5"/><circle cx="'+(x+9)+'" cy="'+(y+12.5)+'" r="1.5" fill="#22c55e"/><circle cx="'+(x+14)+'" cy="'+(y+12.5)+'" r="1.5" fill="#60a5fa"/><line x1="'+(x+18)+'" y1="'+(y+12.5)+'" x2="'+(x+25)+'" y2="'+(y+12.5)+'" stroke="#93c5fd" stroke-width="1.4"/>';
+}
+function topoPage(){
+  return '<div id="devModal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card"><div class="modal-head"><h2 id="mTitle">Құрылғы</h2><button type="button" class="modal-close" id="mClose">✕ Жабу</button></div><div id="mBody"></div></div></div>'+box('<div class="row"><div><h2>Визуалды Желі Картасы &amp; Құрылғылар Орналасуы</h2><small>Тірі трафик ағыны, физикалық қабаттар жоспары және құрылғыны басып басқару</small></div><div class="view-tabs"><button type="button" id="vMapBtn" class="on">🌐 Логикалық Топология</button><button type="button" id="vFloorBtn">🏢 Ғимарат &amp; Бөлімдер</button><button type="button" id="topoAllBtn">Барлығы</button></div></div><div id="topoMainArea" style="margin-top:12px"></div><div class="row" style="margin-top:8px"><small id="topoSelInfo"></small><small id="traceOut" style="color:var(--accent)"></small></div>')+
+  '<div class="split">'+
+    box('<div class="row"><h2>Оконечный құрылғылар (Endpoints)</h2><div class="tools" style="margin:0"><input id="devSearch" placeholder="Іздеу: IP, PC, бөлім..."><button type="button" class="primary" id="devAddBtn">+ Құрылғы қосу</button></div></div><div id="devTableWrap"></div>')+
+    box('<div class="row"><h2>Құрылғыны басқару / Ауыстыру</h2><button type="button" id="devTraceBtn">📡 Ping / Trace</button></div><form id="devForm"><input type="hidden" id="devId"><label>Атауы (Hostname)<br><input id="devHost" required placeholder="мыс: HR-WS-05" style="width:100%"></label><br><label>Түрі<br><select id="devType" style="width:100%"><option>PC</option><option>Laptop</option><option>Workstation</option><option>IP Phone</option><option>Printer</option><option>Wi-Fi AP</option><option>CCTV</option><option>Terminal</option></select></label><br><label>Бөлім / Коммутатор<br><select id="devSw" style="width:100%">'+topoNodes.slice(4).map(n=>'<option value="'+n.id+'">'+n.id+' ('+n.sub+')</option>').join('')+'</select></label><br><div class="grid"><div><label>Порт<br><input id="devPort" required placeholder="Fa0/5" style="width:100%"></label></div><div><label>IPv4 мекенжай<br><input id="devIp" required placeholder="10.10.20.115" style="width:100%"></label></div></div><div class="grid"><div><label>Орны (Кабинет / Қабат)<br><input id="devRoom" required placeholder="105-каб." style="width:100%"></label></div><div><label>Күйі<br><select id="devStatus" style="width:100%"><option>Online</option><option>Offline</option><option>Quarantine</option></select></label></div></div><div class="tools"><button class="primary">Сақтау</button><button type="button" id="devDelBtn">Өшіру</button><button type="button" id="devResetBtn">Бастапқы тізім</button></div><p id="devMsg" role="status"></p></form>')+
+  '</div>';
+}
+function openTopology(){
+  let devs=db.read('topology.v1',null);
+  if(!Array.isArray(devs)||!devs.length)devs=defaultDevices.map(x=>({...x}));
+  const saveDevs=()=>{db.write('topology.v1',devs);};
+  const typeIcon=t=>t==='IP Phone'?'☎':t==='Printer'?'🖨':t==='Wi-Fi AP'?'📶':t==='CCTV'?'📷':t==='Laptop'?'💻':t==='Terminal'?'⌨':'🖥';
+
+  const modal=$('devModal'), mTitle=$('mTitle'), mBody=$('mBody');
+  const closeModal=()=>modal.classList.remove('open');
+  $('mClose').onclick=closeModal;
+  modal.onclick=e=>{if(e.target===modal)closeModal();};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();});
+
+  function openNodeModal(nodeId){
+    mTitle.textContent=nodeId+' — Баптаулар және Конфигурация';
+    if(nodeId==='VLAN110-SRV'){
+      mBody.innerHTML='<p>VLAN 110 серверлік аймағындағы 9 негізгі қызмет:</p>'+
+        table(['Сервер','IPv4','Қызмет','CPU','RAM','Күйі'],servers.map(([n,i,r,c,m])=>['<b>'+n+'</b>','<code>10.10.110.'+i+'</code>',r,c+'%',m+'%',tag('OK')]))+
+        '<div class="tools"><button type="button" class="primary" onclick="location.hash=1">Active Directory ашу</button><button type="button" onclick="location.hash=0">Мониторингке өту</button></div>';
+      modal.classList.add('open');
+      return;
+    }
+    if(nodeId in catalog){
+      const k=keyOf(nodeId,fullTitle);
+      const local=revisions(nodeId,fullTitle);
+      const curCode=work.get(k)??local.at(-1)?.code??templateText(nodeId,fullTitle);
+      const [showCmd,exp]=guidance(nodeId,fullTitle);
+      mBody.innerHTML='<p><b>Қызметі:</b> '+exp+'</p>'+
+        '<label><b>IOS Конфигурациясы ('+nodeId+') — тікелей өзгерту:</b></label>'+
+        '<textarea id="mIosEdit" class="modal-code" spellcheck="false"></textarea>'+
+        '<div class="tools"><button type="button" class="primary" id="mIosSave">Нұсқаны сақтау</button><button type="button" id="mIosFull">Cisco редакторында ашу</button><button type="button" id="mIosCopy">Көшіру</button></div>'+
+        '<p id="mIosMsg" role="status"></p>'+
+        '<details><summary>Тексеру командалары (Packet Tracer CLI)</summary><pre>'+showCmd+'</pre></details>';
+      $('mIosEdit').value=curCode;
+      $('mIosSave').onclick=()=>{
+        const code=$('mIosEdit').value;
+        if(!code.trim()){$('mIosMsg').textContent='Конфигурация бос.';return;}
+        if(/^(?:enable secret|username .* secret|password) (?!<SECRET>\s*$).+/im.test(code)){$('mIosMsg').textContent='Құпия мәнді <SECRET> деп қалдырыңыз.';return;}
+        const prev=revisions(nodeId,fullTitle);
+        prev.push({name:new Date().toLocaleString('kk-KZ')+' · v'+(Number(prev.at(-1)?.version||0)+1),code,version:Number(prev.at(-1)?.version||0)+1});
+        try{localStorage.setItem(k,JSON.stringify(prev.slice(-20)));}catch{}
+        work.set(k,code);logAudit('IOS_SAVE_MODAL',nodeId+' / '+fullTitle);
+        $('mIosMsg').textContent='✓ '+nodeId+' конфигурациясы сақталды!';
+      };
+      $('mIosFull').onclick=()=>{device=nodeId;topic=fullTitle;closeModal();location.hash=8;};
+      $('mIosCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('mIosEdit').value);$('mIosMsg').textContent='Көшірілді.';}catch{}};
+      modal.classList.add('open');
+      return;
+    }
+    const connected=devs.filter(d=>d.sw===nodeId);
+    mBody.innerHTML='<p><b>'+nodeId+'</b> — VLAN 200 бейнебақылау коммутаторы. Қосылған камера саны: '+connected.length+'</p>'+
+      (connected.length?table(['Камера','Порт','Орны','IPv4','Күйі'],connected.map(d=>[d.host,'<code>'+d.port+'</code>',d.room,'<code>'+d.ip+'</code>',tag(d.status==='Online'?'OK':'WARN')])):'<p>Құрылғы тіркелмеген.</p>');
+    modal.classList.add('open');
+  }
+
+  function openEndpointModal(d){
+    mTitle.textContent=d.host+' ('+d.type+') — Құрылғы баптауы';
+    mBody.innerHTML='<form id="mEpForm">'+
+      '<div class="grid"><div><label>Атауы (Hostname)<br><input id="mHost" required style="width:100%"></label></div><div><label>Түрі<br><select id="mType" style="width:100%"><option>PC</option><option>Laptop</option><option>Workstation</option><option>IP Phone</option><option>Printer</option><option>Wi-Fi AP</option><option>CCTV</option><option>Terminal</option></select></label></div></div><br>'+
+      '<div class="grid"><div><label>Бөлім / Коммутатор<br><select id="mSw" style="width:100%">'+topoNodes.slice(4).map(n=>'<option value="'+n.id+'">'+n.id+' ('+n.sub+')</option>').join('')+'</select></label></div><div><label>Порт<br><input id="mPort" required style="width:100%"></label></div></div><br>'+
+      '<div class="grid"><div><label>IPv4 мекенжай<br><input id="mIp" required style="width:100%"></label></div><div><label>Орны (Кабинет)<br><input id="mRoom" required style="width:100%"></label></div></div><br>'+
+      '<label>Күйі<br><select id="mStatus" style="width:100%"><option>Online</option><option>Offline</option><option>Quarantine</option></select></label>'+
+      '<div class="tools"><button class="primary">Өзгерісті сақтау</button><button type="button" id="mTrace">📡 Ping / Trace</button><button type="button" id="mDel">Өшіру</button></div>'+
+      '<p id="mEpMsg" role="status"></p></form>';
+    $('mHost').value=d.host;$('mType').value=d.type;$('mSw').value=d.sw;$('mPort').value=d.port;$('mIp').value=d.ip;$('mRoom').value=d.room;$('mStatus').value=d.status;
+    $('mEpForm').onsubmit=e=>{
+      e.preventDefault();
+      const idx=devs.findIndex(x=>x.id===d.id);
+      if(idx>=0){
+        const nSw=$('mSw').value;devs[idx]={...d,host:$('mHost').value.trim(),type:$('mType').value,sw:nSw,vlan:swVlanMap[nSw]||d.vlan||10,port:$('mPort').value.trim(),ip:$('mIp').value.trim(),room:$('mRoom').value.trim(),status:$('mStatus').value};
+        saveDevs();logAudit('DEVICE_EDIT',devs[idx].host+' -> '+devs[idx].sw+' ('+devs[idx].port+')');
+        drawMain();renderDevs();fillForm(devs[idx]);
+        $('mEpMsg').textContent='✓ Сақталды!';
+      }
+    };
+    $('mTrace').onclick=()=>{fillForm(d);closeModal();$('devTraceBtn').click();};
+    $('mDel').onclick=()=>{
+      const idx=devs.findIndex(x=>x.id===d.id);
+      if(idx>=0){devs.splice(idx,1);saveDevs();logAudit('DEVICE_DEL',d.host);closeModal();drawMain();renderDevs();}
+    };
+    modal.classList.add('open');
+  }
+
+  const drawMain=()=>{
+    $('vMapBtn').className=topoView==='map'?'on':'';
+    $('vFloorBtn').className=topoView==='floor'?'on':'';
+    if(topoView==='floor'){
+      const zones=[
+        {title:'1-ҚАБАТ · IT, HR & КІРЕБЕРІС',badge:'SW-01-IT · SW-02-HR · CCTV-01',sws:['SW-01-IT','SW-02-HR','SW-CCTV-01']},
+        {title:'2-ҚАБАТ · ҚАРЖЫ, ИНЖЕНЕРЛЕР & ӘКІМШІЛІК',badge:'SW-03 · SW-04 · SW-05',sws:['SW-03-FINANCE','SW-04-ENGINEERING','SW-05-ADMIN']},
+        {title:'3-ҚАБАТ · БАСШЫЛЫҚ & СЕРВЕРЛІК (VLAN 110)',badge:'SW-06-MANAGERS · DC1..WEB',sws:['SW-06-MANAGERS','VLAN110-SRV']},
+        {title:'ӨНДІРІС & ҚОЙМА · СЫРТҚЫ ПЕРИМЕТР',badge:'SW-07 · SW-08 · CCTV-02',sws:['SW-07-FACTORY','SW-08-LOGISTICS','SW-CCTV-02']}
+      ];
+      $('topoMainArea').innerHTML='<div class="floor-grid">'+zones.map(z=>{
+        const cards=[];
+        if(z.sws.includes('VLAN110-SRV')){
+          servers.slice(0,4).forEach(([n,i,r])=>cards.push('<div class="dev-chip" data-srv="'+n+'"><div class="dev-ico">🗄</div><div class="dev-meta"><b>'+n+' (10.10.110.'+i+')</b><small>VLAN 110 · '+r+'</small></div></div>'));
+        }
+        devs.filter(d=>z.sws.includes(d.sw)).forEach(d=>{
+          const cls=d.status==='Quarantine'?'quar':d.status==='Offline'?'off':'';
+          cards.push('<button type="button" class="dev-chip '+cls+' ep-card" data-id="'+d.id+'"><div class="dev-ico">'+typeIcon(d.type)+'</div><div class="dev-meta"><b>'+d.host+' · '+d.ip+'</b><small>'+d.room+' · '+d.sw+' ('+d.port+')</small></div></button>');
+        });
+        return '<div class="floor-card"><div class="floor-head"><b>'+z.title+'</b><span class="tag">'+z.badge+'</span></div><div class="room-chip-grid">'+(cards.join('')||'<small>Құрылғы жоқ</small>')+'</div></div>';
+      }).join('')+'</div>';
+      document.querySelectorAll('.ep-card').forEach(b=>b.onclick=()=>{const f=devs.find(x=>x.id===b.dataset.id);if(f){fillForm(f);openEndpointModal(f);}});
+      document.querySelectorAll('[data-srv]').forEach(b=>b.onclick=()=>{activeNode='VLAN110-SRV';renderDevs();$('topoSelInfo').textContent='VLAN 110 Серверлік аймақ (9 сервер).';});
+      return;
+    }
+    const nodes=[
+      {id:'ISP-RTR',kind:'cloud',x:120,y:24,w:155,h:48,sub:'203.0.113.1 · WAN',col:'#94a3b8'},
+      {id:'MAIN-RTR',kind:'rtr',x:320,y:24,w:165,h:48,sub:'NAT · ACL · DHCP',col:'#60a5fa'},
+      {id:'CORE-SW',kind:'core',x:530,y:24,w:175,h:48,sub:'10.10.250.2 · L2/L3',col:'#34d399'},
+      {id:'VLAN110-SRV',kind:'srv',x:755,y:24,w:195,h:48,sub:'9 Сервер (DC1..WEB)',col:'#34d399'},
+      {id:'SW-01-IT',kind:'sw',x:14,y:125,w:128,h:48,sub:'VLAN 10 · IT',col:'#60a5fa'},
+      {id:'SW-02-HR',kind:'sw',x:150,y:125,w:128,h:48,sub:'VLAN 20 · HR',col:'#60a5fa'},
+      {id:'SW-03-FINANCE',kind:'sw',x:286,y:125,w:128,h:48,sub:'VLAN 30 · Fin',col:'#60a5fa'},
+      {id:'SW-04-ENGINEERING',kind:'sw',x:422,y:125,w:128,h:48,sub:'VLAN 40 · Eng',col:'#60a5fa'},
+      {id:'SW-05-ADMIN',kind:'sw',x:558,y:125,w:128,h:48,sub:'VLAN 50 · Adm',col:'#60a5fa'},
+      {id:'SW-06-MANAGERS',kind:'sw',x:694,y:125,w:128,h:48,sub:'VLAN 60 · Mgr',col:'#60a5fa'},
+      {id:'SW-07-FACTORY',kind:'sw',x:830,y:125,w:128,h:48,sub:'VLAN 70 · Fac',col:'#60a5fa'},
+      {id:'SW-08-LOGISTICS',kind:'sw',x:966,y:125,w:128,h:48,sub:'VLAN 80 · Log',col:'#60a5fa'},
+      {id:'SW-CCTV-01',kind:'cctv',x:286,y:322,w:195,h:46,sub:'VLAN 200 · Cam 1–16',col:'#fbbf24'},
+      {id:'SW-CCTV-02',kind:'cctv',x:626,y:322,w:195,h:46,sub:'VLAN 200 · Cam 17–32',col:'#fbbf24'}
+    ];
+    const links=[
+      {a:'ISP-RTR',b:'MAIN-RTR',x1:275,y1:48,x2:320,y2:48,cls:''},
+      {a:'MAIN-RTR',b:'CORE-SW',x1:485,y1:48,x2:530,y2:48,cls:''},
+      {a:'CORE-SW',b:'VLAN110-SRV',x1:705,y1:48,x2:755,y2:48,cls:''},
+      ...nodes.slice(4,12).map(n=>({a:'CORE-SW',b:n.id,x1:617,y1:72,x2:n.x+n.w/2,y2:n.y,cls:''})),
+      {a:'CORE-SW',b:'SW-CCTV-01',x1:617,y1:72,x2:383,y2:322,cls:'warn'},
+      {a:'CORE-SW',b:'SW-CCTV-02',x1:617,y1:72,x2:723,y2:322,cls:'warn'}
+    ];
+    let epSvg='';
+    nodes.slice(4).forEach(n=>{
+      const list=devs.filter(d=>d.sw===n.id);
+      const isCctv=n.id.startsWith('SW-CCTV');
+      list.slice(0,4).forEach((d,idx)=>{
+        const ex=isCctv?(n.x+idx*94):(n.x+2);
+        const ey=isCctv?(n.y+58):(n.y+60+idx*36);
+        const ew=isCctv?90:(n.w-4);
+        const stCol=d.status==='Quarantine'?'#ef4444':d.status==='Offline'?'#f59e0b':'#22c55e';
+        const isTraced=tracePath.includes(d.id);
+        epSvg+='<path d="M'+(isCctv?ex+ew/2:n.x+10)+' '+(n.y+n.h)+' V'+(ey+14)+' H'+ex+'" fill="none" stroke="'+(isTraced?'#69e4c4':'var(--line)')+'" stroke-width="'+(isTraced?2:1.2)+'" stroke-dasharray="3 2"/>'+
+          '<g class="ep-node" data-id="'+d.id+'" style="cursor:pointer">'+
+          '<rect class="ep-bg" x="'+ex+'" y="'+ey+'" width="'+ew+'" height="29" rx="6" fill="var(--card)" stroke="'+(isTraced?'#69e4c4':stCol)+'" stroke-width="'+(isTraced?2:1.3)+'"/>'+
+          '<circle cx="'+(ex+9)+'" cy="'+(ey+14.5)+'" r="3" fill="'+stCol+'"/>'+
+          '<text x="'+(ex+16)+'" y="'+(ey+12.5)+'" fill="var(--text)" font-size="8.4" font-weight="700">'+d.host+'</text>'+
+          '<text x="'+(ex+16)+'" y="'+(ey+23.5)+'" fill="var(--mut)" font-size="7.2">'+typeIcon(d.type)+' '+d.port+' · '+d.room+'</text>'+
+          '</g>';
+      });
+    });
+    const svg='<div class="noc-canvas"><svg viewBox="0 0 1108 420" style="min-width:980px">'+
+      '<defs><linearGradient id="gCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(255,255,255,0.06)"/><stop offset="100%" stop-color="rgba(0,0,0,0.12)"/></linearGradient></defs>'+
+      links.map(l=>{
+        const lit=tracePath.includes(l.a)&&tracePath.includes(l.b);
+        const pathD=l.y1===l.y2?('M'+l.x1+' '+l.y1+' H'+l.x2):('M'+l.x1+' '+l.y1+' C'+l.x1+' '+(l.y1+26)+', '+l.x2+' '+(l.y2-26)+', '+l.x2+' '+l.y2);
+        return '<path d="'+pathD+'" fill="none" stroke="'+(lit?'#69e4c4':'rgba(105,180,255,0.28)')+'" stroke-width="'+(lit?2.8:1.8)+'"/>'+
+               '<path class="flow-line '+l.cls+'" d="'+pathD+'" fill="none" stroke="'+(lit?'#fff':(l.cls?'#fbbf24':'#69e4c4'))+'" stroke-width="'+(lit?2.2:1.2)+'" opacity="'+(lit?1:.65)+'"/>';
+      }).join('')+
+      nodes.map(n=>{
+        const cnt=n.id==='VLAN110-SRV'?9:(['CORE-SW','MAIN-RTR','ISP-RTR'].includes(n.id)?devs.length:devs.filter(d=>d.sw===n.id).length);
+        const sel=activeNode===n.id||tracePath.includes(n.id);
+        return '<g class="topo-node" data-id="'+n.id+'" style="cursor:pointer">'+
+          '<rect class="node-bg" x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="8" fill="'+(sel?'var(--tint)':'var(--card)')+'" stroke="'+(sel?'#69e4c4':n.col)+'" stroke-width="'+(sel?2.2:1.5)+'"/>'+
+          '<rect x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="8" fill="url(#gCard)" pointer-events="none"/>'+
+          hwSvg(n.kind,n.x+4,n.y+11)+
+          '<text x="'+(n.x+36)+'" y="'+(n.y+20)+'" fill="var(--text)" font-size="8.4" font-weight="700">'+n.id+'</text>'+
+          '<text x="'+(n.x+36)+'" y="'+(n.y+34)+'" fill="var(--mut)" font-size="7.8">'+n.sub+' · '+cnt+'</text>'+
+        '</g>';
+      }).join('')+epSvg+
+    '</svg></div>';
+    $('topoMainArea').innerHTML=svg;
+    document.querySelectorAll('.topo-node').forEach(g=>{g.onclick=()=>{activeNode=g.dataset.id;tracePath=[];drawMain();renderDevs();openNodeModal(g.dataset.id);};});
+    document.querySelectorAll('.ep-node').forEach(g=>{g.onclick=(ev)=>{ev.stopPropagation();const f=devs.find(x=>x.id===g.dataset.id);if(f){fillForm(f);openEndpointModal(f);}};});
+    const isCore=['ALL','CORE-SW','MAIN-RTR','ISP-RTR'].includes(activeNode);
+    $('topoSelInfo').textContent=isCore?'Барлық соңғы құрылғылар көрсетілуде ('+devs.length+' құрылғы).':(activeNode==='VLAN110-SRV'?'VLAN 110 Серверлік аймақ (9 сервер: DC1..WEB).':'Таңдалған коммутатор: '+activeNode+' ('+devs.filter(d=>d.sw===activeNode).length+' құрылғы).');
+  };
+  const fillForm=(d)=>{
+    $('devId').value=d?d.id:'';
+    $('devHost').value=d?d.host:'';
+    $('devType').value=d?d.type:'PC';
+    $('devSw').value=d?d.sw:(activeNode.startsWith('SW-')?activeNode:'SW-01-IT');
+    $('devPort').value=d?d.port:'Fa0/1';
+    $('devIp').value=d?d.ip:'10.10.10.120';
+    $('devRoom').value=d?d.room:'101-каб.';
+    $('devStatus').value=d?d.status:'Online';
+    $('devDelBtn').disabled=!d;
+  };
+  const renderDevs=()=>{
+    const q=$('devSearch').value.trim().toLowerCase();
+    if(activeNode==='VLAN110-SRV'){
+      $('devTableWrap').innerHTML=table(['Сервер','IPv4','Қызмет','CPU','Күйі'],servers.map(([n,i,r,c])=>['<b>'+n+'</b>','<code>10.10.110.'+i+'</code>',r,c+'%',tag('OK')]));
+      return;
+    }
+    const showAll=['ALL','CORE-SW','MAIN-RTR','ISP-RTR'].includes(activeNode);
+    const list=devs.filter(d=>(showAll||d.sw===activeNode)&&(!q||Object.values(d).join(' ').toLowerCase().includes(q)));
+    if(!list.length){$('devTableWrap').innerHTML='<p>Бұл сүзгі бойынша құрылғы табылмады.</p>';return;}
+    $('devTableWrap').innerHTML=table(['Құрылғы','Түрі','Орны / Бөлім','Порт','IPv4','Күйі'],list.map(d=>[
+      '<button type="button" class="dev-pick" data-id="'+d.id+'" style="padding:3px 8px;font-weight:700">'+d.host+'</button>',
+      d.type, d.sw+' · '+d.room, '<code>'+d.port+'</code>', '<code>'+d.ip+'</code>',
+      tag(d.status==='Quarantine'?'DENY':d.status==='Offline'?'WARN':'OK')
+    ]));
+    document.querySelectorAll('.dev-pick').forEach(b=>b.onclick=()=>{
+      const found=devs.find(x=>x.id===b.dataset.id);
+      if(found){fillForm(found);$('devMsg').textContent=found.host+' өңдеуге ашылды.';}
+    });
+  };
+  $('vMapBtn').onclick=()=>{topoView='map';drawMain();};
+  $('vFloorBtn').onclick=()=>{topoView='floor';drawMain();};
+  $('topoAllBtn').onclick=()=>{activeNode='ALL';tracePath=[];drawMain();renderDevs();};
+  $('devTraceBtn').onclick=()=>{
+    const id=$('devId').value,sw=$('devSw').value,h=$('devHost').value||'PC';
+    const d=devs.find(x=>x.id===id);
+    if(d&&d.status==='Quarantine'){
+      tracePath=[id,sw];topoView='map';drawMain();
+      $('traceOut').textContent='⛔ TRACE БҰҒАТТАЛДЫ: '+h+' Quarantine (VLAN 999) ішінде!';
+      return;
+    }
+    tracePath=[id,sw,'CORE-SW','MAIN-RTR','VLAN110-SRV'];topoView='map';drawMain();
+    $('traceOut').textContent='✓ TRACE OK: '+h+' → '+sw+' → CORE-SW → DC1 (10.10.110.11) · 1.2ms';
+  };
+  $('devSearch').oninput=renderDevs;
+  $('devAddBtn').onclick=()=>{fillForm(null);$('devHost').focus();$('devMsg').textContent='Жаңа құрылғы деректерін енгізіңіз.';};
+  $('devForm').onsubmit=e=>{
+    e.preventDefault();
+    const id=$('devId').value||('d'+Date.now());
+    const sw=$('devSw').value;
+    const nodeMeta=topoNodes.find(n=>n.id===sw);
+    const dept=nodeMeta?nodeMeta.sub.split('·').pop().trim():'IT';
+    const item={id,host:$('devHost').value.trim(),type:$('devType').value,dept,sw,port:$('devPort').value.trim(),vlan:swVlanMap[sw]||10,ip:$('devIp').value.trim(),room:$('devRoom').value.trim(),status:$('devStatus').value};
+    const idx=devs.findIndex(x=>x.id===id);
+    if(idx>=0){devs[idx]=item;logAudit('DEVICE_EDIT',item.host+' -> '+item.sw+' ('+item.port+')');$('devMsg').textContent=item.host+' жаңартылды.';}
+    else{devs.unshift(item);logAudit('DEVICE_ADD',item.host+' -> '+item.sw+' ('+item.ip+')');$('devMsg').textContent=item.host+' қосылды.';}
+    saveDevs();drawMain();renderDevs();fillForm(item);
+  };
+  $('devDelBtn').onclick=()=>{
+    const id=$('devId').value;if(!id)return;
+    const idx=devs.findIndex(x=>x.id===id);
+    if(idx>=0){const rem=devs.splice(idx,1)[0];saveDevs();logAudit('DEVICE_DEL',rem.host);$('devMsg').textContent=rem.host+' өшірілді.';fillForm(null);drawMain();renderDevs();}
+  };
+  $('devResetBtn').onclick=()=>{
+    devs=defaultDevices.map(x=>({...x}));saveDevs();activeNode='ALL';tracePath=[];fillForm(null);drawMain();renderDevs();
+    $('devMsg').textContent='Бастапқы құрылғылар тізімі қалпына келтірілді.';
+  };
+  drawMain();renderDevs();fillForm(devs[0]);
+}
+
+const adOUs=[
+  ['OU=IT,DC=rusteme,DC=local,DC=net','VLAN 10','GG_IT_Admins · GG_Portal_Admins','LAPS + Admin Tools + DisableWiFiOnLAN'],
+  ['OU=HR,DC=rusteme,DC=local,DC=net','VLAN 20','GG_HR_Users','Defender ASR + WSUS Ring 1/2'],
+  ['OU=Finance,DC=rusteme,DC=local,DC=net','VLAN 30','GG_Finance_Users','1C Access + USB Block + ASR'],
+  ['OU=Engineering,DC=rusteme,DC=local,DC=net','VLAN 40','GG_Eng_Users','CAD Software + WSUS Ring 2'],
+  ['OU=Administration,DC=rusteme,DC=local,DC=net','VLAN 50','GG_Admin_Users','Standard GPO + Drive Map'],
+  ['OU=Managers,DC=rusteme,DC=local,DC=net','VLAN 60','GG_Managers','VPN Split-Tunnel + BitLocker'],
+  ['OU=Factory,DC=rusteme,DC=local,DC=net','VLAN 70','GG_Factory_Kiosk','Kiosk Mode + Restricted Shell'],
+  ['OU=Logistics,DC=rusteme,DC=local,DC=net','VLAN 80','GG_Logistics','Printer Map + WSUS Ring 2'],
+  ['OU=Servers,DC=rusteme,DC=local,DC=net','VLAN 110','GG_Server_Operators','DC1/DC2/UPD01/FILE/NMS + Ring 3'],
+  ['OU=Quarantine,DC=rusteme,DC=local,DC=net','VLAN 999','—','Бұғатталған / Вирус жұққан ПК']
+];
+function logAudit(action,target){
+  const actor=document.documentElement.dataset.actor||'r.boken@rusteme.local.net';
+  const list=db.read('audit.v1',[]);
+  list.unshift({at:new Date().toISOString().replace('T',' ').slice(0,19)+' UTC',actor,action,target});
+  db.write('audit.v1',list.slice(0,50));
+}
+function adPage(){
+  return '<div class="stats">'+
+    [['Домен','rusteme.local.net','NetBIOS: RUSTEME','◈'],
+     ['DC1 (FSMO)','10.10.110.11','AD DS / DNS / GC / NTP','★'],
+     ['DC2 (Резерв)','10.10.110.12','AD DS / DNS / GC','☆'],
+     ['Қауіпсіздік','LAPS + ASR','Recycle Bin 180 күн','⛨']
+    ].map(([l,v,n,i])=>'<div class="stat"><em>'+i+'</em>'+l+'<b>'+v+'</b><small>'+n+'</small></div>').join('')+
+  '</div>'+
+  box('<h2>OU құрылымы, Қауіпсіздік топтары және GPO (rusteme.local.net)</h2>'+
+    table(['OU жолы','VLAN','AD тобы','GPO саясаты'],adOUs.map(([o,v,g,p])=>['<code>'+o+'</code>',tag(v),g,p])))+
+  box('<h2>Жаңа қызметкерге PowerShell AD командасын генерациялау</h2>'+
+    '<form id="adGenForm" class="tools">'+
+      '<input id="adFull" placeholder="Аты-жөні (мыс: Асан Әлиев)" required>'+
+      '<input id="adUser" placeholder="Логин (мыс: a.aliyev)" required>'+
+      '<select id="adOu">'+adOUs.slice(0,8).map(([o])=>'<option value="'+o+'">'+o.split(',')[0].slice(3)+'</option>').join('')+'</select>'+
+      '<button class="primary">Скрипт жасау</button>'+
+    '</form>'+
+    '<pre id="adScriptOut">Деректерді толтырып, «Скрипт жасау» батырмасын басыңыз...</pre>'+
+    '<div class="tools"><button type="button" id="adCopyBtn">PowerShell көшіру</button><span id="adCopyMsg" role="status"></span></div>');
+}
+function auditPage(){
+  return '<div class="grid">'+
+    box('<h2>Көп админдік Рөлдер (AD RBAC)</h2>'+
+      table(['AD Тобы','Рөлі','Құқығы'],[
+        ['<code>GG_Portal_Admins</code>','admin','Барлық бөлім + Cisco IOS өзгерту + Серверге сақтау'],
+        ['<code>GG_Helpdesk</code>','helpdesk','Оқу + Диагностика + Команда көшіру (өзгерту жабық)'],
+        ['<code>GG_Auditors</code>','auditor','Тек Шолу, Аудит журналы және Регламенттерді оқу']
+      ])+
+      '<p>Ортақ режимде (<code>server.py --ad-server 10.10.110.11</code>) барлық кіру <b>DC1 LDAPS (636)</b> арқылы тексеріледі.</p>')+
+    box('<h2>Атакаға төзімділік &amp; Қорғаныс мәртебесі</h2>'+
+      table(['Қорғаныс тетігі','Күйі','Қызметі'],[
+        ['Brute-Force Rate Limit',tag('OK'),'5 қате пароль / 60с → IP 120с бұғаттау'],
+        ['Concurrent Edit Lock',tag('OK'),'HTTP 409 Conflict (version тексерісі)'],
+        ['XSS &amp; Clickjacking',tag('OK'),'textContent + X-Frame-Options: SAMEORIGIN'],
+        ['Secret Leak Guard',tag('OK'),'&lt;SECRET&gt; жоқ болса сақтауға рұқсат жоқ']
+      ]))+
+  '</div>'+
+  box('<div class="row"><h2>Ортақ Аудит Журналы (Кім не өзгертті?)</h2><div class="tools" style="margin:0"><button type="button" id="exportJsonBtn">⬇ Резервтік JSON экспорт</button><label style="cursor:pointer;padding:7px 11px;border:1px solid var(--line);border-radius:7px;background:var(--card)">⬆ JSON импорт<input type="file" id="importJsonIn" accept=".json" hidden></label><button id="auditRefresh">Жаңарту</button></div></div>'+
+    '<div id="auditTableWrap"><p>Жүктелуде...</p></div>');
+}
+
+const renderers=[overview,adPage,topoPage,network,regs,diag,vault,auditPage,iosPage,plan];function render(){
+  let n=location.hash!==''?Number(location.hash.slice(1)):0;
+  if(!Number.isInteger(n)||n<0||n>=renderers.length)n=0;
+  document.querySelector('nav').innerHTML=pages.map((p,i)=>'<button '+(i===n?'class="on" aria-current="page"':'')+' onclick="location.hash='+i+'"><i aria-hidden="true">'+icons[i]+'</i>'+p+'</button>').join('');
+  $('crumb').textContent=pages[n];
+  $('view').innerHTML='<div class="intro"><span class="ey">'+(n===8?'Cisco IOS · Жоба конфигурациясы':n===9?'Жобалау құжаты':n===1?'Active Directory · rusteme.local.net':n===2?'2D Топология · Физикалық/Логикалық карта':'RUSTEME NOC &nbsp; / &nbsp; Демо деректер')+'</span><h1>'+titles[n]+'</h1><p>'+desc[n]+'</p></div>'+renderers[n]();
+  if(n===0){let show=()=>$('events').innerHTML=logs.filter(r=>$('filter').value==='Барлығы'||r[1]===$('filter').value).map(([t,k,h,m])=>'<div class="event"><small>'+t+' · '+h+'</small> '+tag(k)+'<p>'+m+'</p></div>').join('');$('filter').onchange=show;show();}
+  if(n===1){
+    $('adGenForm').onsubmit=e=>{
+      e.preventDefault();
+      const full=$('adFull').value.trim(),usr=$('adUser').value.trim().toLowerCase(),ou=$('adOu').value,dept=ou.split(',')[0].slice(3);
+      const grp='GG_'+dept+'_Users';
+      const ps='New-ADUser -Name "'+full+'" -SamAccountName "'+usr+'" -UserPrincipalName "'+usr+'@rusteme.local.net" -Path "'+ou+'" -Enabled $true -ChangePasswordAtLogon $true -AccountPassword (ConvertTo-SecureString "TempPass2026!" -AsPlainText -Force)\nAdd-ADGroupMember -Identity "'+grp+'" -Members "'+usr+'"';
+      $('adScriptOut').textContent=ps;
+      logAudit('AD_USER_SCRIPT',usr+' -> '+dept);
+    };
+    $('adCopyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('adScriptOut').textContent);$('adCopyMsg').textContent='PowerShell командасы көшірілді.';}catch{$('adCopyMsg').textContent='Қолмен көшіріңіз.';}};
+  }
+  if(n===2){openTopology();}
+  if(n===3){port(0,document.querySelector('.port button'));$('cidrform').onsubmit=e=>{e.preventDefault();calc()};calc();let find=()=>{let a=vlans.filter(r=>r.join(' ').toLowerCase().includes($('vsearch').value.trim().toLowerCase()));$('vlist').innerHTML=a.length?table(['VLAN','Атау','Желі'],a):'<p>Сәйкес VLAN табылмады.</p>'};$('vsearch').oninput=find;find();}
+  if(n===5)$('simform').onsubmit=e=>{e.preventDefault();$('simout').textContent='$ '+$('sim').value+'\n'+sims[$('sim').value]};
+  if(n===6)openVault();
+  if(n===7){
+    const loadAudit=async()=>{
+      const wrap=$('auditTableWrap');
+      if(shared){
+        try{const r=await fetch('/api/audit',{cache:'no-store'});const d=await r.json();wrap.innerHTML=d.events.length?table(['Уақыт','Админ','IP','Әрекет','Нысан','Нұсқа'],d.events.map(x=>[x[1],x[2],x[3],tag(x[4]),x[5],'v'+x[6]])):'<p>Әзірге серверлік аудит жазбасы жоқ.</p>';return;}catch{}
+      }
+      const local=db.read('audit.v1',[]);
+      wrap.innerHTML=local.length?table(['Уақыт','Админ (демо)','Әрекет','Нысан'],local.map(x=>[x.at,x.actor,tag(x.action),x.target])):'<p>Әзірге әрекет тіркелмеді. Active Directory генераторын, Командаларды немесе Cisco баптауын сақтап көріңіз.</p>';
+    };
+    $('auditRefresh').onclick=loadAudit;loadAudit();
+    $('exportJsonBtn').onclick=()=>{
+      const dump={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rusteme.'))dump[k]=localStorage.getItem(k);}
+      downloadFile(JSON.stringify(dump,null,2),'rusteme-portal-backup-'+new Date().toISOString().slice(0,10)+'.json');
+      logAudit('PORTAL_EXPORT','JSON Backup');loadAudit();
+    };
+    $('importJsonIn').onchange=async e=>{
+      const f=e.target.files?.[0];if(!f)return;
+      try{const obj=JSON.parse(await f.text());Object.entries(obj).forEach(([k,v])=>{if(k.startsWith('rusteme.')&&typeof v==='string')localStorage.setItem(k,v);});logAudit('PORTAL_IMPORT',f.name);loadAudit();}catch{alert('JSON форматы қате.');}
+    };
+  }
+  if(n===8)openIOS();
+  window.scrollTo(0,0);
+}
+$('theme').value=db.read('theme','');document.body.className=$('theme').value;$('theme').onchange=()=>{document.body.className=$('theme').value;db.write('theme',$('theme').value)};
+(function initGlobalSearch(){
+  const inp=$('gsearch'),res=$('gsearchRes');
+  if(!inp||!res)return;
+  const run=()=>{
+    const q=inp.value.trim().toLowerCase();
+    if(!q){res.classList.remove('open');return;}
+    const hits=[];
+    servers.forEach(([n,i,r])=>{if((n+' 10.10.110.'+i+' '+r).toLowerCase().includes(q))hits.push({t:n+' (10.10.110.'+i+')',k:'Сервер',h:0});});
+    vlans.forEach(([id,nm,net])=>{if((id+' '+nm+' '+net).toLowerCase().includes(q))hits.push({t:'VLAN '+id+' · '+nm+' ('+net+')',k:'IPAM',h:3});});
+    db.read('topology.v1',defaultDevices).forEach(d=>{if((d.host+' '+d.ip+' '+d.sw+' '+d.room).toLowerCase().includes(q))hits.push({t:d.host+' · '+d.ip+' ('+d.sw+')',k:'Топология',h:2});});
+    adOUs.forEach(([ou,vl,g])=>{if((ou+' '+vl+' '+g).toLowerCase().includes(q))hits.push({t:ou.split(',')[0]+' · '+vl,k:'AD OU',h:1});});
+    Object.keys(catalog).forEach(c=>{if(c.toLowerCase().includes(q))hits.push({t:c+' (Cisco IOS)',k:'Cisco',h:8,dev:c});});
+    res.innerHTML=hits.slice(0,10).map((x,idx)=>'<button type="button" class="gsearch-item" data-idx="'+idx+'"><span>'+x.t+'</span><span class="tag">'+x.k+'</span></button>').join('')||'<div style="padding:10px;color:var(--mut);font-size:13px">Ештеңе табылмады</div>';
+    res.classList.add('open');
+    res.querySelectorAll('.gsearch-item').forEach(b=>b.onclick=()=>{
+      const item=hits[Number(b.dataset.idx)];
+      if(item.dev){device=item.dev;topic=fullTitle;}
+      res.classList.remove('open');inp.value='';location.hash=item.h;
+    });
+  };
+  inp.oninput=run;
+  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();inp.focus();inp.select();}});
+  document.addEventListener('click',e=>{if(!res.contains(e.target)&&e.target!==inp)res.classList.remove('open');});
+})();
+
+onhashchange=render;render();
+</script></body></html>
